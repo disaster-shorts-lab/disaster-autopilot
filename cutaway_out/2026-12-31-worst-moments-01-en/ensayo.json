@@ -1,0 +1,173 @@
+{
+ "camera": {
+  "frames": 1985,
+  "still_pct": 2.8,
+  "longest_still_s": 0.9,
+  "longest_still_at": 451,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.68
+ },
+ "bodies": [],
+ "faces": [
+  [
+   39,
+   33,
+   "grandma#16",
+   "cortada"
+  ],
+  [
+   62,
+   10,
+   "brother#17",
+   "cortada"
+  ],
+  [
+   664,
+   23,
+   "grandma#16",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [
+  [
+   1806,
+   2,
+   "grandma",
+   "izquierdo",
+   "mesa",
+   7.3
+  ],
+  [
+   1794,
+   1,
+   "mom",
+   "derecho",
+   "otro",
+   6.4
+  ],
+  [
+   1797,
+   4,
+   "dad",
+   "derecho",
+   "otro",
+   5.6
+  ],
+  [
+   1806,
+   3,
+   "dad",
+   "izquierdo",
+   "tronco",
+   4.8
+  ],
+  [
+   465,
+   1,
+   "folk:50",
+   "izquierdo",
+   "cabeza",
+   3.9
+  ],
+  [
+   1755,
+   1,
+   "dad",
+   "izquierdo",
+   "otro",
+   3.7
+  ],
+  [
+   1797,
+   1,
+   "dad",
+   "derecho",
+   "tronco",
+   3.6
+  ],
+  [
+   180,
+   2,
+   "brother",
+   "derecho",
+   "otro",
+   3.3
+  ],
+  [
+   180,
+   1,
+   "brother",
+   "derecho",
+   "cabeza",
+   2.8
+  ]
+ ],
+ "held": [
+  [
+   888,
+   1,
+   "hero",
+   "tv_remote",
+   "su cabeza",
+   7.3
+  ]
+ ],
+ "sunk": [
+  [
+   1725,
+   5,
+   "hero",
+   "el asiento",
+   37.4
+  ],
+  [
+   1800,
+   1,
+   "brother",
+   "el asiento",
+   32.9
+  ]
+ ],
+ "loose": {
+  "air": [
+   [
+    1080,
+    "building",
+    "cross_arms",
+    0.39
+   ]
+  ],
+  "hold": [],
+  "flick": [
+   [
+    804,
+    "cuadro",
+    "cuadro",
+    2
+   ],
+   [
+    1457,
+    "Buffer",
+    "Buffer",
+    1
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: a grandma se le mete el brazo izquierdo en la mesa (7 cm) en 60.2 s «Happy»",
+  "ensayo: a dad se le mete el brazo derecho en el cuerpo del de al lado (6 cm) en 59.9 s «Happy»",
+  "ensayo: a hero el asiento le corta por la cintura (37 cm) en 57.5 s «Three!»",
+  "ensayo: a brother el asiento le corta por la cintura (33 cm) en 60.0 s «Happy»",
+  "ensayo: building flota a 39 cm del suelo en 36.0 s «In her»",
+  "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 26.8 s «And you ask»",
+  "ensayo: grandma#16, con la cara cortada 1.1 s desde 1.3 s «You're on»",
+  "ensayo: brother#17, con la cara cortada 0.3 s desde 2.1 s «You're on»",
+  "ensayo: grandma#16, con la cara cortada 0.8 s desde 22.1 s «Nobody»"
+ ]
+}

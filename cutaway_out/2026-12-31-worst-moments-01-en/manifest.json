@@ -1,0 +1,146 @@
+{
+  "episode_id": "2026-12-31-worst-moments-01-en",
+  "title": "What If The TV Showed Your Worst Moments At Midnight?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.994,
+  "duration_s": 66.17,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 5.43
+    },
+    {
+      "id": "s02",
+      "start_s": 5.43,
+      "seconds": 3.6
+    },
+    {
+      "id": "s03",
+      "start_s": 9.03,
+      "seconds": 3.57
+    },
+    {
+      "id": "s04",
+      "start_s": 12.6,
+      "seconds": 7.73
+    },
+    {
+      "id": "s05",
+      "start_s": 20.33,
+      "seconds": 2.57
+    },
+    {
+      "id": "s06",
+      "start_s": 22.9,
+      "seconds": 5.7
+    },
+    {
+      "id": "s07",
+      "start_s": 28.6,
+      "seconds": 4.93
+    },
+    {
+      "id": "s08",
+      "start_s": 33.53,
+      "seconds": 8.03
+    },
+    {
+      "id": "s09",
+      "start_s": 41.57,
+      "seconds": 6.73
+    },
+    {
+      "id": "s10",
+      "start_s": 48.3,
+      "seconds": 2.73
+    },
+    {
+      "id": "s11",
+      "start_s": 51.03,
+      "seconds": 6.1
+    },
+    {
+      "id": "s12",
+      "start_s": 57.13,
+      "seconds": 3.33
+    },
+    {
+      "id": "s13",
+      "start_s": 60.47,
+      "seconds": 1.93
+    },
+    {
+      "id": "s14",
+      "start_s": 62.4,
+      "seconds": 3.77
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 16.43,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 29 (objetivo <= 12)",
+      "color: negro % 49 (bien: 0–34) de 3.5 a 5.5 s",
+      "color: negro % 76 (bien: 0–34) de 8.0 a 9.0 s",
+      "color: negro % 69 (bien: 0–34) de 53.5 a 54.5 s",
+      "ensayo: a grandma se le mete el brazo izquierdo en la mesa (7 cm) en 60.2 s «Happy»",
+      "ensayo: a dad se le mete el brazo derecho en el cuerpo del de al lado (6 cm) en 59.9 s «Happy»",
+      "ensayo: a hero el asiento le corta por la cintura (37 cm) en 57.5 s «Three!»",
+      "ensayo: a brother el asiento le corta por la cintura (33 cm) en 60.0 s «Happy»",
+      "ensayo: building flota a 39 cm del suelo en 36.0 s «In her»",
+      "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 26.8 s «And you ask»",
+      "ensayo: grandma#16, con la cara cortada 1.1 s desde 1.3 s «You're on»",
+      "ensayo: brother#17, con la cara cortada 0.3 s desde 2.1 s «You're on»",
+      "ensayo: grandma#16, con la cara cortada 0.8 s desde 22.1 s «Nobody»"
+    ],
+    "motion": {
+      "any_moving_pct": 98.1,
+      "local_moving_pct": 98.1,
+      "dead_pct": 1.9,
+      "longest_dead_s": 0.27,
+      "moving_area_pct": 20.6,
+      "composition_change_s": 1.54,
+      "hard_cuts": 29
+    },
+    "color": {
+      "claridad": 50.3,
+      "contraste": 20.5,
+      "negro %": 1.3,
+      "quemado %": 0.3,
+      "color": 42.8,
+      "sombra": 23.4
+    },
+    "duration_s": 66.17,
+    "lufs": -14.0,
+    "size_mb": 65.2,
+    "flashes": [],
+    "redrawn": [
+      12.63,
+      13.1,
+      13.57,
+      15.13,
+      15.3,
+      15.6
+    ]
+  },
+  "takes": {
+    "pieces": 75,
+    "draw_s": 66.2,
+    "keep_s": 0.0
+  },
+  "commit": "081855a148d401d37257535916021196274a2d3b",
+  "audio_sync": {
+    "cuts": 13,
+    "on_beat_pct": 61.5,
+    "median_offset_ms": 51
+  }
+}
