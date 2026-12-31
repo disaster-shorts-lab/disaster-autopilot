@@ -6,13 +6,19 @@
       "ok": true,
       "via": "buffer",
       "post_id": "6b355631066df54c82a981f4",
-      "cover_s": 43.33
+      "cover_s": 43.33,
+      "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798717840/mayday/episodes/2027-01-01-goose-lawyer-01-en/d8d037c9a336782c0cbd.mp4",
+      "swapped_at": "2026-12-31T11:50:44Z",
+      "render_commit": "f6ba1fe4549b0344babe6834c23d52fc2cb3fcd7"
     },
     "tiktok": {
       "ok": true,
       "via": "buffer",
       "post_id": "6b3556316fcef7f14c204653",
-      "cover_s": 43.33
+      "cover_s": 43.33,
+      "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798717840/mayday/episodes/2027-01-01-goose-lawyer-01-en/d8d037c9a336782c0cbd.mp4",
+      "swapped_at": "2026-12-31T11:50:45Z",
+      "render_commit": "f6ba1fe4549b0344babe6834c23d52fc2cb3fcd7"
     },
     "youtube": {
       "ok": true,
@@ -23,5 +29,5 @@
     }
   },
   "due_at": "2027-01-01T17:57:21.000Z",
-  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798657582/mayday/episodes/2027-01-01-goose-lawyer-01-en/c4812b996d2524c7144d.mp4"
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798717840/mayday/episodes/2027-01-01-goose-lawyer-01-en/d8d037c9a336782c0cbd.mp4"
 }
