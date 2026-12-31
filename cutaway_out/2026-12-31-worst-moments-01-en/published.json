@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-31-worst-moments-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b3613a9bb0f54f22dc1b96d",
+      "cover_s": 16.43
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b3613a92d966fc1e313f3c9",
+      "cover_s": 16.43
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "Kjoh8LPhoiI",
+      "url": "https://youtube.com/shorts/Kjoh8LPhoiI",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-31T17:57:44.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798706086/mayday/episodes/2026-12-31-worst-moments-01-en/e1fd660b361f204e7bc8.mp4"
+}
