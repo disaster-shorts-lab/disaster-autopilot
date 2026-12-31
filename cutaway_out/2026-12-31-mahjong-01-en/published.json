@@ -6,13 +6,15 @@
       "ok": true,
       "via": "buffer",
       "post_id": "6b34ec5d066df54c8274d88c",
-      "cover_s": 1.52
+      "cover_s": 1.52,
+      "due_at": "2027-01-01T16:27:00.000Z"
     },
     "tiktok": {
       "ok": true,
       "via": "buffer",
       "post_id": "6b34ec5e066df54c8274d88d",
-      "cover_s": 1.52
+      "cover_s": 1.52,
+      "due_at": "2027-01-01T15:01:00.000Z"
     },
     "youtube": {
       "ok": true,
