@@ -1,0 +1,68 @@
+{
+ "camera": {
+  "frames": 1662,
+  "still_pct": 2.2,
+  "longest_still_s": 0.43,
+  "longest_still_at": 117,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.68
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [
+  [
+   1158,
+   1,
+   "folk:50",
+   "izquierdo",
+   "cabeza",
+   4.7
+  ],
+  [
+   1425,
+   1,
+   "hero",
+   "derecho",
+   "cabeza",
+   4.2
+  ],
+  [
+   1155,
+   1,
+   "folk:68",
+   "derecho",
+   "cabeza",
+   2.6
+  ]
+ ],
+ "held": [],
+ "sunk": [],
+ "loose": {
+  "air": [
+   [
+    1404,
+    "tia",
+    "give",
+    0.457
+   ]
+  ],
+  "hold": [],
+  "flick": [
+   [
+    1139,
+    "crowd_sea",
+    "crowd_sea",
+    1
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: tia flota a 46 cm del suelo en 46.8 s «And somebody»"
+ ]
+}

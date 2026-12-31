@@ -1,0 +1,113 @@
+{
+  "episode_id": "2026-12-31-one-drink-01-en",
+  "title": "What If You Only Had One Drink On New Year's Eve?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 55.4,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 4.33
+    },
+    {
+      "id": "s02",
+      "start_s": 4.33,
+      "seconds": 5.27
+    },
+    {
+      "id": "s03",
+      "start_s": 9.6,
+      "seconds": 4.37
+    },
+    {
+      "id": "s04",
+      "start_s": 13.97,
+      "seconds": 3.13
+    },
+    {
+      "id": "s05",
+      "start_s": 17.1,
+      "seconds": 5.77
+    },
+    {
+      "id": "s06",
+      "start_s": 22.87,
+      "seconds": 3.43
+    },
+    {
+      "id": "s07",
+      "start_s": 26.3,
+      "seconds": 6.07
+    },
+    {
+      "id": "s08",
+      "start_s": 32.37,
+      "seconds": 3.4
+    },
+    {
+      "id": "s09",
+      "start_s": 35.77,
+      "seconds": 6.27
+    },
+    {
+      "id": "s10",
+      "start_s": 42.03,
+      "seconds": 4.43
+    },
+    {
+      "id": "s11",
+      "start_s": 46.47,
+      "seconds": 8.93
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 34.83,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 27 (objetivo <= 12)",
+      "ensayo: tia flota a 46 cm del suelo en 46.8 s «And somebody»"
+    ],
+    "motion": {
+      "any_moving_pct": 95.7,
+      "local_moving_pct": 94.1,
+      "dead_pct": 4.3,
+      "longest_dead_s": 0.53,
+      "moving_area_pct": 18.7,
+      "composition_change_s": 1.42,
+      "hard_cuts": 27
+    },
+    "color": {
+      "claridad": 53.4,
+      "contraste": 20.8,
+      "negro %": 0.9,
+      "quemado %": 0.2,
+      "color": 32.9,
+      "sombra": 27.8
+    },
+    "duration_s": 55.4,
+    "lufs": -14.1,
+    "size_mb": 59.4,
+    "flashes": [],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 69,
+    "draw_s": 55.4,
+    "keep_s": 0.0
+  },
+  "commit": "5b7f9fdd616f71f9d6624530613a305c6bc756c4",
+  "audio_sync": {
+    "cuts": 10,
+    "on_beat_pct": 90.0,
+    "median_offset_ms": 68
+  }
+}
