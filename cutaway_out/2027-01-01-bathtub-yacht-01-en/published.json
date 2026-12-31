@@ -23,11 +23,44 @@
     "youtube": {
       "ok": true,
       "via": "direct",
-      "post_id": "XpvuhoFU-7E",
-      "url": "https://youtube.com/shorts/XpvuhoFU-7E",
+      "post_id": "I2d55pwV0ng",
+      "url": "https://youtube.com/shorts/I2d55pwV0ng",
       "privacy": "private"
     }
   },
-  "due_at": "2027-01-01T22:57:38.000Z",
-  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798717898/mayday/episodes/2027-01-01-bathtub-yacht-01-en/19b0f15488b2aa3201a9.mp4"
+  "due_at": "2027-01-01T22:57:12.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798717898/mayday/episodes/2027-01-01-bathtub-yacht-01-en/19b0f15488b2aa3201a9.mp4",
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2027-01-01T22:57:38.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b355d4b6fcef7f14c23e449",
+          "cover_s": 2.5,
+          "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798717898/mayday/episodes/2027-01-01-bathtub-yacht-01-en/19b0f15488b2aa3201a9.mp4",
+          "swapped_at": "2026-12-31T11:51:41Z",
+          "render_commit": "f6ba1fe4549b0344babe6834c23d52fc2cb3fcd7"
+        },
+        "tiktok": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b355d4b066df54c82ad1b88",
+          "cover_s": 2.5,
+          "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798717898/mayday/episodes/2027-01-01-bathtub-yacht-01-en/19b0f15488b2aa3201a9.mp4",
+          "swapped_at": "2026-12-31T11:51:41Z",
+          "render_commit": "f6ba1fe4549b0344babe6834c23d52fc2cb3fcd7"
+        },
+        "youtube": {
+          "ok": true,
+          "via": "direct",
+          "post_id": "XpvuhoFU-7E",
+          "url": "https://youtube.com/shorts/XpvuhoFU-7E",
+          "privacy": "private"
+        }
+      }
+    }
+  ]
 }
