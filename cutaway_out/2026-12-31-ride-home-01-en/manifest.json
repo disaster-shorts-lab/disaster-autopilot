@@ -81,10 +81,7 @@
       "movimiento: cortes secos = 21 (objetivo <= 12)",
       "color: quemado % 33 (bien: 0–24) de 3.0 a 7.5 s",
       "color: quemado % 36 (bien: 0–24) de 8.5 a 10.5 s",
-      "color: quemado % 64 (bien: 0–24) de 38.5 a 40.0 s",
-      "ensayo: cal_leaf y cal_leaf están en el mismo sitio y pueden parpadear en 39.0 s «January sixth»",
-      "ensayo: el letrero «FRAGILE» se corta por el borde (13 %) en 43.0 s «But nobody»",
-      "ensayo: el letrero «TO: MY HOUSE» se corta por el borde (12 %) en 43.0 s «But nobody»"
+      "color: quemado % 64 (bien: 0–24) de 38.5 a 40.0 s"
     ],
     "motion": {
       "any_moving_pct": 97.9,
@@ -111,10 +108,10 @@
   },
   "takes": {
     "pieces": 62,
-    "draw_s": 53.5,
-    "keep_s": 0.0
+    "draw_s": 0.0,
+    "keep_s": 53.5
   },
-  "commit": "5b7f9fdd616f71f9d6624530613a305c6bc756c4",
+  "commit": "d4af9d6465a9120ef81d387a976c9bc5511dab5e",
   "audio_sync": {
     "cuts": 11,
     "on_beat_pct": 63.6,
