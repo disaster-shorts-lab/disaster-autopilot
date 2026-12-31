@@ -1,0 +1,27 @@
+{
+  "episode_id": "2026-12-31-last-one-left-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b361a99897ea29066f8a1de",
+      "cover_s": 2.33
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b361a991ce30ac4b760bf20",
+      "cover_s": 2.33
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "eI4i6LXemCg",
+      "url": "https://youtube.com/shorts/eI4i6LXemCg",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2026-12-31T22:57:21.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798707862/mayday/episodes/2026-12-31-last-one-left-01-en/41018c83e8ae527a878b.mp4"
+}
