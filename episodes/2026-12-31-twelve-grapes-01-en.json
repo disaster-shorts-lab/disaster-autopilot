@@ -1,0 +1,1172 @@
+{
+ "episode_id": "2026-12-31-twelve-grapes-01-en",
+ "title": "What If You Spent New Year's With A Mexican Family?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "barbacoa",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "barrio + Nochevieja: las tradiciones de las uvas con la familia mexicana de la carne asada; todo a la vez y todo se cumple",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "You're the only white guy at the New Year's party. And abuela hands you twelve grapes.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xwaa",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "NEW YEAR'S WITH A",
+      "hi": "MEXICAN FAMILY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're the",
+      "bg": "toon_xwaa",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "party"
+      ],
+      "shows": "party",
+      "card": 1,
+      "time_of_day": "night",
+      "title": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And abuela",
+      "bg": "toon_xwab",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "grapes"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "seen": {
+    "guy": "papel_row"
+   }
+  },
+  {
+   "id": "s02",
+   "narration": "Twelve seconds. Twelve grapes. Twelve wishes. Nobody told you they've got seeds.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xwac",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Twelve seconds",
+      "bg": "toon_xwac",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "seconds"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Twelve grapes",
+      "bg": "toon_xwad",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "grapes"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Twelve wishes",
+      "bg": "toon_xwae",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "wishes"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Nobody",
+      "bg": "toon_xwaf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "seeds"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s03",
+   "narration": "You're on grape four. You look like a hamster. And somebody hands you a suitcase.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xwag",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're on",
+      "bg": "toon_xwag",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "four"
+      ],
+      "tag": "4 OF 12",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You look",
+      "bg": "toon_xwah",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hamster"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And somebody",
+      "bg": "toon_xwai",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "suitcase"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s04",
+   "narration": "You wanna travel? You've gotta run around the block. So you run. And the whole street's running.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xwaj",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You wanna travel",
+      "bg": "toon_xwaj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "travel"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You've gotta",
+      "bg": "toon_xwak",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "block"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you run",
+      "bg": "toon_xwal",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "run"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And the whole",
+      "bg": "toon_xwam",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "running"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "figurative": [
+    "running"
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "You wanna be rich? Yellow underwear. Over the jeans. They insist.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xwan",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You wanna be",
+      "bg": "toon_xwan",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "rich"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Yellow",
+      "bg": "toon_xwao",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "underwear"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Over",
+      "bg": "toon_xwap",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "jeans"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "They insist",
+      "bg": "toon_xwaq",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "insist"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s06",
+   "narration": "You wanna find love? Get under the table. So you get under the table. And there's a tía under there. She winks.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xwar",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You wanna find",
+      "bg": "toon_xwar",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "love"
+      ],
+      "fx": "hearts",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Get under",
+      "bg": "toon_xwas",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "table"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you get",
+      "bg": "toon_xwat",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "under"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And there's",
+      "bg": "toon_xwau",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "tía"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She winks",
+      "bg": "toon_xwav",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "winks"
+      ],
+      "hit": true,
+      "fx": "hearts",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s07",
+   "narration": "Then you walk outside. And somebody throws out a bucket of water. That's for the bad luck. It lands on you. Twice.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xwaw",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then you walk",
+      "bg": "toon_xwaw",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "outside"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And somebody",
+      "bg": "toon_xwax",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "water"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "That's for",
+      "bg": "toon_xway",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "luck"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It lands",
+      "bg": "toon_xwaz",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "lands"
+      ],
+      "hit": true,
+      "fx": "splash",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Twice",
+      "bg": "toon_xwba",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Twice"
+      ],
+      "hit": true,
+      "fx": "splash",
+      "music": "stop",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "figurative": [
+    "throws"
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "Midnight! Forty-seven cousins hug you. You swallow the last grape.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xwbb",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Midnight!",
+      "bg": "toon_xwbb",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Midnight"
+      ],
+      "fx": "fireworks",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Forty-seven",
+      "bg": "toon_xwbc",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "cousins"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You swallow",
+      "bg": "toon_xwbd",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "swallow"
+      ],
+      "hit": true,
+      "tag": "12 OF 12",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "seen": {
+    "grape": "grape_bowl"
+   }
+  },
+  {
+   "id": "s09",
+   "narration": "Next morning. Somebody knocks. You won a trip. You won the lottery. And there's the tía. In a wedding dress.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xwbe",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Next morning",
+      "bg": "toon_xwbe",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "morning"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Somebody knocks",
+      "bg": "toon_xwbf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "knocks"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You won",
+      "bg": "toon_xwbg",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "trip"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You won the",
+      "bg": "toon_xwbh",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "lottery"
+      ],
+      "hit": true,
+      "fx": "cash"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And there's",
+      "bg": "toon_xwbi",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "tía"
+      ],
+      "hit": true,
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "In a wedding",
+      "bg": "toon_xwbj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "dress"
+      ],
+      "hit": true,
+      "music": false,
+      "shows": "wedding"
+     }
+    ]
+   },
+   "figurative": [
+    "trip",
+    "wedding"
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "It works. All of it. And abuela looks at you. She says, how many grapes did you eat?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xwbk",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It works",
+      "bg": "toon_xwbk",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "works"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "All of it",
+      "bg": "toon_xwbl",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "All"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And abuela",
+      "bg": "toon_xwbm",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "looks"
+      ],
+      "hit": true,
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She says",
+      "bg": "toon_xwbn",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "grapes"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   },
+   "figurative": [
+    "eat"
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "You say, thirteen. The music stops. And abuela goes to get the bucket.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xwbo",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say",
+      "bg": "toon_xwbo",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "thirteen"
+      ],
+      "tag": "13",
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The music",
+      "bg": "toon_xwbp",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "stops"
+      ],
+      "hit": true,
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And abuela goes",
+      "bg": "toon_xwbq",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bucket"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿cuántas tradiciones haces tú?; la tía de debajo de la mesa; trece uvas",
+ "end_hold": 1.4
+}

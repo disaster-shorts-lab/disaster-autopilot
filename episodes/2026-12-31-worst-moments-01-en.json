@@ -1,0 +1,1390 @@
+{
+ "episode_id": "2026-12-31-worst-moments-01-en",
+ "title": "What If The TV Showed Your Worst Moments At Midnight?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "susto",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "Nochevieja: tus peores momentos en la tele en vez de la bola (idea de Luis)",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "You're on the couch with your whole family. It's almost midnight. And everybody's watching the ball.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xxaa",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "MIDNIGHT. ON TV:",
+      "hi": "YOUR WORST MOMENTS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're on",
+      "bg": "toon_xxaa",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "family"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's almost",
+      "bg": "toon_xxab",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "midnight"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And everybody's",
+      "bg": "toon_xxac",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "ball"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "figurative": [
+    "watching"
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Ten! Nine! Eight! And the TV goes black.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xxad",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Ten!",
+      "bg": "toon_xxad",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Nine"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And the TV",
+      "bg": "toon_xxae",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "black"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s03",
+   "narration": "Tonight, instead of the ball. Your five worst moments!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xxaf",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Tonight",
+      "bg": "toon_xxaf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "ball"
+      ],
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your five",
+      "bg": "toon_xxag",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "worst"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "boss",
+     "text": "Tonight, instead of the ball. Your five worst moments!"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Number five. You meet Molly at a festival. Molly's not a person. You marry a porta potty. You cry at the wedding.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xxah",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Number five",
+      "bg": "toon_xxah",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Molly"
+      ],
+      "tag": "JULY 2019"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Molly's not",
+      "bg": "toon_xxai",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "person"
+      ],
+      "hit": true,
+      "fx": "hearts"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You marry",
+      "bg": "toon_xxaj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "marry"
+      ],
+      "hit": true,
+      "shows": "wedding"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You cry",
+      "bg": "toon_xxak",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "cry"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "marry",
+    "wedding",
+    "meet"
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Who's Molly? Nobody says a word.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xxal",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Who's",
+      "bg": "toon_xxal",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Molly"
+      ],
+      "music": false,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Nobody",
+      "bg": "toon_xxam",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "word"
+      ],
+      "hit": true,
+      "music": false,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "grandma",
+     "text": "Who's Molly?"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Number four. Your first zaza. You call 911. And you ask them if you're home.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xxan",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Number four",
+      "bg": "toon_xxan",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "zaza"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You call",
+      "bg": "toon_xxao",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "911"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you ask",
+      "bg": "toon_xxap",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "home"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s07",
+   "narration": "So you grab the remote. It won't turn off. You pull the plug. It's still on.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xxaq",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you grab",
+      "bg": "toon_xxaq",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "remote"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It won't",
+      "bg": "toon_xxar",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "off"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You pull",
+      "bg": "toon_xxas",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "plug"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's still",
+      "bg": "toon_xxat",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "on"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "narration": "Number three. You cry over your ex. In her driveway. In the rain. With a guitar. You only know one song. It's Happy Birthday.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xxau",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Number three",
+      "bg": "toon_xxau",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "ex"
+      ],
+      "weather": "rain",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "In her",
+      "bg": "toon_xxav",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "driveway"
+      ],
+      "hit": true,
+      "weather": "rain",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "In the rain",
+      "bg": "toon_xxaw",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "rain"
+      ],
+      "hit": true,
+      "weather": "rain",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "With a guitar",
+      "bg": "toon_xxax",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "guitar"
+      ],
+      "hit": true,
+      "weather": "rain",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You only",
+      "bg": "toon_xxay",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "song"
+      ],
+      "hit": true,
+      "weather": "rain",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's Happy",
+      "bg": "toon_xxaz",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Birthday"
+      ],
+      "hit": true,
+      "weather": "rain",
+      "music": false,
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s09",
+   "narration": "Number two. You're hammered. It's three in the morning. And you think you found the bathroom. It's Grandma's closet.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xxba",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Number two",
+      "bg": "toon_xxba",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "two"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You're hammered",
+      "bg": "toon_xxbb",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hammered"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's three",
+      "bg": "toon_xxbc",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "morning"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you think",
+      "bg": "toon_xxbd",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bathroom"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's Grandma's",
+      "bg": "toon_xxbe",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "closet"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "And I blamed the cat. The cat looks at you.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xxbf",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "grandma",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And I",
+      "bg": "toon_xxbf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "cat"
+      ],
+      "music": false,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cat",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The cat",
+      "bg": "toon_xxbg",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "looks"
+      ],
+      "hit": true,
+      "music": false,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "grandma",
+     "text": "And I blamed the cat."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "And number one. Everybody leans in. It's live. It's you. On this couch. Right now.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xxbh",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And number",
+      "bg": "toon_xxbh",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "one"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Everybody leans",
+      "bg": "toon_xxbi",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "in"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's live",
+      "bg": "toon_xxbj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "live"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's you",
+      "bg": "toon_xxbk",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "you"
+      ],
+      "hit": true,
+      "music": false,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "On this",
+      "bg": "toon_xxbl",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "couch"
+      ],
+      "hit": true,
+      "music": false,
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "Three! Two! One! Happy New Year!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xxbm",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Three!",
+      "bg": "toon_xxbm",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Two"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Happy",
+      "bg": "toon_xxbn",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Year"
+      ],
+      "hit": true,
+      "fx": "fireworks",
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "Coming up next. Dad!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xxbo",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Coming",
+      "bg": "toon_xxbo",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "next"
+      ],
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Dad!",
+      "bg": "toon_xxbp",
+      "insert": "plano",
+      "nudge": false,
+      "hit": true,
+      "music": false,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "boss",
+     "text": "Coming up next. Dad!"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "All right. Everybody to bed.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xxbq",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "All right",
+      "bg": "toon_xxbq",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "right"
+      ],
+      "music": false,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Everybody",
+      "bg": "toon_xxbr",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bed"
+      ],
+      "hit": true,
+      "music": false,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "dad",
+     "text": "All right. Everybody to bed."
+    }
+   ]
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿cuál sería tu número uno?; «And I blamed the cat»; el top 100 de papá",
+ "end_hold": 1.2
+}

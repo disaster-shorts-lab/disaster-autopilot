@@ -1150,6 +1150,30 @@ def cues(kind: str, o: dict, dur: float) -> list[Cue]:
     if kind == "door_in":
         ks = [max(0.0, float(t)) for t in (g("knock") or []) if isinstance(t, (int, float)) and -0.2 < t < 60]; op = grows("open")
         return [("knock", t, 0.6) for t in ks] + [("creak", max(0.0, t), 0.3) for t in op[:1]] + [("whoosh", max(0.0, t), 0.3) for t in grows("note")[:1]]
+    # Nochevieja (31-12-2026, Pieces36.ts)
+    if kind == "tv_show":
+        out = []
+        for i, row in enumerate(g("say") or []):
+            t, name = row[0], (row[1] or [""])[0]
+            if isinstance(t, (int, float)) and -0.2 < t < 60:
+                out += [("tv_off", max(0.0, float(t)), 0.7)] if name == "OFF" else [("tv_on", max(0.0, float(t)), 0.5), ("thud", max(0.0, float(t)) + 0.04, 0.45)]
+        return out
+    if kind == "goat":
+        if g("gold"):
+            return [("sparkle", 0.1, 0.4)]
+        return [("sheep", max(0.0, f("shake", 0.25)) if g("shake") is not None else 0.25, 0.5), ("bells", 0.1, 0.16)]
+    if kind == "ship_box":
+        return [("flop", max(0.0, t), 0.55) for t in grows("open")[:1]] + ([("thud", 0.1, 0.35), ("thud", 0.55, 0.3)] if g("hop") else [])
+    if kind == "list_paper":
+        return [("scribble", max(0.0, float(r[0])), 0.4) for r in (g("items") or []) if isinstance(r[0], (int, float)) and -0.2 < r[0] < 60] or [("crumple", 0.05, 0.3)]
+    if kind == "under_bed":
+        return [x for t in (g("boom") or []) if isinstance(t, (int, float)) and -0.2 < t < 60 for x in (("quake", max(0.0, float(t)), 0.7), ("creak", max(0.0, float(t)) + 0.1, 0.3))]
+    if kind == "year_line":
+        return [("zap", 0.05, 0.22)]
+    if kind == "bear_pal":
+        return [("thud", 0.1, 0.5)]
+    if kind == "rope_line":
+        return [("flop", 0.1, 0.3)]
     if kind == "barricade":
         return [("thud", max(0.0, float(t)), 0.8) for t in (g("at") or []) if isinstance(t, (int, float)) and -0.2 < t < 60]
     if kind == "pan_fall":

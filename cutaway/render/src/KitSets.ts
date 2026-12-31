@@ -65,6 +65,7 @@ import * as PM32 from "./Pieces32";
 import * as PM33 from "./Pieces33";
 import * as PM34 from "./Pieces34";
 import * as PM35 from "./Pieces35";
+import * as PM36 from "./Pieces36";
 import { buildSeat } from "./Seats";
 import { stunt } from "./Stunts";
 import { menuBoard, menuFor, menuSize } from "./Boards";
@@ -2338,6 +2339,26 @@ export const PROPS: Record<string, PropFn> = {
   dumb_chart(A, k, x, z, ry, o) { PM34.dumbChart(k, own(k, x, z, ry, o), o); void A; },
   binder_page(A, k, x, z, ry, o) { PM34.binderPage(k, own(k, x, z, ry, o), o); void A; },
   tiny_report(A, k, x, z, ry, o) { PM34.tinyReport(k, own(k, x, z, ry, o), o); void A; },
+  tv_show(A, k, x, z, ry, o) { PM36.tvShow(k, own(k, x, z, ry, o), o); void A; },
+  grape_bowl(A, k, x, z, ry, o) { PM36.grapeBowl(k, own(k, x, z, ry, o), o); void A; },
+  undies_on(A, k, x, z, ry, o) { PM36.undiesOn(k, own(k, x, z, ry, o), o); void A; },
+  year_line(A, k, x, z, ry, o) { PM36.yearLine(k, own(k, x, z, ry, o), o); void A; },
+  ship_box(A, k, x, z, ry, o) { PM36.shipBox(k, own(k, x, z, ry, o), o); void A; },
+  rope_line(A, k, x, z, ry, o) { PM36.ropeLine(k, own(k, x, z, ry, o), o); void A; },
+  list_paper(A, k, x, z, ry, o) { PM36.listPaper(k, own(k, x, z, ry, o), o); void A; },
+  sash_on(A, k, x, z, ry, o) { PM36.sashOn(k, own(k, x, z, ry, o), o); void A; },
+  under_bed(A, k, x, z, ry, o) { PM36.underBed(k, own(k, x, z, ry, o), o); void A; },
+  goat(A, k, x, z, ry, o) { PM36.goat(k, own(k, x, z, ry, o), o); void A; },
+  vacuum_pal(A, k, x, z, ry, o) { PM36.vacuumPal(k, own(k, x, z, ry, o), o); void A; },
+  couch_pal(A, k, x, z, ry, o) { PM36.couchPal(k, own(k, x, z, ry, o), o); void A; },
+  bear_pal(A, k, x, z, ry, o) { PM36.bearPal(k, own(k, x, z, ry, o), o); void A; },
+  violin_on(A, k, x, z, ry, o) { PM36.violinOn(k, own(k, x, z, ry, o), o); void A; },
+  stache_on(A, k, x, z, ry, o) { PM36.stacheOn(k, own(k, x, z, ry, o), o); void A; },
+  mannequin(A, k, x, z, ry, o) { PM36.mannequin(k, own(k, x, z, ry, o), o); void A; },
+  cheek_balls(A, k, x, z, ry, o) { PM36.cheekBalls(k, own(k, x, z, ry, o), o); void A; },
+  table_top(A, k, x, z, ry, o) { PM36.tableTop(k, own(k, x, z, ry, o), o); void A; },
+  bucket_pour(A, k, x, z, ry, o) { PM36.bucketPour(k, own(k, x, z, ry, o), o); void A; },
+  moon_big(A, k, x, z, ry, o) { PM36.moonBig(k, own(k, x, z, ry, o), o); void A; },
   hoodie_hall(A, k, x, z, ry, o) { PM35.hoodieHall(k, own(k, x, z, ry, o), o); void A; },
   one_hoodie(A, k, x, z, ry, o) { PM35.oneHoodie(k, own(k, x, z, ry, o), o); void A; },
   peep_hole(A, k, x, z, ry, o) { PM35.peepHole(k, own(k, x, z, ry, o), o); void A; },
