@@ -121,6 +121,14 @@ def main():
                     print("sin portada:", ep, str(err)[:120])
             videos.append({"id": ep, "canal": canal, "titulo": extra["titulos"].get(corto, corto.replace("-", " ")),
                            "prueba": bool(info.get("prueba")), "foto": os.path.exists(foto), "sale": sale})
+    for ep, cuando in extra.get("previstos", {}).items():   # hueco reservado, aún sin programar
+        if any(v["id"] == ep for v in videos):
+            continue
+        h, corto = hora(cuando), re.sub(r"^\d{4}-\d\d-\d\d-|-\d\d-en$", "", ep)
+        horas = {"instagram": h - dt.timedelta(hours=3), "tiktok": h, "youtube": h}
+        videos.append({"id": ep, "canal": "earl", "titulo": extra["titulos"].get(corto, corto), "prueba": False,
+                       "foto": os.path.exists(os.path.join(a.carpeta, "fotos", ep + ".jpg")),
+                       "sale": [{"red": r, "hora": x.isoformat(timespec="minutes"), "estado": "previsto", "enlace": None} for r, x in horas.items()]})
     videos.sort(key=lambda v: min(s["hora"] for s in v["sale"]))
     with open(os.path.join(a.carpeta, "datos.json"), "w") as f:
         json.dump({"leido": ahora.isoformat(timespec="minutes"), "desde": desde, "videos": videos}, f, ensure_ascii=False, indent=0)

@@ -1,5 +1,5 @@
 {
- "nota": "Nombres en español para el calendario de Luis (scripts/dev/calendario.py). horas: hora real de YouTube cuando se cambió a mano en YouTube Studio.",
+ "nota": "Nombres en español para el calendario de Luis (scripts/dev/calendario.py). horas: hora real de YouTube cuando se cambió a mano en YouTube Studio. previstos: vídeos con hueco reservado y aún sin programar (hora de YouTube y TikTok; Instagram, 3 h antes). Salen como «Por hacer» y desaparecen de aquí solos en cuanto están en Buffer.",
  "horas": {
   "2026-12-30-her-friends-01-en": {
    "youtube": "2026-12-30T16:02:00+01:00",
@@ -117,5 +117,14 @@
   "under-the-bed": "Fumado debajo de la cama con los fuegos",
   "only-sober-one": "El único sobrio de la noche",
   "drunk-list": "Los propósitos escritos borracho"
+ },
+ "previstos": {
+  "2027-01-03-got-the-ring-01-en": "2027-01-03T19:00:00+01:00",
+  "2027-01-03-wrong-house-dad-01-en": "2027-01-03T21:30:00+01:00",
+  "2027-01-03-guy-following-01-en": "2027-01-04T00:00:00+01:00",
+  "2027-01-04-dad-real-quick-01-en": "2027-01-04T19:00:00+01:00",
+  "2027-01-04-taxi-horizon-01-en": "2027-01-04T21:30:00+01:00",
+  "2027-01-04-mall-paranoia-01-en": "2027-01-05T00:00:00+01:00",
+  "2027-01-05-cop-game-show-01-en": "2027-01-05T19:00:00+01:00"
  }
 }
