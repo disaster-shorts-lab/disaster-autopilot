@@ -7,17 +7,10 @@
   "jumps": [],
   "rolls": [],
   "lens": [],
-  "median_px": 1.78
+  "median_px": 1.86
  },
  "bodies": [],
- "faces": [
-  [
-   1151,
-   21,
-   "hero#14",
-   "cortada"
-  ]
- ],
+ "faces": [],
  "pops": [],
  "unseen": [],
  "texts": [
@@ -29,11 +22,40 @@
   ]
  ],
  "veils": [],
- "arms": [],
+ "arms": [
+  [
+   708,
+   1,
+   "girlfriend",
+   "derecho",
+   "cabeza",
+   2.7
+  ]
+ ],
  "held": [],
  "sunk": [],
+ "waists": [],
+ "loose": {
+  "air": [
+   [
+    216,
+    "girlfriend",
+    "cross_arms",
+    0.988
+   ],
+   [
+    216,
+    "hero",
+    "wave",
+    0.885
+   ]
+  ],
+  "hold": [],
+  "flick": []
+ },
  "warnings": [
-  "ensayo: hero#14, con la cara cortada 0.7 s desde 38.4 s «So you»",
+  "ensayo: girlfriend flota a 99 cm del suelo en 7.2 s «It»",
+  "ensayo: hero flota a 88 cm del suelo en 7.2 s «It»",
   "ensayo: el letrero «THE BATHTUB» se corta por el borde (41 %) en 54.0 s «Your»"
  ]
 }
