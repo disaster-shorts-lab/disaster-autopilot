@@ -1271,3 +1271,14 @@ Salido de mirar cuatro vídeos plano a plano: en uno de cada cuatro había un r�
 - **El haz de una farola no corta a nadie** (`Atmos.lampCone`): se dibuja a la profundidad del poste, así que quien está por delante lo tapa entero. Un haz nuevo en el que pueda haber gente se hace igual (`fanDepth`).
 - **De noche, a quien está debajo de una farola le llega su luz** (`Paint.poolAt`, `Cel.poolGlow`): la piel deja de ser gris malva y sigue siendo de noche. Fuera del charco, como siempre.
 - **El número de la casa** se cambia de lado si la puerta está abierta (`Fronts.houseFront`, `open`).
+
+## 58. Lo que cantaba en los vídeos enteros: mesas, puertas, barba de abuelo, árboles y noche (31-12-2026, mirados plano a plano los cuatro programados para el 1 y el 2 de enero; automático en los dos canales)
+- **Una mesa no es un tablón en el aire** (`KitSets.legsIn`): si cruza el cuadro de lado a lado y no se le ve ninguna pata, las patas se arriman hasta que se ven. En un despacho o en un juicio, con alguien detrás, va cerrada por delante hasta el suelo. `"legs": true` en la pieza `table` la deja abierta.
+- **Una puerta va en la pared** (`KitSets.toWall`): la que un sitio deja suelta en medio de la habitación se lleva a la del fondo, al mismo sitio de la pantalla, y la ventana automática la esquiva. Se queda donde está si hay alguien pegado a ella o si es un primer plano.
+- **Lo que va encima de una mesa se apoya en ella** (`Footing.onTables`): con `y` igual a la altura de la mesa vale; el tablero mide cinco centímetros y medio y antes se hundía la mitad.
+- **Barba de abuelo**: `HeadBits.grandBeard(root, len)` (`len` en cráneos: 1,5 al pecho, 2,1 a la barriga). De una pieza, con su bigote, para cualquiera del reparto. Nunca bolas ni tubos colgando.
+- **Árboles y piedras, con la luz limpia**: la copa y el tronco no reciben su propia sombra (salía a manchas); y solo cuenta como «cara plana» lo que es plano de verdad (`Cel.ts`, `celFlat`): en una curva muy abierta vista de cerca (una piedra, un capó) la luz hacía escalones.
+- **Earl sin gorra, por detrás**: el pelo de la nuca acaba en redondo (`HeadBits.mulletGeo`).
+- **Lo menudo que cuelga dentro de una pieza grande no deja sombra** (`Tidy.selfShade`): en la pared salía una mancha gris sin dueño. En una fachada, sí.
+- **De noche nadie tiene cara de difunto** (`Cel.MOONLIT`): a la luz de la luna, la mitad del calor que da una farola.
+- **Para un fondo nuevo**, lo que ya está dibujado: `tree`, `pine`, `palm`, `cactus`, `rock`, `hide_bush`, las casas (`porch_house`, `cottage`, `twin_houses`), `Garden.leafBall` para una mata y `Vistas.ts` para ciudad y mar. Una copa hecha con bolas aplastadas parece un platillo, y una casa sin nada al pie, flota.
