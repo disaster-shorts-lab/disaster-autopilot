@@ -88,41 +88,40 @@
     "passed": true,
     "problems": [],
     "warnings": [
-      "movimiento: cortes secos = 15 (objetivo <= 12)",
-      "color: sombras grises de 72.0 a 73.0 s",
-      "color: sombras grises de 74.0 a 75.5 s",
-      "ensayo: a otis se le mete el brazo izquierdo en el cuerpo del de al lado (4 cm) en 81.0 s «You saved»",
-      "ensayo: hero#10, con la cara cortada 1.4 s desde 10.5 s «He weighs»",
-      "ensayo: hero#10, con la cara cortada 0.4 s desde 48.6 s «Through airport»",
-      "ensayo: cop#11, con la cara cortada 0.7 s desde 49.5 s «Through airport»",
-      "ensayo: el letrero «OPEN» se corta por el borde (58 %) en 26.2 s «You find»",
-      "ensayo: el letrero «FRIES  $3.99» se corta por el borde (52 %) en 28.4 s «He works»",
-      "ensayo: el letrero «WRAP  $8.99» se corta por el borde (52 %) en 28.4 s «He works»"
+      "movimiento: cortes secos = 18 (objetivo <= 12)",
+      "color: sombras grises de 31.0 a 32.0 s"
     ],
     "motion": {
-      "any_moving_pct": 96.6,
-      "local_moving_pct": 96.5,
-      "dead_pct": 3.4,
-      "longest_dead_s": 0.4,
-      "moving_area_pct": 14.5,
-      "composition_change_s": 3.17,
-      "hard_cuts": 15
+      "any_moving_pct": 97.5,
+      "local_moving_pct": 97.1,
+      "dead_pct": 2.5,
+      "longest_dead_s": 0.37,
+      "moving_area_pct": 17.9,
+      "composition_change_s": 3.05,
+      "hard_cuts": 18
     },
     "color": {
-      "claridad": 57.7,
-      "contraste": 24.5,
-      "negro %": 2.2,
+      "claridad": 52.3,
+      "contraste": 24.0,
+      "negro %": 1.5,
       "quemado %": 0.0,
-      "color": 30.6,
-      "sombra": 25.7
+      "color": 32.5,
+      "sombra": 24.8
     },
     "duration_s": 85.53,
     "lufs": -14.1,
-    "size_mb": 60.0,
+    "size_mb": 76.3,
     "flashes": [],
-    "redrawn": []
+    "redrawn": [
+      40.6
+    ]
   },
-  "commit": "cbed2a80ccacab638e336a4cd12d28d393616256",
+  "takes": {
+    "pieces": 88,
+    "draw_s": 85.5,
+    "keep_s": 0.0
+  },
+  "commit": "f6ba1fe4549b0344babe6834c23d52fc2cb3fcd7",
   "audio_sync": {
     "cuts": 13,
     "on_beat_pct": 53.8,
