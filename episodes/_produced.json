@@ -3705,6 +3705,32 @@
         "publish_run": 52816270192
       },
       "note": "Producción automática (GitHub) 21:30. QA superado (85.53 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+    },
+    {
+      "id": "2026-12-31-ride-home-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 52908710076,
+      "render": {
+        "qa": "passed",
+        "duration_s": 53.47,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 63.6
+      },
+      "scheduled_at": "2026-12-31T18:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-31T16:58:00.000Z",
+        "publish_run": 52908710076
+      },
+      "note": "Producción automática (GitHub) 18:00. QA superado (53.47 s, -14.0 LUFS); redes: instagram ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ],
   "series_pending": []
