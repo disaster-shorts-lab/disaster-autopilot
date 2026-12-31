@@ -1,0 +1,101 @@
+{
+ "camera": {
+  "frames": 1629,
+  "still_pct": 3.3,
+  "longest_still_s": 1.57,
+  "longest_still_at": 1582,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.68
+ },
+ "bodies": [
+  {
+   "f": 432,
+   "who": "hero#7",
+   "pose": "",
+   "part": "brazo",
+   "piece": "counter",
+   "cm": 5.1,
+   "n": 6,
+   "at": [
+    -0.3112,
+    0.9059,
+    0.0206
+   ],
+   "shape": "Box",
+   "beat": 9,
+   "worst": 450
+  }
+ ],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [
+  [
+   231,
+   4,
+   "mocker",
+   "izquierdo",
+   "otro",
+   10.5
+  ],
+  [
+   909,
+   8,
+   "hero",
+   "izquierdo",
+   "cabeza",
+   9.7
+  ],
+  [
+   309,
+   4,
+   "hero",
+   "derecho",
+   "cabeza",
+   5.5
+  ]
+ ],
+ "held": [
+  [
+   531,
+   9,
+   "hero",
+   "notepad",
+   "su cabeza",
+   35.2
+  ],
+  [
+   1431,
+   1,
+   "hero",
+   "mic",
+   "la mesa",
+   8.2
+  ]
+ ],
+ "sunk": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": [
+   [
+    428,
+    "cuadro",
+    "cuadro",
+    2
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: brazo de hero#7 dentro de counter (5 cm) en 14.4 s «You miss»",
+  "ensayo: a mocker se le mete el brazo izquierdo en el cuerpo del de al lado (10 cm) en 7.7 s «Nine!»",
+  "ensayo: a hero se le mete el brazo izquierdo en la cabeza (10 cm) en 30.3 s «You've got»",
+  "ensayo: a hero se le mete el brazo derecho en la cabeza (6 cm) en 10.3 s «Between nine»",
+  "ensayo: a hero, notepad se le mete en su cabeza (35 cm) en 17.7 s «You write»",
+  "ensayo: cuadro y cuadro están en el mismo sitio y pueden parpadear en 14.3 s «You miss»"
+ ]
+}
