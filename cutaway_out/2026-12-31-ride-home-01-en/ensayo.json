@@ -1,0 +1,57 @@
+{
+ "camera": {
+  "frames": 1604,
+  "still_pct": 4.4,
+  "longest_still_s": 1.3,
+  "longest_still_at": 1565,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.66
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   1290,
+   "FRAGILE",
+   13,
+   1.0
+  ],
+  [
+   1290,
+   "TO: MY HOUSE",
+   12,
+   1.0
+  ]
+ ],
+ "veils": [],
+ "arms": [],
+ "held": [],
+ "sunk": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": [
+   [
+    761,
+    "cuadro",
+    "cuadro",
+    1
+   ],
+   [
+    1170,
+    "cal_leaf",
+    "cal_leaf",
+    2
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: cal_leaf y cal_leaf están en el mismo sitio y pueden parpadear en 39.0 s «January sixth»",
+  "ensayo: el letrero «FRAGILE» se corta por el borde (13 %) en 43.0 s «But nobody»",
+  "ensayo: el letrero «TO: MY HOUSE» se corta por el borde (12 %) en 43.0 s «But nobody»"
+ ]
+}

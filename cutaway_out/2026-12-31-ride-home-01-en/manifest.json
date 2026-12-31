@@ -1,0 +1,123 @@
+{
+  "episode_id": "2026-12-31-ride-home-01-en",
+  "title": "When Your Ride Home Costs $900 On New Year's",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 53.47,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 6.47
+    },
+    {
+      "id": "s02",
+      "start_s": 6.47,
+      "seconds": 4.0
+    },
+    {
+      "id": "s03",
+      "start_s": 10.47,
+      "seconds": 4.2
+    },
+    {
+      "id": "s04",
+      "start_s": 14.67,
+      "seconds": 5.6
+    },
+    {
+      "id": "s05",
+      "start_s": 20.27,
+      "seconds": 3.97
+    },
+    {
+      "id": "s06",
+      "start_s": 24.23,
+      "seconds": 2.73
+    },
+    {
+      "id": "s07",
+      "start_s": 26.97,
+      "seconds": 3.93
+    },
+    {
+      "id": "s08",
+      "start_s": 30.9,
+      "seconds": 4.57
+    },
+    {
+      "id": "s09",
+      "start_s": 35.47,
+      "seconds": 3.27
+    },
+    {
+      "id": "s10",
+      "start_s": 38.73,
+      "seconds": 5.13
+    },
+    {
+      "id": "s11",
+      "start_s": 43.87,
+      "seconds": 3.87
+    },
+    {
+      "id": "s12",
+      "start_s": 47.73,
+      "seconds": 5.73
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 0.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 21 (objetivo <= 12)",
+      "color: quemado % 33 (bien: 0–24) de 3.0 a 7.5 s",
+      "color: quemado % 36 (bien: 0–24) de 8.5 a 10.5 s",
+      "color: quemado % 64 (bien: 0–24) de 38.5 a 40.0 s",
+      "ensayo: cal_leaf y cal_leaf están en el mismo sitio y pueden parpadear en 39.0 s «January sixth»",
+      "ensayo: el letrero «FRAGILE» se corta por el borde (13 %) en 43.0 s «But nobody»",
+      "ensayo: el letrero «TO: MY HOUSE» se corta por el borde (12 %) en 43.0 s «But nobody»"
+    ],
+    "motion": {
+      "any_moving_pct": 97.9,
+      "local_moving_pct": 97.8,
+      "dead_pct": 2.1,
+      "longest_dead_s": 0.33,
+      "moving_area_pct": 25.9,
+      "composition_change_s": 1.62,
+      "hard_cuts": 21
+    },
+    "color": {
+      "claridad": 55.0,
+      "contraste": 22.4,
+      "negro %": 1.0,
+      "quemado %": 0.8,
+      "color": 31.5,
+      "sombra": 18.6
+    },
+    "duration_s": 53.47,
+    "lufs": -14.0,
+    "size_mb": 45.2,
+    "flashes": [],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 62,
+    "draw_s": 53.5,
+    "keep_s": 0.0
+  },
+  "commit": "5b7f9fdd616f71f9d6624530613a305c6bc756c4",
+  "audio_sync": {
+    "cuts": 11,
+    "on_beat_pct": 63.6,
+    "median_offset_ms": 52
+  }
+}
