@@ -1,0 +1,9 @@
+
+import { build } from "esbuild"; import path from "node:path"; import { mkdtempSync } from "node:fs"; import os from "node:os"; import { pathToFileURL } from "node:url";
+const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "getImageData" ? (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : /Gradient$/.test(String(k)) ? () => ({ addColorStop() {} }) : () => {}), set: () => true });
+globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
+const out = path.join(mkdtempSync(path.join(os.tmpdir(), "grupos-")), "s.mjs");
+await build({ stdin: { contents: 'export {__rigTest as R} from "./Toon3D"; export {setUpgrades} from "./upgrades"; export {cloneRig} from "./CelFx"; export * as F from "./Framing"; export * as WL from "./WallLife"; export * as NM from "./Named"; export * as CT from "./Cartoon"; export * as SH from "./Shops"; export {PROPS as PIECES} from "./KitSets"; export * as Cards from "./BandCards"; export * as THREE from "three";', resolveDir: "src" }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error",
+  loader: { ".wasm": "binary", ".woff2": "dataurl", ".ttf": "dataurl", ".png": "dataurl", ".jpg": "dataurl" }, banner: { js: 'import {createRequire as __cr} from "node:module"; const require=__cr(import.meta.url);' } });
+const MOD = await import(pathToFileURL(out).href), { R, F, WL, NM, CT, SH, PIECES, setUpgrades, cloneRig, THREE } = MOD; setUpgrades(["clay_depth", "tight_frame", "cast_v2", "body_v2", "hero_body", "hd_3d", "cel_look"]);
+console.log(JSON.stringify(["THURSDAY 3:12 AM", "THE NEXT MORNING", "2 HOURS LATER", "SUNDAY 6:30 PM", "12:00 PM", "MIDNIGHT", "9 PM"].map((q) => MOD.Cards.hourOf(q))));
