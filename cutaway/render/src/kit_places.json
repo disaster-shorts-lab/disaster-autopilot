@@ -226046,6 +226046,9729 @@
      }
     ]
    ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxaa",
+   "desc": "the living room on New Year's Eve: he sits in the middle of the couch with his whole family, all of them with party hats, very excited, in the living room at night",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.95,
+     0,
+     {
+      "w": 2.9
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.05,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     -0.78,
+     0.1,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.62,
+     -0.78,
+     -0.1,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     -1.2,
+     -0.3,
+     0.3,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     1.2,
+     -0.3,
+     -0.3,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 6.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.85
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxab",
+   "desc": "close-up of him between his mom and his dad with party hats, his mom squeezes his cheek, he is happy, in the living room at night",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     -0.45,
+     0.3,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "love"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.62,
+     -0.45,
+     -0.3,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.41
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxac",
+   "desc": "the big TV of the living room: the New Year's ball goes down over the city, in the living room at night",
+   "props": [
+    [
+     "tv_show",
+     0,
+     -1.0,
+     0,
+     {
+      "say": [
+       [
+        -9,
+        [
+         "BALL"
+        ]
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.9,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.14
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxad",
+   "desc": "the whole family counts with their arms up in front of the couch, party hats and confetti, in the living room at night",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0.0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     -0.8,
+     -0.2,
+     0.2,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.8,
+     -0.2,
+     -0.2,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     -0.75,
+     0,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     -0.75,
+     0,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 6.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.67
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxae",
+   "desc": "the TV: the ball disappears and the screen goes black, in the living room at night",
+   "props": [
+    [
+     "tv_show",
+     0,
+     -1.0,
+     0,
+     {
+      "say": [
+       [
+        -9,
+        [
+         "BALL"
+        ]
+       ],
+       [
+        "m0-.05",
+        [
+         "OFF"
+        ]
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.9,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0,
+      "d": 4.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.05
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a1a4a",
+   "floor": "#2a1a3a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "xxaf",
+   "desc": "a TV studio: a host with a golden microphone and a huge smile points at us, lights behind him, on a TV show stage",
+   "props": [
+    [
+     "truss_lights",
+     0,
+     -2.6,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.2,
+     0,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "smug",
+        "prop": "mic",
+        "talk": true
+       },
+       {
+        "t": "m0",
+        "pose": "point",
+        "mood": "evil",
+        "prop": "mic",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "news_bar",
+     0,
+     0.62,
+     0,
+     {
+      "y": 0.78,
+      "w": 1.35,
+      "text": "LIVE FROM YOUR PAST"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxag",
+   "desc": "the TV of the living room: big yellow letters on red, YOUR 5 WORST MOMENTS, in the living room at night",
+   "props": [
+    [
+     "tv_show",
+     0,
+     -1.0,
+     0,
+     {
+      "say": [
+       [
+        -9,
+        [
+         "YOUR 5",
+         "WORST",
+         "MOMENTS"
+        ],
+        "#c8202e",
+        "#ffd83a"
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.9,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.96
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6fb04a",
+   "floor": "#6fb04a",
+   "sky": [
+    "#3a2a7a",
+    "#ff8a5a"
+   ],
+   "horizon": "#ff8a5a",
+   "name": "xxah",
+   "desc": "a festival at sunset: he dances alone with sunglasses and his arms open, everybody behind him, at a music festival at sunset in a field",
+   "props": [
+    [
+     "crowd_sea",
+     0,
+     -2.6,
+     0,
+     {
+      "face": 1,
+      "folk": 1,
+      "open": 1,
+      "rows": 3
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "love"
+       }
+      ],
+      "hat": "sunglasses"
+     }
+    ],
+    [
+     "news_bar",
+     0,
+     0.62,
+     0,
+     {
+      "y": 0.78,
+      "w": 1.35,
+      "text": "#5  YOU MEET MOLLY"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.04
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6fb04a",
+   "floor": "#6fb04a",
+   "sky": [
+    "#3a2a7a",
+    "#ff8a5a"
+   ],
+   "horizon": "#ff8a5a",
+   "name": "xxai",
+   "desc": "close-up of him with sunglasses, he hugs the air with a huge smile and hearts around, at a music festival at sunset in a field",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "love"
+       }
+      ],
+      "hat": "sunglasses"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.87
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6fb04a",
+   "floor": "#6fb04a",
+   "sky": [
+    "#3a2a7a",
+    "#ff8a5a"
+   ],
+   "horizon": "#ff8a5a",
+   "name": "xxaj",
+   "desc": "the festival: he kneels and gives a ring to a blue portable toilet with flowers on the door, at a music festival at sunset in a field",
+   "props": [
+    [
+     "porta_potty",
+     0.62,
+     -0.75,
+     -0.25,
+     {}
+    ],
+    [
+     "flower_row",
+     0.62,
+     -0.05,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.55,
+     0.0,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kneel",
+        "mood": "love",
+        "prop": "ring"
+       }
+      ]
+     }
+    ],
+    [
+     "news_bar",
+     0,
+     0.62,
+     0,
+     {
+      "y": 0.78,
+      "w": 1.35,
+      "text": "HE SAID YES"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6fb04a",
+   "floor": "#6fb04a",
+   "sky": [
+    "#3a2a7a",
+    "#ff8a5a"
+   ],
+   "horizon": "#ff8a5a",
+   "name": "xxak",
+   "desc": "the wedding at the festival: he cries with emotion and hugs the portable toilet, which wears a white veil, at a music festival at sunset in a field",
+   "props": [
+    [
+     "porta_potty",
+     0.42,
+     -0.6,
+     -0.2,
+     {}
+    ],
+    [
+     "wedding_arch",
+     0,
+     -1.5,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.38,
+     0.0,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "cry"
+       },
+       {
+        "t": "m0",
+        "pose": "wave",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "confetti_rain",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxal",
+   "desc": "close-up of his grandma on the couch with a party hat, very sweet, she asks who is Molly, in the living room at night",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "confused",
+        "talk": true
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxam",
+   "desc": "the whole family on the couch in silence, everybody looks in a different direction, he sinks in the couch, in the living room at night",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {
+      "w": 2.9
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     -0.66,
+     -0.45,
+     0.1,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.66,
+     -0.45,
+     -0.1,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.25,
+     -0.05,
+     0.35,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.25,
+     -0.05,
+     -0.35,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 6.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.76
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#bfe0c8",
+   "floor": "#c8a878",
+   "windows": false,
+   "name": "xxan",
+   "desc": "his kitchen at night: he sits on the floor with red eyes and a blanket, staring at a sandwich in his hand, in the kitchen at night",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock",
+        "prop": "sandwich"
+       }
+      ],
+      "state": "stoned"
+     }
+    ],
+    [
+     "news_bar",
+     0,
+     0.62,
+     0,
+     {
+      "y": 0.78,
+      "w": 1.35,
+      "text": "#4  YOUR FIRST ZAZA"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.41
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#bfe0c8",
+   "floor": "#c8a878",
+   "windows": false,
+   "name": "xxao",
+   "desc": "close-up of him with red eyes, he calls on the phone very serious, in the kitchen at night",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "phone",
+        "mood": "scared",
+        "prop": "smartphone",
+        "talk": true
+       }
+      ],
+      "state": "stoned"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.1,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.69
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a6a8a",
+   "floor": "#3a4a5a",
+   "windows": false,
+   "stage": false,
+   "name": "xxap",
+   "desc": "the 911 call center: an operator with a headset looks at us with her mouth open, in the 911 call center",
+   "props": [
+    [
+     "counter",
+     0,
+     0.35,
+     0,
+     {
+      "w": 2.2,
+      "c": "#5a6a8a"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     0,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0",
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ],
+      "hat": "headset"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.14
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxaq",
+   "desc": "he jumps from the couch and presses the remote again and again at the TV, sweating, in the living room at night",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0.0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "grab",
+        "mood": "scared",
+        "prop": "tv_remote"
+       },
+       {
+        "t": "m0",
+        "pose": "panic",
+        "mood": "scared",
+        "prop": "tv_remote"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.5,
+     0.5,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -0.5,
+     -0.5,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.86
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxar",
+   "desc": "the TV: the letters say NICE TRY, in the living room at night",
+   "props": [
+    [
+     "tv_show",
+     0,
+     -1.0,
+     0,
+     {
+      "say": [
+       [
+        -9,
+        [
+         "NICE TRY"
+        ],
+        "#c8202e",
+        "#ffd83a"
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.9,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.87
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxas",
+   "desc": "he holds the plug of the TV in his hand, proud, the cable hangs, in the living room at night",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "smug",
+        "prop": "plug_end"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.78
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxat",
+   "desc": "the TV unplugged on its table, the cable is on the floor and the screen is still on: STILL HERE, in the living room at night",
+   "props": [
+    [
+     "tv_show",
+     0,
+     -1.0,
+     0,
+     {
+      "say": [
+       [
+        -9,
+        [
+         "STILL HERE :)"
+        ],
+        "#c8202e",
+        "#ffd83a"
+       ]
+      ],
+      "cord": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.8,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.06,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.41
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6fa858",
+   "floor": "#6fa858",
+   "sky": [
+    "#26305a",
+    "#4a5a8a"
+   ],
+   "horizon": "#4a5a8a",
+   "name": "xxau",
+   "desc": "the front yard of his ex at night in the rain: he cries with his arms open in front of her house, on the front yard of a house at night in the rain",
+   "props": [
+    [
+     "front_porch",
+     0,
+     -2.4,
+     0,
+     {
+      "c": "#e8d8b0",
+      "door": "#4a7ab0",
+      "number": 7
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "news_bar",
+     0,
+     0.62,
+     0,
+     {
+      "y": 0.78,
+      "w": 1.35,
+      "text": "#3  THE EX"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.22
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6fa858",
+   "floor": "#6fa858",
+   "sky": [
+    "#26305a",
+    "#4a5a8a"
+   ],
+   "horizon": "#4a5a8a",
+   "name": "xxav",
+   "desc": "the front yard of his ex: he is on his knees on the wet driveway, soaked, she looks from the window with her arms crossed, on the front yard of a house at night in the rain",
+   "props": [
+    [
+     "home_window",
+     0.75,
+     -1.7,
+     -0.1,
+     {
+      "who": "girlfriend",
+      "pose": "cross_arms",
+      "mood": "bored"
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     0.1,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kneel",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.04
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6fa858",
+   "floor": "#6fa858",
+   "sky": [
+    "#26305a",
+    "#4a5a8a"
+   ],
+   "horizon": "#4a5a8a",
+   "name": "xxaw",
+   "desc": "close-up of him with his face soaked and his mouth wide open, crying in the rain, on the front yard of a house at night in the rain",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "scream",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 3.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.42
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6fa858",
+   "floor": "#6fa858",
+   "sky": [
+    "#26305a",
+    "#4a5a8a"
+   ],
+   "horizon": "#4a5a8a",
+   "name": "xxax",
+   "desc": "he plays the guitar in the rain with his eyes closed, full of feeling, on the front yard of a house at night in the rain",
+   "props": [
+    [
+     "front_porch",
+     0,
+     -2.4,
+     0,
+     {
+      "c": "#e8d8b0",
+      "door": "#4a7ab0",
+      "number": 7
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "cry"
+       }
+      ]
+     }
+    ],
+    [
+     "guitar_held",
+     0.03,
+     0.22,
+     0,
+     {
+      "y": 1.02
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.32
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6fa858",
+   "floor": "#6fa858",
+   "sky": [
+    "#26305a",
+    "#4a5a8a"
+   ],
+   "horizon": "#4a5a8a",
+   "name": "xxay",
+   "desc": "close-up: he sings with one hand on his heart, very intense, and holds the guitar, on the front yard of a house at night in the rain",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "cry",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "guitar_held",
+     0.03,
+     0.22,
+     0,
+     {
+      "y": 1.02
+     }
+    ],
+    [
+     "music_notes",
+     0,
+     -0.4,
+     0,
+     {
+      "y": 2.05,
+      "w": 2.2,
+      "h": 0.7,
+      "n": 6
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.96
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6fa858",
+   "floor": "#6fa858",
+   "sky": [
+    "#26305a",
+    "#4a5a8a"
+   ],
+   "horizon": "#4a5a8a",
+   "name": "xxaz",
+   "desc": "his ex on her porch in the rain with a birthday cake with candles in front of her, she does not understand, on the front yard of a house at night in the rain",
+   "props": [
+    [
+     "front_porch",
+     0,
+     -2.0,
+     0,
+     {
+      "c": "#e8d8b0",
+      "door": "#4a7ab0",
+      "number": 7
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.3,
+     -0.3,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     0.1,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "cry",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "guitar_held",
+     -0.38,
+     0.38,
+     0.4,
+     {
+      "y": 1.02
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxba",
+   "desc": "his living room on the TV: the family leans towards the screen with their eyes wide open, he covers his face, in the living room at night",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {
+      "w": 2.9
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared"
+       },
+       {
+        "t": "m0",
+        "pose": "cover",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.66,
+     -0.45,
+     0.1,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.66,
+     -0.45,
+     -0.1,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.25,
+     -0.05,
+     0.35,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.25,
+     -0.05,
+     -0.35,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 5.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.31
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a5a7a",
+   "floor": "#5a3a34",
+   "windows": false,
+   "name": "xxbb",
+   "desc": "a dark hallway: he staggers with a Christmas hat, one eye closed, very drunk, in the hallway at night",
+   "props": [
+    [
+     "actor",
+     -0.5,
+     -0.1,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "happy",
+        "to": [
+         0.35,
+         0.0
+        ],
+        "T": 1.6,
+        "ry": 0.5
+       }
+      ],
+      "state": "drunk",
+      "hat": "santa"
+     }
+    ],
+    [
+     "news_bar",
+     0,
+     0.62,
+     0,
+     {
+      "y": 0.78,
+      "w": 1.35,
+      "text": "#2  CHRISTMAS. 3 A.M."
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a5a7a",
+   "floor": "#5a3a34",
+   "windows": false,
+   "name": "xxbc",
+   "desc": "the clock on the wall of the hallway: three in the morning, he looks at it under it with one eye closed, in the hallway at night",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -2.0,
+     0,
+     {
+      "items": [
+       [
+        "clock",
+        0,
+        2.75,
+        1.0,
+        1.0,
+        0,
+        {
+         "at": [
+          3,
+          0
+         ]
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "confused"
+       }
+      ],
+      "state": "drunk",
+      "hat": "santa"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.0,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        0.7,
+        {
+         "d": 4.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a5a7a",
+   "floor": "#5a3a34",
+   "windows": false,
+   "name": "xxbd",
+   "desc": "he opens a wooden door with a big smile of relief, in the hallway at night",
+   "props": [
+    [
+     "door_in",
+     0,
+     -1.1,
+     0,
+     {
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        "m0-.3",
+        0
+       ],
+       [
+        "m0+.2",
+        -1.1
+       ]
+      ],
+      "n": false
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -0.4,
+     2.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "open_door",
+        "mood": "love",
+        "ry": 2.6
+       }
+      ],
+      "state": "drunk",
+      "hat": "santa"
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.03,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8a6a9a",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "life": false,
+   "name": "xxbe",
+   "desc": "inside a closet full of grandma's coats seen from the front: he is with his back to us between the hangers, very relaxed, looking at the ceiling, in the bedroom at night",
+   "props": [
+    [
+     "closet_rail",
+     0,
+     -1.3,
+     0,
+     {
+      "w": 3.2
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     3.14,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy",
+        "ry": 3.14
+       }
+      ],
+      "state": "drunk",
+      "hat": "santa"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.14
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxbf",
+   "desc": "close-up of his grandma on the couch, she understands everything at last, a hand on her chest, in the living room at night",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock",
+        "talk": true
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxbg",
+   "desc": "close-up of the cat on the arm of the couch, it looks at him with hatred, in the living room at night",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     0,
+     {
+      "who": "cat",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 0.75,
+      "pitch": 0.05,
+      "d": 3.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.06
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxbh",
+   "desc": "the whole family stands up and leans towards the screen, almost touching it, he is behind them with his hands on his head, in the living room at night",
+   "props": [
+    [
+     "actor",
+     -0.75,
+     -0.1,
+     0.2,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.75,
+     -0.1,
+     -0.2,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.3,
+     0.15,
+     0.1,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.32,
+     0.15,
+     -0.1,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.85,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.86
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxbi",
+   "desc": "the TV of the living room: big letters, NUMBER ONE, in the living room at night",
+   "props": [
+    [
+     "tv_show",
+     0,
+     -1.0,
+     0,
+     {
+      "say": [
+       [
+        -9,
+        [
+         "NUMBER",
+         "ONE"
+        ],
+        "#c8202e",
+        "#ffd83a"
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.9,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.96
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxbj",
+   "desc": "the TV: big letters, LIVE, and THIS COUCH, in the living room at night",
+   "props": [
+    [
+     "tv_show",
+     0,
+     -1.0,
+     0,
+     {
+      "say": [
+       [
+        -9,
+        [
+         "LIVE"
+        ],
+        "#1d1d28",
+        "#ff4a5a"
+       ],
+       [
+        "m0+.35",
+        [
+         "THIS",
+         "COUCH"
+        ],
+        "#1d1d28",
+        "#ffffff"
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.9,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.96
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxbk",
+   "desc": "from the TV we see him sitting on the couch between his family, he slowly raises his hand and sees himself, in the living room at night",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {
+      "w": 2.9
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "confused"
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.66,
+     -0.45,
+     0.1,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.66,
+     -0.45,
+     -0.1,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.25,
+     -0.05,
+     0.35,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.25,
+     -0.05,
+     -0.35,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "news_bar",
+     0,
+     0.62,
+     0,
+     {
+      "y": 0.78,
+      "w": 1.35,
+      "text": "#1  RIGHT NOW"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 6.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.58
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxbl",
+   "desc": "close-up of him, he moves one hand to check it, the camera of the TV zooms on his face, in the living room at night",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       },
+       {
+        "t": "m0",
+        "pose": "wave",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "news_bar",
+     0,
+     0.62,
+     0,
+     {
+      "y": 0.78,
+      "w": 1.35,
+      "text": "IT'S HIM"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxbm",
+   "desc": "fireworks outside: the family around the couch counts with half a smile, he hides his face behind a pillow, in the living room at night",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "sad",
+        "prop": "pillow"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.3,
+     0.4,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -0.3,
+     -0.4,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.95
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxbn",
+   "desc": "the whole family hugs him on the couch while confetti falls, he cries, in the living room at night",
+   "props": [
+    [
+     "confetti_rain",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "cry"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     -0.12,
+     0.5,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "love"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     -0.12,
+     -0.5,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "love"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     -0.6,
+     0.3,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.75,
+     -0.6,
+     -0.3,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "laugh",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.04
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#5a1a4a",
+   "floor": "#2a1a3a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "xxbo",
+   "desc": "the TV host points at us with an evil smile, a bar says COMING UP NEXT, on a TV show stage",
+   "props": [
+    [
+     "truss_lights",
+     0,
+     -2.6,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.2,
+     0,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "evil",
+        "prop": "mic",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "news_bar",
+     0,
+     0.62,
+     0,
+     {
+      "y": 0.78,
+      "w": 1.35,
+      "text": "COMING UP NEXT"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.32
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxbp",
+   "desc": "close-up of dad on the couch with a party hat, his smile freezes, everybody turns their head to him, in the living room at night",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       },
+       {
+        "t": 0.15,
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     -0.64,
+     -0.45,
+     0.7,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "angry"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.64,
+     -0.45,
+     -0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "evil"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.23
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxbq",
+   "desc": "dad is already standing in front of the TV with his arms open, he covers it, sweating, in the living room at night",
+   "props": [
+    [
+     "tv_show",
+     0,
+     -1.0,
+     0,
+     {
+      "say": [
+       [
+        -9,
+        [
+         "DAD",
+         "TOP 100"
+        ],
+        "#c8202e",
+        "#ffd83a"
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.1,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "scared",
+        "talk": true
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#d8a878",
+   "floor": "#7a4e34",
+   "windows": false,
+   "name": "xxbr",
+   "desc": "dad points at the door very serious, with a drop of sweat, his party hat crooked, in the living room at night",
+   "props": [
+    [
+     "tv_show",
+     0,
+     -1.0,
+     0,
+     {
+      "say": [
+       [
+        -9,
+        [
+         "DAD",
+         "TOP 100"
+        ],
+        "#c8202e",
+        "#ffd83a"
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.1,
+     0.2,
+     0.3,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "scared",
+        "talk": true
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.85,
+     0.1,
+     -0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "laugh",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e88a5a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwaa",
+   "desc": "a New Year's party in a Mexican family's living room with paper banners: he waves with a party hat, everybody around him dances with golden balloons, in the living room at night",
+   "props": [
+    [
+     "papel_row",
+     0,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.98,
+     -0.55,
+     0.3,
+     {
+      "who": "tio",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -0.5,
+     -0.3,
+     {
+      "who": "prima",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     -1.05,
+     0,
+     {
+      "who": "tia",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     -1.1,
+     0,
+     {
+      "who": "primo",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.2,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 6.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.76
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e88a5a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwab",
+   "desc": "abuela, tiny and very serious, puts a bowl of grapes in his hands, in the living room at night",
+   "props": [
+    [
+     "papel_row",
+     0,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.45,
+     -0.05,
+     0.5,
+     {
+      "who": "abuela",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     -0.05,
+     -0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "grape_bowl",
+     0,
+     0.12,
+     0,
+     {
+      "y": 0.86,
+      "s": 0.5,
+      "sign": false
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e88a5a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwac",
+   "desc": "the wall clock of the living room says one minute to midnight and abuela points at it with her finger, in the living room at night",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -2.0,
+     0,
+     {
+      "items": [
+       [
+        "clock",
+        0.0,
+        2.85,
+        1.1,
+        1.1,
+        0,
+        {
+         "at": [
+          11,
+          59
+         ]
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.3,
+     0.2,
+     {
+      "who": "abuela",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.2,
+     -0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.7,
+      "pitch": 0.0,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e88a5a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwad",
+   "desc": "close-up of a white bowl with twelve green grapes and a sign: 12 GRAPES, in the living room at night",
+   "props": [
+    [
+     "grape_bowl",
+     0,
+     0,
+     0,
+     {
+      "y": 1.15
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.65,
+      "pitch": 0.05,
+      "d": 3.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e88a5a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwae",
+   "desc": "close-up of him with his eyes closed, he makes a wish with a grape in his hand, in the living room at night",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "love",
+        "prop": "grape"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "thought",
+     0.1,
+     -0.6,
+     0,
+     {
+      "y": 2.25,
+      "text": "TRUCK",
+      "dir": -1
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e88a5a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwaf",
+   "desc": "close-up of him chewing with a horrible face, the whole family looks at him behind with a smile, in the living room at night",
+   "props": [
+    [
+     "actor",
+     -0.7,
+     -0.8,
+     0.2,
+     {
+      "who": "abuela",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.72,
+     -0.8,
+     -0.2,
+     {
+      "who": "tio",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.05,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "disgust",
+        "prop": "grape"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.96
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e88a5a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwag",
+   "desc": "abuela counts with her fingers: four, he has his cheeks full and his hand up asking for time, in the living room at night",
+   "props": [
+    [
+     "papel_row",
+     0,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.55,
+     -0.15,
+     0.35,
+     {
+      "who": "abuela",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.35,
+     -0.05,
+     -0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "raise_hand",
+        "mood": "scared"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "grape_bowl",
+     -0.1,
+     0.3,
+     0,
+     {
+      "y": 0.8,
+      "n": 8,
+      "s": 0.5,
+      "sign": false
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e88a5a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwah",
+   "desc": "extreme close-up of him with his cheeks as round as a hamster, full of grapes, a tear falls, in the living room at night",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "cry"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "cheek_balls",
+     0,
+     0.1,
+     0,
+     {
+      "y": 1.2
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 3.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.15
+        }
+       ]
+      ],
+      "turn": false
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e88a5a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwai",
+   "desc": "an uncle puts a big blue suitcase in his arms and pushes him to the door, in the living room at night",
+   "props": [
+    [
+     "papel_row",
+     0,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.1,
+     0.5,
+     {
+      "who": "tio",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     0.0,
+     -0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "suitcase",
+     0.9,
+     0.2,
+     -0.2,
+     {
+      "c": "#2f86d8"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.22
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e88a5a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwaj",
+   "desc": "close-up of the uncle with a party hat, he raises his eyebrows and points at the street, in the living room at night",
+   "props": [
+    [
+     "papel_row",
+     0,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "tio",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "smug"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.96
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d6475",
+   "floor": "#5d6475",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "walls": false,
+   "fore": false,
+   "name": "xwak",
+   "desc": "the street at night: abuela points at the corner, he holds his suitcase, ready to run, in the city street at night",
+   "props": [
+    [
+     "lamp",
+     -1.9,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.6,
+     -0.1,
+     0.5,
+     {
+      "who": "abuela",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.25,
+     0.05,
+     0.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "suitcase",
+     0.85,
+     0.15,
+     0.2,
+     {
+      "c": "#2f86d8"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.31
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d6475",
+   "floor": "#5d6475",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "walls": false,
+   "fore": false,
+   "name": "xwal",
+   "desc": "he runs through the street at night with a suitcase in his hand, his party hat flies, in the city street at night",
+   "props": [
+    [
+     "lamp",
+     -1.9,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "happy",
+        "prop": "suitcase"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d6475",
+   "floor": "#5d6475",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "walls": false,
+   "fore": false,
+   "name": "xwam",
+   "desc": "the street at night: the whole neighborhood runs with suitcases, he runs in the first row, in the city street at night",
+   "props": [
+    [
+     "actor",
+     -0.95,
+     -0.6,
+     0,
+     {
+      "who": "tio",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "happy",
+        "prop": "suitcase"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -0.6,
+     0,
+     {
+      "who": "tia",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "happy",
+        "prop": "suitcase"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     -1.2,
+     0,
+     {
+      "who": "primo",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "happy",
+        "prop": "suitcase"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -1.2,
+     0,
+     {
+      "who": "prima",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "happy",
+        "prop": "suitcase"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     -1.9,
+     0,
+     {
+      "who": "abuela",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "happy",
+        "prop": "suitcase"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "shock",
+        "prop": "suitcase"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 6.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.76
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e88a5a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwan",
+   "desc": "abuela holds a pair of giant yellow underpants in the air like a treasure, in the living room at night",
+   "props": [
+    [
+     "papel_row",
+     0,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "abuela",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "undies_on",
+     0,
+     0.3,
+     0,
+     {
+      "y": 0.95,
+      "rx": 0.34,
+      "rz": 0.08
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.32
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e88a5a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwao",
+   "desc": "close-up of his legs: yellow underpants with dollar signs over his jeans, in the living room at night",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "undies_on",
+     0,
+     -0.1,
+     0,
+     {
+      "y": 0.53,
+      "rx": 0.235
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 0.95,
+      "pitch": 0.05,
+      "d": 3.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e88a5a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwap",
+   "desc": "he stands with the yellow underpants over his jeans, his arms open, humiliated, in the living room at night",
+   "props": [
+    [
+     "papel_row",
+     0,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "bored"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "undies_on",
+     0,
+     -0.1,
+     0,
+     {
+      "y": 0.53,
+      "rx": 0.235
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.32
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e88a5a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwaq",
+   "desc": "the whole family around him claps and points at the yellow underpants, they all wear them too, in the living room at night",
+   "props": [
+    [
+     "papel_row",
+     0,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0.0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "sad"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "undies_on",
+     0,
+     0.0,
+     0,
+     {
+      "y": 0.53,
+      "rx": 0.235
+     }
+    ],
+    [
+     "actor",
+     -0.85,
+     -0.35,
+     0.2,
+     {
+      "who": "tio",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "undies_on",
+     -0.85,
+     -0.35,
+     0.2,
+     {
+      "y": 0.53,
+      "rx": 0.235
+     }
+    ],
+    [
+     "actor",
+     0.85,
+     -0.35,
+     -0.2,
+     {
+      "who": "tia",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "undies_on",
+     0.85,
+     -0.35,
+     -0.2,
+     {
+      "y": 0.53,
+      "rx": 0.235
+     }
+    ],
+    [
+     "actor",
+     -0.38,
+     -1.0,
+     0,
+     {
+      "who": "abuela",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     -1.0,
+     0,
+     {
+      "who": "prima",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e88a5a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwar",
+   "desc": "close-up of a cousin with a hand on her heart, she looks up, in love, in the living room at night",
+   "props": [
+    [
+     "papel_row",
+     0,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "prima",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "love"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.87
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e88a5a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwas",
+   "desc": "abuela points at a table with a long tablecloth, very serious, he looks at it, in the living room at night",
+   "props": [
+    [
+     "dining",
+     0.45,
+     -1.3,
+     0,
+     {
+      "w": 2.2
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     -0.05,
+     0.5,
+     {
+      "who": "abuela",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.15,
+     0.1,
+     -0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.86
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c86a4a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "xwat",
+   "desc": "he crawls under the table between the legs of the chairs, under the table",
+   "props": [
+    [
+     "table_top",
+     0,
+     -0.4,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "crawl",
+        "mood": "scared",
+        "to": [
+         0,
+         0.15
+        ],
+        "T": 1.6
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.2,
+     0,
+     {
+      "focus": true,
+      "y": 0.8,
+      "pitch": 0.03,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c86a4a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "xwau",
+   "desc": "under the table: an aunt with a rose in her hand is already there, lying on her side next to him, under the table",
+   "props": [
+    [
+     "table_top",
+     0,
+     -0.4,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.45,
+     -0.25,
+     -0.3,
+     {
+      "who": "tia",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "love",
+        "prop": "bouquet"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     -0.2,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 0.95,
+      "pitch": 0.03,
+      "d": 4.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c86a4a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "xwav",
+   "desc": "extreme close-up of the aunt under the table, she winks at him, under the table",
+   "props": [
+    [
+     "table_top",
+     0,
+     -0.4,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.25,
+     0,
+     {
+      "who": "tia",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "smug",
+        "prop": "bouquet"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.1,
+      "pitch": 0.02,
+      "d": 3.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d6475",
+   "floor": "#5d6475",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "walls": false,
+   "fore": false,
+   "name": "xwaw",
+   "desc": "the street at night: he comes out of the house with his suitcase and his yellow underpants, relieved, in the city street at night",
+   "props": [
+    [
+     "front_porch",
+     0,
+     -2.3,
+     0,
+     {
+      "c": "#e8a05a",
+      "door": "#2f8f8a",
+      "number": 12
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "happy",
+        "to": [
+         0,
+         0.35
+        ],
+        "T": 1.6,
+        "ry": 0
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.86
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d6475",
+   "floor": "#5d6475",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "walls": false,
+   "fore": false,
+   "name": "xwax",
+   "desc": "an open window on the first floor: a cousin throws a bucket of water into the street, in the city street at night",
+   "props": [
+    [
+     "home_window",
+     0,
+     -1.6,
+     0,
+     {
+      "who": "primo",
+      "pose": "wave",
+      "mood": "happy",
+      "focus": true
+     }
+    ],
+    [
+     "bucket_pour",
+     0.42,
+     -1.25,
+     0,
+     {
+      "y": 1.75,
+      "at": "m0-.25"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -1.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.0,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e88a5a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xway",
+   "desc": "close-up of abuela, she explains it with one finger up, very wise, in the living room at night",
+   "props": [
+    [
+     "papel_row",
+     0,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "abuela",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.78
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d6475",
+   "floor": "#5d6475",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "walls": false,
+   "fore": false,
+   "name": "xwaz",
+   "desc": "a wave of water falls on his head in the street, he closes his eyes, in the city street at night",
+   "props": [
+    [
+     "lamp",
+     -1.9,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d6475",
+   "floor": "#5d6475",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "walls": false,
+   "fore": false,
+   "name": "xwba",
+   "desc": "close-up of him soaked, his party hat fallen, another bucket falls on him, in the city street at night",
+   "props": [
+    [
+     "lamp",
+     -1.9,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 4.1,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.69
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e88a5a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwbb",
+   "desc": "midnight: fireworks and confetti, the whole family jumps with their arms up, in the living room at night",
+   "props": [
+    [
+     "papel_row",
+     0,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "confetti_rain",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.4,
+     0.2,
+     {
+      "who": "tio",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "jump",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -0.4,
+     -0.2,
+     {
+      "who": "tia",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "jump",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "abuela",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     -1.0,
+     0,
+     {
+      "who": "primo",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "jump",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     -1.0,
+     0,
+     {
+      "who": "prima",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "jump",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 6.1,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.49
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e88a5a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwbc",
+   "desc": "an endless line of cousins hugs him one after another, only his cap can be seen, in the living room at night",
+   "props": [
+    [
+     "crowd_sea",
+     0,
+     -1.9,
+     0,
+     {
+      "face": 1,
+      "folk": 1,
+      "tan": 1,
+      "open": 1,
+      "rows": 5
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     0.0,
+     0.5,
+     {
+      "who": "tio",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "love"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.05,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     0.0,
+     -0.5,
+     {
+      "who": "prima",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "love"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.04
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#e88a5a",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwbd",
+   "desc": "extreme close-up of him, he swallows with his eyes closed and raises a fist, in the living room at night",
+   "props": [
+    [
+     "confetti_rain",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "grape"
+       },
+       {
+        "t": "m0+.45",
+        "pose": "flex",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0b060",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwbe",
+   "desc": "the next morning: he wakes up on the couch with a suitcase on top of him, the sun comes in, in the living room in the morning",
+   "props": [
+    [
+     "striped_couch",
+     0,
+     -0.62,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "sad"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "suitcase",
+     0.95,
+     0.05,
+     -0.2,
+     {
+      "c": "#2f86d8"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0b060",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwbf",
+   "desc": "he looks at the door, somebody knocks, his hair full of confetti, in the living room in the morning",
+   "props": [
+    [
+     "door_in",
+     0.75,
+     -1.5,
+     0,
+     {
+      "knock": [
+       "m0-.05",
+       "m0+.3"
+      ],
+      "n": false
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     -0.1,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "confused"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.86
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0b060",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwbg",
+   "desc": "the open door: a man in a suit gives him a giant plane ticket, in the living room in the morning",
+   "props": [
+    [
+     "actor",
+     0.5,
+     -0.15,
+     -0.45,
+     {
+      "who": "boss",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy",
+        "prop": "ticket"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     -0.1,
+     0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheek",
+        "mood": "shock"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "suitcase",
+     -1.05,
+     0.1,
+     0.2,
+     {
+      "c": "#2f86d8"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0b060",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwbh",
+   "desc": "he throws bills in the air with his yellow underpants on, it rains money, in the living room in the morning",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "undies_on",
+     0,
+     -0.1,
+     0,
+     {
+      "y": 0.53,
+      "rx": 0.235
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0b060",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwbi",
+   "desc": "the open door with light behind: the aunt in a white wedding dress with a veil and a bouquet, in the living room in the morning",
+   "props": [
+    [
+     "wedding_arch",
+     0,
+     -1.4,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.2,
+     0,
+     {
+      "who": "tia",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "love",
+        "prop": "bouquet"
+       }
+      ],
+      "hat": "veil",
+      "dress": {
+       "top": "#ffffff",
+       "bottom": "#ffffff"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0b060",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwbj",
+   "desc": "close-up of him, his jaw drops, the bouquet falls in his hands, in the living room in the morning",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "shock",
+        "prop": "bouquet",
+        "take": "jaw_drop"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.87
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0b060",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwbk",
+   "desc": "he holds the plane ticket and the money, next to the bride, who hugs his arm, in the living room in the morning",
+   "props": [
+    [
+     "actor",
+     0.42,
+     -0.2,
+     -0.4,
+     {
+      "who": "tia",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "love"
+       }
+      ],
+      "hat": "veil",
+      "dress": {
+       "top": "#ffffff",
+       "bottom": "#ffffff"
+      }
+     }
+    ],
+    [
+     "actor",
+     -0.3,
+     -0.05,
+     0.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "undies_on",
+     -0.3,
+     -0.05,
+     0.1,
+     {
+      "y": 0.53,
+      "rx": 0.235
+     }
+    ],
+    [
+     "suitcase",
+     -1.0,
+     0.1,
+     0.2,
+     {
+      "c": "#2f86d8"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0b060",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwbl",
+   "desc": "close-up of him, he nods with his eyes shining, convinced, in the living room in the morning",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "nod",
+        "mood": "love"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.78
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0b060",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwbm",
+   "desc": "abuela looks at him over her glasses with a cup of coffee, something is wrong, in the living room in the morning",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "abuela",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused",
+        "prop": "mug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.87
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0b060",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwbn",
+   "desc": "extreme close-up of abuela, one eye half closed, very suspicious, in the living room in the morning",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "abuela",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 3.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.15
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0b060",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwbo",
+   "desc": "close-up of him, he counts with his fingers and smiles without knowing, in the living room in the morning",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "raise_hand",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.96
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0b060",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwbp",
+   "desc": "the whole family frozen, all of them look at him with their mouths open, the aunt drops her bouquet, in the living room in the morning",
+   "props": [
+    [
+     "papel_row",
+     0,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.4,
+     0.4,
+     {
+      "who": "tio",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -0.4,
+     -0.4,
+     {
+      "who": "tia",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cover",
+        "mood": "shock"
+       }
+      ],
+      "hat": "veil",
+      "dress": {
+       "top": "#ffffff",
+       "bottom": "#ffffff"
+      }
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     -0.95,
+     0.2,
+     {
+      "who": "primo",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     -0.95,
+     -0.2,
+     {
+      "who": "prima",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "scared"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#f0b060",
+   "floor": "#a85a3a",
+   "windows": false,
+   "name": "xwbq",
+   "desc": "abuela comes back with a giant bucket of water in her hands, very calm, he steps back, in the living room in the morning",
+   "props": [
+    [
+     "actor",
+     -0.42,
+     0.0,
+     0.4,
+     {
+      "who": "abuela",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "evil",
+        "prop": "bucket"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -0.1,
+     -0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "scared"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a5a9a",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "xuaa",
+   "desc": "a New Year's party with golden balloons: couples kiss all around him and he is alone in the middle with a glass, looking at us, at the New Year's party in the living room at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     -1.22,
+     -0.5,
+     0.75,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kiss",
+        "mood": "love"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     -0.74,
+     -0.5,
+     -0.75,
+     {
+      "who": "prima",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kiss",
+        "mood": "love"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.74,
+     -0.5,
+     0.75,
+     {
+      "who": "primo",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kiss",
+        "mood": "love"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     1.22,
+     -0.5,
+     -0.75,
+     {
+      "who": "sister",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kiss",
+        "mood": "love"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.15,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.94
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a5a9a",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "xuab",
+   "desc": "two old people kiss behind him, the wall clock says two minutes to midnight, at the New Year's party in the living room at night",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -2.0,
+     0,
+     {
+      "items": [
+       [
+        "clock",
+        0,
+        2.8,
+        0.95,
+        0.95,
+        0,
+        {
+         "at": [
+          11,
+          58
+         ]
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.24,
+     -0.35,
+     0.75,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kiss",
+        "mood": "love"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.24,
+     -0.35,
+     -0.75,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kiss",
+        "mood": "love"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.0,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a5a9a",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "xuac",
+   "desc": "close-up of him alone with a party hat, he looks to both sides, at the New Year's party in the living room at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "sad"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.87
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a5a9a",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "xuad",
+   "desc": "he turns to the left with a smile: a couple hugs next to him, at the New Year's party in the living room at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     0.0,
+     -0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     -0.74,
+     -0.2,
+     0.75,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kiss",
+        "mood": "love"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     -0.26,
+     -0.2,
+     -0.75,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kiss",
+        "mood": "love"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a5a9a",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "xuae",
+   "desc": "close-up of the couple, they look at him annoyed, at the New Year's party in the living room at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     -0.3,
+     -0.1,
+     0.3,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "bored"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.3,
+     -0.1,
+     -0.3,
+     {
+      "who": "cashier",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "angry"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.96
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a5a9a",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "xuaf",
+   "desc": "he turns to the right: two grandparents kiss, at the New Year's party in the living room at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     0.0,
+     0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.26,
+     -0.2,
+     0.75,
+     {
+      "who": "doctor",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kiss",
+        "mood": "love"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.74,
+     -0.2,
+     -0.75,
+     {
+      "who": "cop",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kiss",
+        "mood": "love"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a5a9a",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "xuag",
+   "desc": "close-up of him, he drops his arms, at the New Year's party in the living room at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "facepalm",
+        "mood": "sad"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.78
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a5a9a",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "xuah",
+   "desc": "the floor of the party: two dogs with party hats look into each other's eyes, at the New Year's party in the living room at night",
+   "props": [
+    [
+     "actor",
+     -0.42,
+     -0.1,
+     0.7,
+     {
+      "who": "dog",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "love"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.42,
+     -0.1,
+     -0.7,
+     {
+      "who": "cat",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "love"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 0.5,
+      "pitch": 0.06,
+      "d": 3.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#dfe8f4",
+   "floor": "#dfe8f4",
+   "sky": [
+    "#1a2458",
+    "#5a5aa8"
+   ],
+   "horizon": "#5a5aa8",
+   "walls": false,
+   "fore": false,
+   "name": "xuai",
+   "desc": "through the window of the party: two snowmen lean on each other in the snow, in the snow at night",
+   "props": [
+    [
+     "snowman",
+     -0.42,
+     -0.4,
+     0.4,
+     {}
+    ],
+    [
+     "snowman",
+     0.42,
+     -0.4,
+     -0.4,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.1,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.14
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a5a9a",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "xuaj",
+   "desc": "the party opens in two: at the end there is somebody with her back to us in a pink dress, at the New Year's party in the living room at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -1.3,
+     3.14,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral",
+        "ry": 3.14
+       }
+      ],
+      "dress": {
+       "top": "#e8408a",
+       "bottom": "#3a2f6a"
+      }
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     0.2,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "love"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.22
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a5a9a",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "xuak",
+   "desc": "close-up of him fixing his party hat, his eyebrows up, very charming, at the New Year's party in the living room at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheek",
+        "mood": "smug"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.78
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a5a9a",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "xual",
+   "desc": "she turns around: it is his ex with a glass, both of them freeze, at the New Year's party in the living room at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     3.0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "neutral",
+        "ry": 3.0
+       },
+       {
+        "t": "m0-.15",
+        "pose": "stand",
+        "mood": "shock",
+        "ry": 0,
+        "prop": "champagne"
+       }
+      ],
+      "dress": {
+       "top": "#e8408a",
+       "bottom": "#3a2f6a"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.14
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4a5a9a",
+   "floor": "#6a4a3a",
+   "windows": false,
+   "name": "xuam",
+   "desc": "close-up of his ex, she shakes her head with a finger up, at the New Year's party in the living room at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shake_head",
+        "mood": "bored",
+        "talk": true,
+        "prop": "champagne"
+       }
+      ],
+      "dress": {
+       "top": "#e8408a",
+       "bottom": "#3a2f6a"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.51
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d6475",
+   "floor": "#5d6475",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "walls": false,
+   "fore": false,
+   "name": "xuan",
+   "desc": "the street at night: he runs with his party hat, looking back, in the city street at night",
+   "props": [
+    [
+     "lamp",
+     -1.9,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#a83a5a",
+   "floor": "#5a3a34",
+   "windows": false,
+   "name": "xuao",
+   "desc": "another party in a bar with lights: he comes in with his arms open, everybody dances, at a party in a bar at night",
+   "props": [
+    [
+     "bar_back",
+     0,
+     -2.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.6,
+     0.3,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -0.6,
+     -0.3,
+     {
+      "who": "tia",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.22
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#a83a5a",
+   "floor": "#5a3a34",
+   "windows": false,
+   "name": "xuap",
+   "desc": "behind him, the bartender serves a glass to his ex, she sees him, at a party in a bar at night",
+   "props": [
+    [
+     "bar_back",
+     0,
+     -2.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.75,
+     -1.0,
+     -0.3,
+     {
+      "who": "marcus",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.1,
+     -0.35,
+     0.0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock",
+        "prop": "champagne"
+       }
+      ],
+      "dress": {
+       "top": "#e8408a",
+       "bottom": "#3a2f6a"
+      }
+     }
+    ],
+    [
+     "actor",
+     -0.8,
+     0.3,
+     0.8,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#a83a5a",
+   "floor": "#5a3a34",
+   "windows": false,
+   "name": "xuaq",
+   "desc": "close-up of his ex in the bar, she says no without looking up from her drink, at a party in a bar at night",
+   "props": [
+    [
+     "bar_back",
+     0,
+     -2.2,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "drink",
+        "mood": "bored",
+        "prop": "champagne",
+        "talk": true
+       }
+      ],
+      "dress": {
+       "top": "#e8408a",
+       "bottom": "#3a2f6a"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.51
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d6475",
+   "floor": "#5d6475",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "walls": false,
+   "fore": false,
+   "name": "xuar",
+   "desc": "he opens the door of a yellow cab in the street and jumps in, in the city street at night",
+   "props": [
+    [
+     "taxi",
+     0.3,
+     -1.6,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.9,
+     0.1,
+     0.8,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "jump",
+        "mood": "scared"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#3a4a7a",
+   "floor": "#2a2a3a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "xuas",
+   "desc": "inside the cab: he sits down relieved, his ex is sitting next to him with a seat belt, inside a taxi at night",
+   "props": [
+    [
+     "van_bench",
+     0,
+     -0.75,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.45,
+     -0.45,
+     -0.4,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ],
+      "dress": {
+       "top": "#e8408a",
+       "bottom": "#3a2f6a"
+      },
+      "y": -0.05,
+      "legs": false
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     -0.45,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "shock"
+       }
+      ],
+      "y": -0.05,
+      "legs": false,
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.05
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d6475",
+   "floor": "#5d6475",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "walls": false,
+   "fore": false,
+   "name": "xuat",
+   "desc": "he climbs out of the window of the cab, his legs in the air, in the city street at night",
+   "props": [
+    [
+     "taxi",
+     0.2,
+     -1.5,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.55,
+     -0.15,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "climb",
+        "mood": "scared"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.86
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6a6478",
+   "floor": "#6a6478",
+   "sky": [
+    "#101640",
+    "#3a3a80"
+   ],
+   "horizon": "#3a3a80",
+   "walls": false,
+   "fore": false,
+   "stage": false,
+   "name": "xuau",
+   "desc": "he climbs a ladder to the roof of a building at night, sweating, on the roof at night",
+   "props": [
+    [
+     "roof_tank",
+     1.1,
+     -2.2,
+     0,
+     {}
+    ],
+    [
+     "parapet",
+     0,
+     -3.2,
+     0,
+     {
+      "lights": true
+     }
+    ],
+    [
+     "actor",
+     -0.1,
+     -0.05,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "climb",
+        "mood": "scared"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.86
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6a6478",
+   "floor": "#6a6478",
+   "sky": [
+    "#101640",
+    "#3a3a80"
+   ],
+   "horizon": "#3a3a80",
+   "walls": false,
+   "fore": false,
+   "stage": false,
+   "name": "xuav",
+   "desc": "the roof with a huge moon behind him, he breathes with his eyes closed, at peace, on the roof at night",
+   "props": [
+    [
+     "moon_big",
+     0,
+     -6,
+     0,
+     {
+      "y": 3.0
+     }
+    ],
+    [
+     "parapet",
+     0,
+     -3.2,
+     0,
+     {
+      "lights": true
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stretch",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.04,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.04
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6a6478",
+   "floor": "#6a6478",
+   "sky": [
+    "#101640",
+    "#3a3a80"
+   ],
+   "horizon": "#3a3a80",
+   "walls": false,
+   "fore": false,
+   "stage": false,
+   "name": "xuaw",
+   "desc": "a helicopter with a spotlight comes up behind the roof, his hat flies, on the roof at night",
+   "props": [
+    [
+     "chopper",
+     0,
+     -3.6,
+     0.5,
+     {
+      "y": 2.0,
+      "s": 0.62
+     }
+    ],
+    [
+     "parapet",
+     0,
+     -3.2,
+     0,
+     {
+      "lights": true
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cover",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.04,
+      "d": 6.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.76
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6a6478",
+   "floor": "#6a6478",
+   "sky": [
+    "#101640",
+    "#3a3a80"
+   ],
+   "horizon": "#3a3a80",
+   "walls": false,
+   "fore": false,
+   "stage": false,
+   "name": "xuax",
+   "desc": "close-up: his ex hangs from the ladder of the helicopter with a megaphone, on the roof at night",
+   "props": [
+    [
+     "rung_ladder",
+     0.42,
+     -0.4,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.15,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "angry",
+        "prop": "megaphone",
+        "talk": true
+       }
+      ],
+      "dress": {
+       "top": "#e8408a",
+       "bottom": "#3a2f6a"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.78
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d6475",
+   "floor": "#5d6475",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "walls": false,
+   "fore": false,
+   "name": "xuay",
+   "desc": "a big screen in the street counts down: 10, 9, in the city street at night",
+   "props": [
+    [
+     "big_digits",
+     0,
+     -0.4,
+     0,
+     {
+      "y": 1.85,
+      "t": "10",
+      "t2": "9",
+      "at": "m0-.05"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.72,
+      "pitch": 0.0,
+      "d": 6.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d6475",
+   "floor": "#5d6475",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "walls": false,
+   "fore": false,
+   "name": "xuaz",
+   "desc": "the street at night: he spins around, looking for a place, both hands on his head, in the city street at night",
+   "props": [
+    [
+     "lamp",
+     -1.9,
+     -1.9,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "panic",
+        "mood": "scared"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.41
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#5d6475",
+   "floor": "#5d6475",
+   "sky": [
+    "#141a4a",
+    "#4a3f8a"
+   ],
+   "horizon": "#4a3f8a",
+   "walls": false,
+   "fore": false,
+   "name": "xuba",
+   "desc": "he runs into a house through an open door, in the city street at night",
+   "props": [
+    [
+     "front_porch",
+     0,
+     -2.0,
+     0,
+     {
+      "c": "#b8c8a0",
+      "door": "#a83a3a",
+      "number": 9
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.4,
+     2.9,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared",
+        "ry": 2.9
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.04
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#1c2036",
+   "floor": "#1a1c2a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "xubb",
+   "desc": "he closes the door behind him with his back, in the dark, breathing fast, in a dark room",
+   "props": [
+    [
+     "door_in",
+     0,
+     -1.0,
+     0,
+     {
+      "n": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.45,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "scared"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.23
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#1c2036",
+   "floor": "#1a1c2a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "xubc",
+   "desc": "close-up of him in the dark, he slides down with a smile of relief, in a dark room",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shush",
+        "mood": "happy"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#1c2036",
+   "floor": "#1a1c2a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "xubd",
+   "desc": "total darkness: only his eyes can be seen, and behind him, another pair of eyes, in a dark room",
+   "props": [
+    [
+     "dark_eyes",
+     -0.35,
+     -0.8,
+     0,
+     {
+      "y": 1.45
+     }
+    ],
+    [
+     "dark_eyes",
+     0.42,
+     -1.0,
+     0,
+     {
+      "y": 1.55
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.96
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#1c2036",
+   "floor": "#1a1c2a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "xube",
+   "desc": "in the dark: two silhouettes kiss, big red hearts, in a dark room",
+   "props": [
+    [
+     "dark_eyes",
+     0,
+     -0.8,
+     0,
+     {
+      "y": 1.45
+     }
+    ],
+    [
+     "confetti_rain",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c8a070",
+   "floor": "#7a5034",
+   "windows": false,
+   "name": "xubf",
+   "desc": "the light comes on: he is hugging somebody with his eyes closed and his lips out, in a small bedroom at night",
+   "props": [
+    [
+     "actor",
+     -0.28,
+     -0.1,
+     0.75,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kiss",
+        "mood": "love"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.28,
+     -0.1,
+     -0.75,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "kiss",
+        "mood": "shock"
+       }
+      ],
+      "pj": "#8ab0d8",
+      "hat": "nightcap"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.32
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c8a070",
+   "floor": "#7a5034",
+   "windows": false,
+   "name": "xubg",
+   "desc": "close-up of an old man with a mustache, pajamas and a nightcap, with his eyes wide open, in a small bedroom at night",
+   "props": [
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "pj": "#8ab0d8",
+      "hat": "nightcap"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 3.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.42
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c8a070",
+   "floor": "#7a5034",
+   "windows": false,
+   "name": "xubh",
+   "desc": "her dad puts both hands on his shoulders, moved, his chin trembles, in a small bedroom at night",
+   "props": [
+    [
+     "actor",
+     0.4,
+     -0.1,
+     -0.5,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "pat",
+        "mood": "love",
+        "talk": true
+       }
+      ],
+      "pj": "#8ab0d8",
+      "hat": "nightcap"
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     -0.1,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.32
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c8a070",
+   "floor": "#7a5034",
+   "windows": false,
+   "name": "xubi",
+   "desc": "her dad hugs him very tight and cries, on the wall behind there is a photo of the two of them fishing, in a small bedroom at night",
+   "props": [
+    [
+     "wall_art",
+     0,
+     -1.6,
+     0,
+     {
+      "items": [
+       [
+        "frame",
+        0,
+        2.6,
+        1.1,
+        0.85,
+        0,
+        {
+         "of": "family"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.22,
+     -0.1,
+     -0.6,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "cry"
+       }
+      ],
+      "pj": "#8ab0d8",
+      "hat": "nightcap"
+     }
+    ],
+    [
+     "actor",
+     -0.24,
+     -0.05,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "scared"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.32
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c8a070",
+   "floor": "#7a5034",
+   "windows": false,
+   "name": "xubj",
+   "desc": "the door of the room opens and his ex appears with her shoes in her hand, in a small bedroom at night",
+   "props": [
+    [
+     "door_in",
+     0.35,
+     -1.6,
+     0,
+     {
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        "m0-.2",
+        0
+       ],
+       [
+        "m0+.2",
+        -1.2
+       ]
+      ],
+      "n": false
+     }
+    ],
+    [
+     "actor",
+     0.35,
+     -1.05,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "neutral",
+        "prop": "shoes_pink"
+       },
+       {
+        "t": "m0+.4",
+        "pose": "hold_up",
+        "mood": "shock",
+        "prop": "shoes_pink"
+       }
+      ],
+      "dress": {
+       "top": "#e8408a",
+       "bottom": "#3a2f6a"
+      }
+     }
+    ],
+    [
+     "plano",
+     0.2,
+     -0.7,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.41
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c8a070",
+   "floor": "#7a5034",
+   "windows": false,
+   "name": "xubk",
+   "desc": "close-up of him in the arms of her dad, he waves with one hand, in a small bedroom at night",
+   "props": [
+    [
+     "actor",
+     0.3,
+     -0.1,
+     -0.4,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "love"
+       }
+      ],
+      "pj": "#8ab0d8",
+      "hat": "nightcap"
+     }
+    ],
+    [
+     "actor",
+     -0.3,
+     -0.05,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "scared"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.78
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c8a070",
+   "floor": "#7a5034",
+   "windows": false,
+   "name": "xubl",
+   "desc": "close-up of her dad, he hugs him tighter, like a teddy bear, in a small bedroom at night",
+   "props": [
+    [
+     "actor",
+     -0.3,
+     -0.15,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "shock"
+       }
+      ],
+      "hat": "party"
+     }
+    ],
+    [
+     "actor",
+     0.25,
+     -0.05,
+     -0.1,
+     {
+      "who": "dad",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "angry"
+       }
+      ],
+      "pj": "#8ab0d8",
+      "hat": "nightcap"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c8a070",
+   "floor": "#7a5034",
+   "windows": false,
+   "name": "xubm",
+   "desc": "she closes the door very slowly, looking at us, in a small bedroom at night",
+   "props": [
+    [
+     "door_in",
+     0.1,
+     -1.6,
+     0,
+     {
+      "open": [
+       [
+        0,
+        -1.2
+       ],
+       [
+        0.35,
+        -1.2
+       ],
+       [
+        1.1,
+        0
+       ]
+      ],
+      "n": false
+     }
+    ],
+    [
+     "actor",
+     0.1,
+     -2.1,
+     0,
+     {
+      "who": "girlfriend",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shake_head",
+        "mood": "bored",
+        "talk": true
+       }
+      ],
+      "dress": {
+       "top": "#e8408a",
+       "bottom": "#3a2f6a"
+      }
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.9,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.23
+        }
+       ]
+      ]
+     }
+    ]
+   ]
   }
  ]
 }
