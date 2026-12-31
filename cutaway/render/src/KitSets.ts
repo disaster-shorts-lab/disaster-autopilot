@@ -85,7 +85,7 @@ import { heap } from "./Heaps";
 import { heldPaper, paperMesh, PAPERS, type Paper } from "./Papers";
 import { phoneInHand } from "./PhoneHand";
 import { still } from "./Beast";
-import { lowerSeats, seatedSteps, SEAT_ACTS } from "./SitFit"; import { already, clutch, looseIn, unheldIn } from "./Clutch";
+import { lowerSeats, seatedSteps, SEAT_ACTS } from "./SitFit"; import { already, clutch, looseIn, unheldIn } from "./Clutch"; import { armShot } from "./Gestures"; import { bendTo, senseArms, type ArmMem, type Sense } from "./Clear";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -298,7 +298,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   lookFrom(p.props);   // desde dónde se mira (View.ts)
   const byHand = p.props.some((q) => q[0] === "plano"), tuck = !byHand && !!p.indoor && !deep && !p.size && hx > 2.8;
   // la cámara y cada cosa, colocadas a mano (`plano`): ni se aparta a nadie de delante de un cartel, ni se arrima, ni se corre el cartel (26-12-2026: el parquímetro y él, fuera de cuadro)
-  const fixed = ASIDE.get(name), made: Placed[] = [], sight = !byHand && !fixed && k.s?.children && A.baseCam ? sightOf(A, name) : undefined;
+  const fixed = ASIDE.get(name), made: Placed[] = [], acts: ((t: number) => void)[] = [], sight = !byHand && !fixed && k.s?.children && A.baseCam ? sightOf(A, name) : undefined;
   // en una sala honda (gimnasio, museo, vestíbulo…) la mitad de lo suyo estaba a ±4–6 m y el plano vertical enseña ±2,3 en medio y ±3,5 al fondo: se veía la pared y un banco del
   // relleno. Lo que cae fuera entra hasta que se ve entero (25-12-2026); lo pegado a las paredes de los lados se queda en su pared.
   const stand0 = (A.CAMS[name]?.stand as number | undefined) ?? 0.8, pull = !byHand && !!p.indoor && deep && !p.size && hx > 2.8 && has("cel_look") && (p as O).dress !== false, seenAt = (z: number) => (1.6 * (8.45 + stand0 - z)) / 8.45;
@@ -310,7 +310,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     const X = fixed ? fixed.get(pr) ?? x : tuck && Math.abs(x) >= 2.2 && z > z0 && z < -0.9 && !o?.stay ? tuckIn(A, k, f, x, z, ry ?? 0, o ?? {}, z0, sight) : pull && Math.abs(x) >= 1.8 && z > z0 && z < -0.9 && Math.abs(ry ?? 0) < 1.2 && !o?.stay ? tuckIn(A, k, f, x, z, ry ?? 0, o ?? {}, z0, sight, seenAt(z)) : x;   // en vertical solo se ven ±2 m: lo propio del sitio, arrimado al centro
     const Z = kind === "neon" && p.indoor && !ry && z - z0 < 0.32 ? z0 + 0.3 : z;   // colgado de la pared, no dentro de ella (salía a rayas)
     const n0 = k.s?.children?.length ?? 0;
-    withFaceLife(k, Math.round(x * 7 + z * 13), () => f(A, k, X, Z, ry ?? 0, o ?? {}), BEAT);
+    const up0 = k.ups?.length ?? 0; withFaceLife(k, Math.round(x * 7 + z * 13), () => f(A, k, X, Z, ry ?? 0, o ?? {}), BEAT); if (kind === "actor") acts.push(...k.ups.slice(up0));
     if (k.s?.children) { const objs = k.s.children.slice(n0); (objs as O[]).forEach((q) => { q.userData.pieza = kind; if (has("cine_look")) padPiece(kind, q as never); const po = pr[4] as O | undefined; if (kind === "actor" && po?.who) q.userData.quien = String(po.who); /* solo para el ensayo */ if (po?.free) q.userData.free = true; /* flota porque sí (Clutch.ts) */ if (po?.near !== undefined) { q.userData.of = po.of; q.userData.who = po.who; }
         if (byHand && kind !== "actor" && kind !== "plano" && !q.userData.loose) { const B = new A.THREE.Box3().setFromObject(q), w = B.isEmpty() ? 99 : B.max.x - B.min.x, d = B.max.z - B.min.z; if (w < 0.9 && d < 0.9 || d < 0.16 && w < 3 && B.max.y - B.min.y < 0.95) q.userData.loose = true; } });   /* `loose`: lo pequeño y los letreros planos se funden cada uno por su lado; con el resto del sitio, al bajar el rótulo de una boca se quedaba atrás el bloque rojo (Framing.chinsFree) */   /* con lo que es, para los cortes (Named.starsOf) */ made.push({ pr, x: X, objs }); }
   }
@@ -331,10 +331,11 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   if (!p.indoor && k.s && has("cel_look")) { const text = `${p.name} ${p.desc ?? ""}`; k.s.userData.vida = streetLife(A, k, p as unknown as { name: string; desc?: string; life?: boolean }, text, surfaceOf(text, false, hex(p.ground, 0x7cc95a), p.floor ? hex(p.floor, 0x9a9a9e) : undefined), spotSeed(p.name) % 9973, { pos: cam?.pos, stand: cam?.stand ?? 0.8 }, A.baseCam ? A.baseCam(name) : undefined); }   // coches al fondo, mariposas, ardilla, luciérnagas y globo (25-12-2026)
   if (SNOWY && k.s) snowCaps(k);   // coches, bancos, vallas, letreros y árboles también con nieve
   if (byHand && has("clean_frame") && k.s) { const keep = { ...BEAT }, say = { ...VOICE }; lowerSeats(k.s, (u) => { Object.assign(BEAT, { bt: u, on: false, marks: [], open: 0 }); Object.assign(VOICE, { now: u, start: 0, list: null, turns: null }) /* sin voz: el mismo mueble lo monte la máquina que lo monte */; k.ups.forEach((f: (t: number) => void) => f(u)); }); Object.assign(BEAT, keep); Object.assign(VOICE, say); }   // el sofá, a la altura de quien se sienta (SitFit.ts)
-  if (byHand && has("clean_frame") && k.s) inHands(k);   // lo que alguien tiene delante, en sus manos (Clutch.ts)
+  if (byHand && has("clean_frame") && k.s) { const n1 = k.ups.length; inHands(k);   // lo que alguien tiene delante, en sus manos (Clutch.ts)
+    armSense(k, [...acts, ...k.ups.slice(n1)]); }
   if (k.s?.children) listPieces(A, k);
   if (k.s) k.s.userData.desc = p.desc ?? "";   // para lo que asoma por delante (Fore.ts)
-  return A.camera(k, name);
+  SENSE.off = true; try { return A.camera(k, name); } finally { SENSE.off = false; }   // al montar se mira el sitio en momentos sueltos, para saber qué no se mueve
 }
 
 const faceOf = (A: O, o: O) => { let h = o.userData.cara as O | undefined; const at = new A.THREE.Vector3(); if (!h) o.traverse((q: O) => { if (!h && q.userData.head) { h = q; at.set(0, 0.32, 0.15); } }); return h?.localToWorld(at); };
@@ -633,17 +634,32 @@ function put(A: O, k: O, p: O, who: string, o: O, s = 1, x = 0, y = 0, z = 0, ry
 /** LO QUE TIENE DELANTE, EN SUS MANOS (30-12-2026): después de los gestos, las manos van a lo que está suelto en el aire en brazos de alguien (Clutch.ts). */
 function inHands(k: O): void {
   const cast: O[] = []; (k.s.children as O[]).forEach((g) => { if (g.userData.pieza === "actor") g.traverse((q: O) => { if (q.userData.celActor && q.userData.arms) cast.push(q); }); }); if (!cast.length) return;
-  const ups = [...k.ups] as ((t: number) => void)[], loose: ReturnType<typeof looseIn> = []; let has = new Set<string>();
-  asAt((at) => { const go = (u: number) => { at(u); ups.forEach((f) => f(u)); }; for (const u of [0.3, 1.4, 2.8]) { go(u); for (const q of looseIn(k.s)) if (!loose.some((v) => v.g === q.g)) loose.push(q); } if (loose.length) has = already(k.s, cast, loose, go); });   // en tres momentos: lo que llega volando también cuenta
-  if (!loose.length) return; k.s.userData.inHands = { cast, loose }; k.ups.push((t: number) => clutch(cast, loose, t, has)); }
+  const ups = [...k.ups] as ((t: number) => void)[], loose: ReturnType<typeof looseIn> = []; let has = new Set<string>(); const plans: Parameters<typeof clutch>[4] = new Map();
+  asAt((at) => { const go = (u: number) => { at(u); ups.forEach((f) => f(u)); }; for (const u of [0.3, 1.4, 2.8]) { go(u); for (const q of looseIn(k.s)) if (!loose.some((v) => v.g === q.g)) loose.push(q); } if (loose.length) { has = already(k.s, cast, loose, go); for (const u of [0.5, 0.9, 1.4, 2, 2.8, 3.6]) { go(u); clutch(cast, loose, u, has, plans, true); } } });   // en tres momentos: lo que llega volando también cuenta
+  if (!loose.length) return; k.s.userData.inHands = { cast, loose }; k.ups.push((t: number) => clutch(cast, loose, t, has, plans)); }
+/** Apagado mientras se mira el sitio en momentos sueltos (dónde poner la cámara, los controles): ahí no hace falta y sería recorrer el plano entero. */
+export const SENSE = { off: false };
+/** Recorre el plano desde el principio, sin dibujarlo, para que cada brazo se aparte de los demás siempre por el mismo lado y sin tirones (Clear.steady). `acts`: lo que mueve a los actores. */
+function armSense(k: O, acts: ((t: number) => void)[]): void {
+  const roots: O[] = []; (k.s.children as O[]).forEach((g) => { if (g.userData.pieza === "actor") g.traverse((q: O) => { if (q.userData.celActor && q.userData.arms) roots.push(q); }); }); if (!roots.length) return;
+  const cast = new Set(roots), sense = { cast, prev: null as ArmMem | null, dt: 1 }, BLOCK = 90; let key = "", from = 0, seen: { a: ArmMem; b: ArmMem; m: Map<O, Record<string, THREE.Vector3>> }[] = []; k.s.userData.armSense = sense;
+  // `a`: al colocar a cada uno (antes de poner lo que lleva en la mano); `b`: lo último, con todos en su sitio
+  const first = (i: number, dt: number) => { const p = i > from ? seen[i - 1 - from] : null, next: ArmMem = new Map(), m = new Map<O, Record<string, THREE.Vector3>>(); roots.forEach((r) => { const o = {}; m.set(r, o); r.userData.sense0 = { prev: p?.a ?? null, next, dt, more: { prev: p ? p.m.get(r) ?? {} : null, next: o } } satisfies Sense; }); return { a: next, m }; };
+  k.ups.unshift((t: number) => { if (SENSE.off) { sense.prev = null; roots.forEach((r) => { r.userData.sense0 = undefined; }); return; }
+    const u = Math.max(0, BEAT.bt), now = VOICE.now, i = Math.ceil(u * 30 - 1e-3) /* el primero que ya no es de antes */, b0 = Math.max(0, Math.floor(i / BLOCK) - 1) * BLOCK, id = `${b0}|${(t - u).toFixed(3)}|${(now - u - VOICE.start).toFixed(3)}|${(BEAT.marks ?? []).map((v: number) => v.toFixed(3)).join()}`;
+    if (id !== key) { key = id; from = b0; seen = []; } if (from + seen.length < i) { const bt = BEAT.bt; while (from + seen.length < i) { const n = from + seen.length, f = n / 30; BEAT.bt = f; VOICE.now = now + f - u; const q0 = first(n, 1); acts.forEach((q) => q(t + f - u)); roots.forEach((r) => r.updateWorldMatrix(true, true)); seen.push({ ...q0, b: senseArms(k.s, cast as never, seen[seen.length - 1]?.b ?? null) }); } BEAT.bt = bt; VOICE.now = now; }
+    const dt = Math.min(1, Math.max(0.05, u * 30 - (i - 1))); first(i, dt); sense.prev = i > from ? seen[i - 1 - from].b : null; sense.dt = dt; });
+}
 /** Monta un momento del plano sin voz ni palabras marcadas (igual en todas las máquinas) y lo deja todo como estaba. */
-function asAt<T>(f: (at: (u: number) => void) => T): T { const keep = { ...BEAT }, say = { ...VOICE }; try { return f((u) => { Object.assign(BEAT, { bt: u, on: false, marks: [], open: 0 }); Object.assign(VOICE, { now: u, start: 0, list: null, turns: null }); }); } finally { Object.assign(BEAT, keep); Object.assign(VOICE, say); } }
+function asAt<T>(f: (at: (u: number) => void) => T): T { const keep = { ...BEAT }, say = { ...VOICE }, off = SENSE.off; SENSE.off = true; try { return f((u) => { Object.assign(BEAT, { bt: u, on: false, marks: [], open: 0 }); Object.assign(VOICE, { now: u, start: 0, list: null, turns: null }); }); } finally { SENSE.off = off; Object.assign(BEAT, keep); Object.assign(VOICE, say); } }
 /** Control de los sitios (check_sets): lo que flota pegado a alguien sin que nadie lo toque, a los 0,9 y a los 2,4 s. */
 export function nobodyHolds(b: O): string {
   const h = b.s?.userData?.inHands, ups = b.ups as ((t: number) => void)[] | undefined; if (!h || !ups) return ""; let bad: [string, string, number][] | null = null;
   asAt((at) => { for (const u of [0.9, 2.4]) { at(u); ups.forEach((f) => f(u)); const now = unheldIn(b.s, h.cast, h.loose); bad = bad === null ? now : (bad as [string, string, number][]).filter(([w]) => now.some(([v]) => v === w)); } });
   return ((bad ?? []) as [string, string, number][]).map(([what, who, d]) => `«${what}» flota al lado de «${who}» y nadie lo coge (la mano más cercana, a ${Math.round(d * 100)} cm): acércaselo, dale el gesto \`hug\`, \`cradle\` o \`give\`, pon \`paw\` en el actor, apóyalo en algo o, si tiene que flotar, "free": true en la pieza`).join("; "); }
 const isGo = (s?: O | null) => s?.pose === "walk" || s?.pose === "run", isFall = (s?: O | null) => !!spillKind(asSpill((s ?? {}) as { pose?: string; spill?: string }));
+/** Lo que dura el paso `i`: lo que pide (`T`) o hasta el siguiente. Si el siguiente llega antes (la palabra cae antes de lo previsto), se llega a tiempo: antes se quedaba a medio camino y aparecía de golpe al final (31-12-2026). */
+const spanOf = (S: O[], at: number[], i: number) => { const gap = at[i + 1] === undefined ? undefined : at[i + 1] - at[i]; return Math.max(0.05, Math.min(S[i].T ?? gap ?? 1, gap !== undefined && has("clean_frame") ? gap : Infinity)); };
 /** LA ACTUACIÓN DE QUIEN HACE DE PIEZA (26-12-2026, recreaciones con planos de cuatro segundos en los que pasan varias cosas): `seq` = [{t, pose, mood, prop, take, hat, talk, to: [x, z], ry, y, T}…], en segundos desde
  *  que entra el plano. Cada paso sale del gesto anterior; con `to` va andando hasta ese punto (pisando de verdad: `dist`), y `y` lo sube o lo baja (una cama que bota, un agujero). */
 function play(k: O, g: O, q: O, e: { run: (t: number, a?: O) => void }, x: number, z: number, ry: number, o: O, R: O | null = null) {
@@ -651,11 +667,36 @@ function play(k: O, g: O, q: O, e: { run: (t: number, a?: O) => void }, x: numbe
   S.forEach((s, i) => { const [a, b, r, h] = spot[i], to = s.to ?? [a, b], dx = to[0] - a, dz = to[1] - b, go = Math.hypot(dx, dz) > 0.05; spot.push([to[0], to[1], s.ry ?? (go && (s.pose === "walk" || s.pose === "run") ? Math.atan2(dx, dz) * 0.86 : r), s.y ?? h]); });
   const how = (v: O) => ({ ...v, state: v.state ?? o.state ?? (o.who === "hero" ? BUZZ.state ?? undefined : undefined) });   // borracho, sus pasos son los de un borracho (Tipsy.ts)
   const lean: number[][] = [[o.rx ?? 0, o.rz ?? 0]]; S.forEach((s, i) => lean.push([s.rx ?? lean[i][0], s.rz ?? lean[i][1]]));
-  g.userData.near = true; k.ups.push((t: number) => { const u = Math.max(0, BEAT.bt), at = S.map((s) => when(s.t)) /* `t`: segundos, o la palabra de `marks` («m1+0.2») */; let i = 0; while (i + 1 < S.length && u >= at[i + 1]) i++; const s = S[i], v = u - at[i], A = spot[i], B = spot[i + 1], T = Math.max(0.05, s.T ?? (at[i + 1] ?? at[i] + 1) - at[i]), w = Math.min(1, v / T), foot = isGo(s), far = Math.hypot(B[0] - A[0], B[1] - A[1]), trip = foot && far > 0.05 && has("clean_frame") ? stroll(far, T, v, how(s), i > 0 && !isGo(S[i - 1]) /* si el plano entra con él andando, ya viene andando */, !isGo(S[i + 1])) : null, e1 = trip ? trip.w : foot ? w : sm(w), turn = sm(v / 0.22);
-    g.position.x = A[0] + (B[0] - A[0]) * e1; g.position.z = A[1] + (B[1] - A[1]) * e1; let d = B[2] - A[2]; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; g.rotation.y = A[2] + d * turn; q.position.y = A[3] + (B[3] - A[3]) * e1; const p = i ? S[i - 1] : null, was = i ? spot[i - 1] : A, d0 = Math.hypot(A[0] - was[0], A[1] - was[1]), T0 = p ? Math.max(0.05, p.T ?? at[i] - at[i - 1]) : 1, end = p && !foot && isGo(p) && d0 > 0.05 && has("clean_frame") ? stroll(d0, T0, T0, how(p), i > 1 && !isGo(S[i - 2]), true) : null, came = end ? { dist: end.dist, gaitK: end.gaitK, left: end.left === undefined ? undefined : -v } : {};   // acaba de llegar: se asienta desde la última zancada
+  // LA ZANCADA (31-12-2026): lo que lleva andado sobre el suelo. Quien corre sin moverse del sitio con el mundo pasando (`run_world`) pisa ese suelo, y sin él marca el paso: hasta hoy las piernas se quedaban quietas, corriendo como
+  // estatuas (veintisiete sitios, «Everybody runs»). Y al cambiar de rumbo o de cara sin pararse, la zancada sigue donde iba: volvía a empezar y el cuerpo daba un bote.
+  const farOf = (j: number) => Math.hypot(spot[j + 1][0] - spot[j][0], spot[j + 1][1] - spot[j][1]);
+  const stride = (at: number[], j: number, v: number): { w: number; dist: number; gaitK?: number; left?: number } => { const s = S[j], far = farOf(j), T = spanOf(S, at, j), tr = far > 0.05 ? stroll(far, T, v, how(s), j > 0 && !isGo(S[j - 1]) /* si el plano entra con él andando, ya viene andando */, !isGo(S[j + 1])) : null, pace = k.s?.userData?.pace as ((u: number) => number) | undefined; if (tr && !pace) return tr;
+    const ground = pace ? pace(at[j] + v) - pace(at[j]) : v * (s.pose === "run" ? 2.9 : 1.1), top = (pace ? (pace(at[j] + 0.01) - pace(at[j])) / 0.01 : s.pose === "run" ? 2.9 : 1.1) + (tr ? far / T : 0), gaitK = stroll(60 * Math.max(0.3, top), 60, 1, how(s), false, false).gaitK; return { w: tr?.w ?? Math.min(1, v / T), dist: ((tr ? tr.dist / tr.gaitK : 0) + ground) * gaitK, gaitK, left: tr?.left }; };
+  const walked = (at: number[], i: number) => { let d = 0; for (let j = i - 1; j >= 0 && isGo(S[j]); j--) d += stride(at, j, at[j + 1] - at[j]).dist; return d; };
+  g.userData.near = true; const step = (t: number, u: number) => { const at = S.map((s) => when(s.t)) /* `t`: segundos, o la palabra de `marks` («m1+0.2») */; let i = 0; while (i + 1 < S.length && u >= at[i + 1]) i++; const s = S[i], v = u - at[i], A = spot[i], B = spot[i + 1], T = spanOf(S, at, i), w = Math.min(1, v / T), foot = isGo(s), far = Math.hypot(B[0] - A[0], B[1] - A[1]), trip = foot && has("clean_frame") ? stride(at, i, v) : null, e1 = trip ? trip.w : foot ? w : sm(w), turn = sm(v / 0.22);
+    g.position.x = A[0] + (B[0] - A[0]) * e1; g.position.z = A[1] + (B[1] - A[1]) * e1; let d = B[2] - A[2]; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; g.rotation.y = A[2] + d * turn; q.position.y = A[3] + (B[3] - A[3]) * e1; const p = i ? S[i - 1] : null, was = i ? spot[i - 1] : A, d0 = Math.hypot(A[0] - was[0], A[1] - was[1]), T0 = p ? spanOf(S, at, i - 1) : 1, end = p && !foot && isGo(p) && has("clean_frame") ? stride(at, i - 1, T0) : null, came = end ? { dist: end.dist + walked(at, i - 1), gaitK: end.gaitK, left: end.left === undefined ? undefined : -v } : {};   // acaba de llegar: se asienta desde la última zancada
     if (R) { const la = lean[i], lb = lean[i + 1]; R.rotation.set(la[0] + (lb[0] - la[0]) * e1, 0, la[1] + (lb[1] - la[1]) * e1 + (s.spin ?? 0) * v); }
-    e.run(t, { ...s, ...(s.hat && i && s.hat !== (p!.hat ?? o.hat) ? { hatNew: true } : {}), bt: v + (i ? 0 : o.lead ?? 0.3), ...(trip ? { dist: trip.dist, gaitK: trip.gaitK, left: trip.left } : foot ? { dist: far * w } : came), ...(isFall(s) ? { bd: i + 1 < S.length ? at[i + 1] - at[i] : BEAT.bd ? BEAT.bd - at[i] : undefined } : {}), ...(p ? { from: p.pose, fromSeat: p.seat, fromBt: u - at[i - 1], fromMood: p.mood ?? o.mood, ...(isFall(p) ? { fromBd: at[i] - at[i - 1] } : {}) } : {}) }); });
+    e.run(t, { ...s, ...(s.hat && i && s.hat !== (p!.hat ?? o.hat) ? { hatNew: true } : {}), bt: v + (i ? 0 : o.lead ?? 0.3), ...(trip ? { dist: trip.dist + walked(at, i), gaitK: trip.gaitK, left: trip.left } : foot ? { dist: far * w } : came), ...(isFall(s) ? { bd: i + 1 < S.length ? at[i + 1] - at[i] : BEAT.bd ? BEAT.bd - at[i] : undefined } : {}), ...(p ? { from: p.pose, fromProp: p.prop ?? o.prop, fromPaw: p.paw ?? o.paw, fromSeat: p.seat, fromBt: u - at[i - 1] + (i === 1 ? o.lead ?? 0.3 : 0) /* el primer gesto ya llevaba su adelanto: sin contarlo, al cambiar se partía de otra figura y las manos pegaban un salto (31-12-2026) */, fromMood: p.mood ?? o.mood, ...(isFall(p) ? { fromBd: at[i] - at[i - 1] } : {}) } : {}) }); return { i, v, at }; };
+  // NADIE SALTA AL CAMBIAR DE GESTO (31-12-2026: medidos 767 cambios en 290 sitios, en uno de cada tres una mano aparecía de golpe a más de 10 cm): casi todo lo arregla salir del gesto anterior tal como estaba; lo que quede
+  // (coge o suelta algo, la mano en un botón, se levanta de gatas, un paso tan corto que el anterior no había acabado) se mide una vez, en el instante del cambio, y se reparte en el primer cuarto de segundo: el cuerpo entero y,
+  // con él, las manos. Es función del plano, no de los fotogramas de antes.
+  const rest = new Map<string, Figure | null>(), root = (e as O).root as O, EASE = 0.26, still = (v: O) => isFall(v) || /^(lie|sleep|dead|faint)$/.test(String(v.pose));
+  const act = (t: number, u: number): void => { let r = step(t, u); if (!r.i || r.v >= EASE || !root?.userData?.arms || !root.userData.rig?.torso || still(S[r.i]) || still(S[r.i - 1]) || !has("clean_frame")) return;
+    const id = `${r.i}|${(t - u).toFixed(3)}|${r.at.map((v) => v.toFixed(3)).join()}`; let d = rest.get(id);
+    if (d === undefined) { const bt = BEAT.bt, now = VOICE.now, u0 = r.at[r.i], t0 = t - r.v; BEAT.bt = u0; VOICE.now = now - r.v; act(t0 - 1e-4, u0 - 1e-4); const a = figureOf(root); step(t0 + 1e-4, u0 + 1e-4); d = apart(a, figureOf(root)); rest.set(id, d); BEAT.bt = bt; VOICE.now = now; r = step(t, u); }
+    if (d) lean2(root, d, 1 - sm(r.v / EASE)); };
+  k.ups.push((t: number) => act(t, Math.max(0, BEAT.bt)));
 }
+/** Cómo está en un instante: sus articulaciones y, en las medidas del tronco, sus manos y sus codos. */
+type Figure = { j: ({ q: THREE.Quaternion; p: THREE.Vector3 } | null)[]; a: ({ h: THREE.Vector3; e: THREE.Vector3 } | null)[] };
+const jointsOf = (root: O): O[] => { const q = root.userData.rig as O; return [q.body, q.L?.hip, q.L?.knee, q.R?.hip, q.R?.knee, q.torso, q.head]; };
+const figureOf = (root: O): Figure => ({ j: jointsOf(root).map((o) => (o ? { q: o.quaternion.clone(), p: o.position.clone() } : null)), a: (root.userData.arms as O[]).map((A) => { if (!A?.sh) return null; const s = armShot(A as never); return { h: s.hand, e: s.elbow }; }) });
+/** Lo que va de la figura `b` a la `a`; `null`, nada que se note. */
+const apart = (a: Figure, b: Figure): Figure | null => { let any = false; const j = a.j.map((x, i) => { const y = b.j[i]; if (!x || !y || x.q.angleTo(y.q) < 0.03 && x.p.distanceTo(y.p) < 0.008) return null; any = true; return { q: x.q.multiply(y.q.invert()), p: x.p.sub(y.p) }; }), arms = a.a.map((x, i) => { const y = b.a[i]; if (!x || !y) return null; x.h.sub(y.h); x.e.sub(y.e); if (x.h.length() < 0.025 && x.e.length() < 0.04) return null; any = true; return x; }); return any ? { j, a: arms } : null; };
+/** Le suma a la figura de ahora la parte `w` de lo que le faltaba. */
+const lean2 = (root: O, d: Figure, w: number): void => { if (w <= 0) return; const one = new THREE.Quaternion(), now = (root.userData.arms as O[]).map((A, i) => (d.a[i] && A?.sh ? armShot(A as never) : null));
+  jointsOf(root).forEach((o, i) => { const x = d.j[i]; if (!o || !x) return; o.quaternion.premultiply(new THREE.Quaternion().slerpQuaternions(one, x.q, w)); o.position.addScaledVector(x.p, w); });
+  (root.userData.arms as O[]).forEach((A, i) => { const s = now[i], x = d.a[i]; if (s && x) bendTo(A as never, s.elbow.clone().addScaledVector(x.e, w), s.hand.clone().addScaledVector(x.h, w), false); }); };
 /** Los colores escritos en el sitio («#c8414a») pasan a número. */
 const nums = (o: O): O => Object.fromEntries(Object.entries(o).map(([n, v]) => [n, typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v) ? parseInt(v.slice(1), 16) : v]));
 /** Grupo de una pieza de un plano puesto a mano: no se recoloca, no choca y se dibuja como historia, no como fondo (27-12-2026). `bg: true` = decorado. */
