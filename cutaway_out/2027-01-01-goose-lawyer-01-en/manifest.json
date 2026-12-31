@@ -6,7 +6,7 @@
   "voice_engine": "gemini-3.8-flash-tts",
   "alignment": "forced",
   "alignment_match": 1.0,
-  "duration_s": 78.27,
+  "duration_s": 78.3,
   "scenes": [
     {
       "id": "s1",
@@ -56,7 +56,7 @@
     {
       "id": "s10",
       "start_s": 69.77,
-      "seconds": 8.5
+      "seconds": 8.53
     }
   ],
   "sources": [],
@@ -68,37 +68,37 @@
     "passed": true,
     "problems": [],
     "warnings": [
-      "movimiento: cortes secos = 20 (objetivo <= 12)",
-      "ensayo: a hero se le mete el brazo izquierdo en la mesa (10 cm) en 7.6 s «So you»",
-      "ensayo: gary#17, con la cara cortada 1.9 s desde 20.9 s «They say»",
-      "ensayo: el letrero «DEFENSE» se corta por el borde (52 %) en 16.4 s «Your client»",
-      "ensayo: el letrero «THE PEOPLE» se corta por el borde (49 %) en 58.2 s «The other»",
-      "ensayo: el letrero «COUNTY COURT» se corta por el borde (20 %) en 17.8 s «Your client»"
+      "movimiento: cortes secos = 25 (objetivo <= 12)"
     ],
     "motion": {
       "any_moving_pct": 97.6,
       "local_moving_pct": 97.5,
       "dead_pct": 2.4,
       "longest_dead_s": 0.73,
-      "moving_area_pct": 16.8,
-      "composition_change_s": 2.06,
-      "hard_cuts": 20
+      "moving_area_pct": 18.1,
+      "composition_change_s": 2.24,
+      "hard_cuts": 25
     },
     "color": {
-      "claridad": 56.1,
-      "contraste": 21.3,
-      "negro %": 0.8,
-      "quemado %": 2.9,
-      "color": 33.0,
-      "sombra": 17.7
+      "claridad": 52.7,
+      "contraste": 21.2,
+      "negro %": 0.5,
+      "quemado %": 2.3,
+      "color": 36.5,
+      "sombra": 17.6
     },
-    "duration_s": 78.27,
+    "duration_s": 78.3,
     "lufs": -14.1,
-    "size_mb": 55.2,
+    "size_mb": 67.6,
     "flashes": [],
     "redrawn": []
   },
-  "commit": "43c13c3557452311a9d98c0e2b025c69f51eb662",
+  "takes": {
+    "pieces": 87,
+    "draw_s": 78.3,
+    "keep_s": 0.0
+  },
+  "commit": "f6ba1fe4549b0344babe6834c23d52fc2cb3fcd7",
   "audio_sync": {
     "cuts": 9,
     "on_beat_pct": 66.7,
