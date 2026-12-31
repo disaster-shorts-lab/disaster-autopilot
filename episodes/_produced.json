@@ -3301,7 +3301,16 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-31T17:58:18.000Z",
-        "publish_run": 52556659578
+        "publish_run": 52556659578,
+        "status_check": {
+          "instagram": "scheduled",
+          "tiktok": "scheduled",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "youtube": "https://youtube.com/shorts/wx8CRZ45omE"
+        }
       },
       "note": "Producción automática (GitHub) 19:00. QA superado (66.43 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     },
