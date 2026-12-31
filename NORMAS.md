@@ -1255,3 +1255,19 @@ Salido de mirar cuatro vídeos plano a plano: en uno de cada cuatro había un r�
   máquina distinta. Si el guion pone algo al otro lado del cristal, se ve eso.
 - **De noche, la luz cae en la acera** (`Paint.litPanes`): cada escaparate, puerta o ventana encendida deja su charco delante (cuatro como mucho), y el asfalto es azul noche y no negro.
 - **Nubes con forma** (`Sky.FORMS`): pocos bultos y de tamaños muy distintos. Las hojas de una planta no hacen sombra una a una: la mata deja una sola, limpia.
+
+## 57. Los personajes de cerca: línea, ropa, manos y faldas (31-12-2026, dentro de «hay que seguir mejorando los gráficos, escenarios y personajes y cómo se ven los vídeos»; automático en los dos canales)
+- **Un `actor` es del reparto** (`Toon3D.leads`): en los sitios puestos a mano Earl y los suyos llevaban el acabado de los figurantes. Ahora, la línea gorda de protagonista y sus sombras (la visera en la frente, el brazo en la camisa). La gente del sitio (`person`, `crowd`…) sigue con la fina. En un plano general la línea adelgaza con la
+  distancia (de 5,5 a 14 m).
+- **El brazo lleva su línea delante del cuerpo** (`Cel.ts`, `CEL_LIMB`): la manga del mismo color que la sudadera y la mano delante de la cara van siempre perfiladas. Lo que cuelga de un brazo lo sabe solo (`armSide`, `handRig`). **Una pieza de personaje nueva que sea un brazo se hace con `clayArm`**, no con cajas ni cilindros sueltos.
+- **La ropa se arruga** (`Creases.ts`): dos pliegues que cruzan el codo o la rodilla al doblar, el bajo del pantalón sobre el zapato, la cintura y la axila. Salen del color de la prenda, con ella y sin poner nada. En una tela nueva que sea un tubo: `limb(…, {cloth: "arm" | "leg"})`; en un tronco, `trunkFolds`.
+- **La muñeca sale de la manga** sin escalón, y se mide desde la mano: con los brazos cruzados o un abrazo ya no se abre un hueco. Lo que va cosido a una manga (lunares, parches) se mueve con ella (`Sleepwear.ride`).
+- **Faldas, bajos y goma de la sudadera, por fuera de las piernas** (`Skirt.ts`): la falda es tela que cuelga (cada columna conserva su largo, y el bajo sube por el lado de la rodilla); `overLegs` aparta americanas, batas y sudaderas, y `hemLid` tapa el hueco de la cadera. Se colocan **al ir a pintar**, así que valen aunque
+  otro mueva las piernas después de la pose. En una prenda nueva que caiga por fuera del pantalón: `cover(malla)`.
+- **Los dedos van con la figura que se sostiene** (`Body.heldPose`): con el brazo quieto en una pose, la mano es la de esa pose y no la del segundo que marca el reloj.
+- **Un dedo en alto se lee como lo que es**: callar (`shush`) es el índice de pie encima de los labios, hasta la nariz, con la palma hacia el público: el dedo en la orilla del puño y los demás recogidos a un solo lado. Nunca un dedo que sale del centro del puño con el dorso por delante. Para poner la yema en un punto exacto: `Gestures.oneAt`; para ladear la muñeca, `palmTo(…, turn)`.
+- **Nada de rayitas**: lo que tiene dos caras en el mismo sitio (hojas, cintas) se mira por delante (`Toon3D.facing`); el canto de un tubo visto casi de lado no es un borde; una superficie que se retuerce (una barba) lleva caras de sobra. Lo que va en el suelo a un dedo de altura (`Turf`), sin línea.
+- **Las alfombras no compiten** (`Dressing.calmRug`): el dibujo se queda, con la mitad de contraste y algo del color del suelo.
+- **El haz de una farola no corta a nadie** (`Atmos.lampCone`): se dibuja a la profundidad del poste, así que quien está por delante lo tapa entero. Un haz nuevo en el que pueda haber gente se hace igual (`fanDepth`).
+- **De noche, a quien está debajo de una farola le llega su luz** (`Paint.poolAt`, `Cel.poolGlow`): la piel deja de ser gris malva y sigue siendo de noche. Fuera del charco, como siempre.
+- **El número de la casa** se cambia de lado si la puerta está abierta (`Fronts.houseFront`, `open`).
