@@ -3177,7 +3177,7 @@
       "id": "2026-12-30-moms-dinner-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52449890928,
       "render": {
         "qa": "passed",
@@ -3195,7 +3195,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-30T20:28:13.000Z",
-        "publish_run": 52449890928
+        "publish_run": 52449890928,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhlgsmopXdY/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7725196692752059687",
+          "youtube": "https://youtube.com/shorts/HbV9rsEG6WA"
+        }
       },
       "note": "Producción automática (GitHub) 21:30. QA superado (68.53 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     },
@@ -3203,7 +3214,7 @@
       "id": "2026-12-30-neighbor-borrows-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52448102240,
       "render": {
         "qa": "passed",
@@ -3221,7 +3232,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-30T22:58:04.000Z",
-        "publish_run": 52448102240
+        "publish_run": 52448102240,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhkLdasoXxM/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7725004276531055911",
+          "youtube": "https://youtube.com/shorts/jk-kfhNIsWY"
+        }
       },
       "note": "Producción automática (GitHub) 00:00. QA superado (54.17 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     },
@@ -3442,7 +3464,7 @@
       "id": "2026-12-30-ex-liked-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52709516132,
       "render": {
         "qa": "passed",
@@ -3460,7 +3482,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-30T22:58:11.000Z",
-        "publish_run": 52709516132
+        "publish_run": 52709516132,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhldUmoJGyB/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7725235304940031271",
+          "youtube": "https://youtube.com/shorts/zrZtkYbK9VI"
+        }
       },
       "note": "Producción automática (GitHub) 00:00. QA superado (55.8 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     },
