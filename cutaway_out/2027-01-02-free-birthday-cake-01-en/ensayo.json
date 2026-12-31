@@ -1,7 +1,7 @@
 {
  "camera": {
   "frames": 2048,
-  "still_pct": 27.5,
+  "still_pct": 27.3,
   "longest_still_s": 2.63,
   "longest_still_at": 1377,
   "jumps": [],
@@ -16,12 +16,12 @@
    "pose": "",
    "part": "brazo",
    "piece": "bed",
-   "cm": 7.8,
+   "cm": 7.3,
    "n": 1,
    "at": [
-    -0.1873,
-    0.7074,
-    -0.1796
+    -0.1982,
+    0.6882,
+    -0.2011
    ],
    "shape": "Box",
    "beat": 14,
@@ -33,173 +33,214 @@
    "pose": "",
    "part": "cuerpo",
    "piece": "bed",
-   "cm": 4.8,
-   "n": 3,
+   "cm": 5.8,
+   "n": 5,
    "at": [
-    -0.532,
-    0.7034,
-    -0.0275
+    -0.5535,
+    0.7005,
+    -0.0381
    ],
    "shape": "Box",
    "beat": 14,
-   "worst": 1362
+   "worst": 1338
+  },
+  {
+   "f": 1338,
+   "who": "hero#11",
+   "pose": "",
+   "part": "cabeza",
+   "piece": "bed",
+   "cm": 4.9,
+   "n": 1,
+   "at": [
+    -0.3792,
+    0.7037,
+    -0.0293
+   ],
+   "shape": "Box",
+   "beat": 14,
+   "worst": 1338
   }
  ],
- "faces": [
-  [
-   1071,
-   20,
-   "hero#10",
-   "cortada"
-  ],
-  [
-   1112,
-   42,
-   "hero#10",
-   "cortada"
-  ],
-  [
-   1368,
-   68,
-   "doctor#12",
-   "cortada"
-  ],
-  [
-   1466,
-   24,
-   "otis#16",
-   "cortada"
-  ],
-  [
-   1482,
-   46,
-   "marcus#15",
-   "cortada"
-  ],
-  [
-   1491,
-   37,
-   "otis#16",
-   "cortada"
-  ],
-  [
-   1585,
-   43,
-   "doctor#10",
-   "cortada"
-  ],
-  [
-   1600,
-   28,
-   "otis#13",
-   "cortada"
-  ],
-  [
-   1978,
-   70,
-   "cashier#11",
-   "cortada"
-  ]
- ],
+ "faces": [],
  "pops": [],
  "unseen": [],
  "texts": [
-  [
-   1668,
-   "HAPPY 100TH WHAT'S-HIS-NAME",
-   10,
-   1.8
-  ],
-  [
-   1722,
-   "100",
-   53,
-   0.4
-  ],
-  [
-   1776,
-   "HAPPY 100TH WHAT'S-HIS-NAME",
-   4,
-   0.6
-  ],
   [
    1884,
    "HAPPY 100TH WHAT'S-HIS-NAME",
    4,
    0.4
-  ],
-  [
-   1956,
-   "HAPPY 100TH WHAT'S-HIS-NAME",
-   10,
-   3.2
   ]
  ],
  "veils": [],
  "arms": [
   [
-   1404,
-   12,
+   1818,
+   3,
+   "mom",
+   "derecho",
+   "otro",
+   25.2
+  ],
+  [
+   1242,
+   11,
    "hero",
    "izquierdo",
    "cabeza",
-   15.4
+   14.5
   ],
   [
-   1374,
-   6,
-   "hero",
-   "derecho",
-   "cabeza",
-   8.4
-  ],
-  [
-   1215,
+   1212,
    17,
    "hero",
    "izquierdo",
    "mesa",
-   6.9
+   11.7
   ],
   [
-   1332,
-   6,
+   1287,
+   8,
+   "hero",
+   "derecho",
+   "cabeza",
+   11.0
+  ],
+  [
+   1833,
+   1,
+   "mom",
+   "izquierdo",
+   "cabeza",
+   10.6
+  ],
+  [
+   1833,
+   1,
+   "doctor",
+   "derecho",
+   "cabeza",
+   9.6
+  ],
+  [
+   1593,
+   1,
+   "cashier",
+   "derecho",
+   "cabeza",
+   6.3
+  ],
+  [
+   1308,
+   15,
    "hero",
    "derecho",
    "mesa",
-   4.4
+   5.9
   ],
   [
-   1569,
-   1,
+   450,
+   3,
    "marcus",
    "izquierdo",
    "otro",
-   3.5
+   4.5
+  ],
+  [
+   1854,
+   1,
+   "mom",
+   "derecho",
+   "cabeza",
+   4.1
+  ],
+  [
+   1782,
+   2,
+   "doctor",
+   "derecho",
+   "otro",
+   2.9
   ]
  ],
  "held": [
   [
+   501,
+   1,
+   "hero",
+   "fork",
+   "su cuerpo",
+   8.6
+  ],
+  [
    507,
-   16,
+   24,
    "hero",
    "cake_slice",
    "la mesa",
-   5.7
+   6.7
   ]
  ],
  "sunk": [],
+ "waists": [],
+ "loose": {
+  "air": [
+   [
+    0,
+    "hero",
+    "point",
+    0.212
+   ],
+   [
+    96,
+    "hero",
+    "thumbs_up",
+    0.217
+   ],
+   [
+    156,
+    "hero",
+    "clap",
+    0.232
+   ],
+   [
+    684,
+    "hero",
+    "phone",
+    0.232
+   ],
+   [
+    900,
+    "hero",
+    "phone",
+    0.246
+   ],
+   [
+    936,
+    "hero",
+    "give",
+    0.223
+   ],
+   [
+    1020,
+    "hero",
+    "shrug",
+    0.215
+   ]
+  ],
+  "hold": [],
+  "flick": []
+ },
  "warnings": [
-  "ensayo: cuerpo de hero#11 dentro de bed (5 cm) en 44.6 s «The doctor»",
-  "ensayo: a hero se le mete el brazo izquierdo en la cabeza (15 cm) en 46.8 s «The doctor»",
-  "ensayo: a hero se le mete el brazo derecho en la cabeza (8 cm) en 45.8 s «The doctor»",
-  "ensayo: a hero se le mete el brazo izquierdo en la mesa (7 cm) en 40.5 s «She sings»",
-  "ensayo: a hero, cake_slice se le mete en la mesa (6 cm) en 16.9 s «So you»",
-  "ensayo: hero#10, con la cara cortada 0.7 s desde 35.7 s «So you»",
-  "ensayo: hero#10, con la cara cortada 1.4 s desde 37.1 s «So you»",
-  "ensayo: doctor#12, con la cara cortada 2.3 s desde 45.6 s «The doctor»",
-  "ensayo: el letrero «100» se corta por el borde (53 %) en 57.4 s «But you»",
-  "ensayo: el letrero «HAPPY 100TH WHAT'S-HIS-NAME» se corta por el borde (10 %) en 55.6 s «A hundred»",
-  "ensayo: el letrero «HAPPY 100TH WHAT'S-HIS-NAME» se corta por el borde (10 %) en 65.2 s «Then a»"
+  "ensayo: cuerpo de hero#11 dentro de bed (6 cm) en 44.6 s «The doctor»",
+  "ensayo: a mom se le mete el brazo derecho en el cuerpo del de al lado (25 cm) en 60.6 s «The candles»",
+  "ensayo: a hero se le mete el brazo izquierdo en la cabeza (14 cm) en 41.4 s «She sings»",
+  "ensayo: a hero se le mete el brazo izquierdo en la mesa (12 cm) en 40.4 s «She sings»",
+  "ensayo: a hero, cake_slice se le mete en la mesa (7 cm) en 16.9 s «So you»",
+  "ensayo: hero flota a 21 cm del suelo en 0.0 s «You tell»",
+  "ensayo: hero flota a 22 cm del suelo en 3.2 s «You tell»",
+  "ensayo: hero flota a 23 cm del suelo en 5.2 s «The whole»",
+  "ensayo: el letrero «HAPPY 100TH WHAT'S-HIS-NAME» se corta por el borde (4 %) en 62.8 s «The candles»"
  ]
 }
