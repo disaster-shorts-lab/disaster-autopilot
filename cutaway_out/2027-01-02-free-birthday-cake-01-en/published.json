@@ -23,11 +23,44 @@
     "youtube": {
       "ok": true,
       "via": "direct",
-      "post_id": "euoG1e0b-8U",
-      "url": "https://youtube.com/shorts/euoG1e0b-8U",
+      "post_id": "cZnfMpCcREM",
+      "url": "https://youtube.com/shorts/cZnfMpCcREM",
       "privacy": "private"
     }
   },
-  "due_at": "2027-01-02T17:57:33.000Z",
-  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798719784/mayday/episodes/2027-01-02-free-birthday-cake-01-en/814ee86f715da00b7f7c.mp4"
+  "due_at": "2027-01-02T17:56:45.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798719784/mayday/episodes/2027-01-02-free-birthday-cake-01-en/814ee86f715da00b7f7c.mp4",
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2027-01-02T17:57:33.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b355c182d966fc1e3c94bc3",
+          "cover_s": 60.3,
+          "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798719784/mayday/episodes/2027-01-02-free-birthday-cake-01-en/814ee86f715da00b7f7c.mp4",
+          "swapped_at": "2026-12-31T12:23:07Z",
+          "render_commit": "f6ba1fe4549b0344babe6834c23d52fc2cb3fcd7"
+        },
+        "tiktok": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b355c19efeef029ca38d9a8",
+          "cover_s": 60.3,
+          "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798719784/mayday/episodes/2027-01-02-free-birthday-cake-01-en/814ee86f715da00b7f7c.mp4",
+          "swapped_at": "2026-12-31T12:23:08Z",
+          "render_commit": "f6ba1fe4549b0344babe6834c23d52fc2cb3fcd7"
+        },
+        "youtube": {
+          "ok": true,
+          "via": "direct",
+          "post_id": "euoG1e0b-8U",
+          "url": "https://youtube.com/shorts/euoG1e0b-8U",
+          "privacy": "private"
+        }
+      }
+    }
+  ]
 }
