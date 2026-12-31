@@ -3849,7 +3849,7 @@
       "id": "2026-12-31-worst-moments-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52928738238,
       "render": {
         "qa": "passed",
@@ -3867,7 +3867,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-31T17:57:44.000Z",
-        "publish_run": 52928738238
+        "publish_run": 52928738238,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dhnfq8jy1WU/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7725528978559159585",
+          "youtube": "https://youtube.com/shorts/Kjoh8LPhoiI"
+        }
       },
       "note": "Producción automática (GitHub) 19:00. QA superado (66.17 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     },
