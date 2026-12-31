@@ -3886,7 +3886,7 @@
       "id": "2026-12-31-twelve-grapes-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52929826188,
       "render": {
         "qa": "passed",
@@ -3904,7 +3904,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-31T20:27:25.000Z",
-        "publish_run": 52929826188
+        "publish_run": 52929826188,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhnxWephRWc/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7725567562615967009",
+          "youtube": "https://youtube.com/shorts/ZT-RHCYbnBY"
+        }
       },
       "note": "Producción automática (GitHub) 21:30. QA superado (64.33 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     },
