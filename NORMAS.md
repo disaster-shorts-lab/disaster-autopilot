@@ -1201,3 +1201,13 @@ Medido fotograma a fotograma en los 1.410 sitios puestos a mano con alguien dent
 - **Los brazos tienen memoria** (`KitSets.armSense`, `Clear.steady`): el plano se recorre desde el principio sin dibujarlo, y lo que cada brazo se aparta del cuerpo, del vecino, de la mesa o de su propia cara parte de lo del fotograma anterior: siempre por el mismo lado y como mucho 7 cm por fotograma. No depende de qué
   máquina dibuje cada trozo. Los controles que miran momentos sueltos lo apagan (`SENSE.off`).
 - **El azar de un gesto** (`Natural.seedOf`) sale de cuándo empieza, sin quedarse en el filo del redondeo: el que empezaba en 0,55 s turnaba dos posturas.
+
+## 53. Nochevieja: once vídeos y lo que se hizo para ellos (31-12-2026, Luis: «que tengan que ver con la fiesta de Año Nuevo, ir fumado, bebido, ver a tu ex… ver qué fondos y acciones faltan, hacerlo todo»)
+- **Un día señalado, todo el día de eso**: los vídeos del 31-12 (de verdad y pruebas) van de la fecha mezclada con lo que mejor funciona (borracho, zaza, ex, novia, familia). Lo que ya estaba hecho para ese día se mueve a los huecos de los días siguientes; lo que YouTube ya tiene subido por la API solo lo mueve Luis en YouTube Studio: se le recuerda.
+- **Piezas nuevas** (`Pieces36.ts`): tele con tus peores momentos (`tv_show`), uvas, línea que parte el salón en dos años (`year_line`), caja de correos (`ship_box`: `open` 1 abierta, 0 cerrada; `peep` ojos por la ranura), cuerda de excursión (`rope_line` con `xs`), hoja de propósitos (`list_paper`, `crayon`, `board` = mesa detrás), debajo de la cama (`under_bed`, `bed_town`, `dog_bunker`), aspirador, sofá, lámpara, oso, cabra y pizza con cara, maniquí, ducha, calle de bares de noche (`bar_row`), paso de cebra, ventanal con fuegos (`fire_window`), guerra de magdalenas, boca de chimenea, bañera VIP, escalera robada, balcón, ayuntamiento, oficina de correos, puerta giratoria.
+- **Sombrero `disguise`**: sombrero de detective con bigote postizo pegado a la cara (se mueve con ella). Un bigote suelto como pieza nunca coincide con la cabeza.
+- **El único sobrio**: si la narración habla de borrachos, el motor pone borracho también al protagonista; el que no lo está lleva `"state": "sober"` en cada plano.
+- **Debajo de algo a lo grande** (cama, mesa): el fondo lleva lo que habría allí (cajas, zapatillas, maleta) y por arriba no se ve nunca el techo del cuarto.
+- **`lie` de frente** en la calle parece que flota: tumbado, mejor de lado (`faceplant`, `knocked`) o sentado.
+- **No instalar el motor en ORYNAX dos veces a la vez** (`install_motor.py`): se vacía `node_modules` y las vistas previas salen negras.
+
