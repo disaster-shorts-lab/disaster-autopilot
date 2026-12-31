@@ -6,7 +6,8 @@
       "ok": true,
       "via": "buffer",
       "post_id": "6b34e3e498eccc947ca74e89",
-      "cover_s": 2.15
+      "cover_s": 2.15,
+      "due_at": "2027-01-01T11:58:00.000Z"
     }
   },
   "due_at": "2026-12-31T14:58:40.000Z",
