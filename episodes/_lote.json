@@ -1,24 +1,27 @@
 {
  "date": "2026-12-31",
- "launched": null,
+ "launched": "2026-12-31T08:08:06+00:00",
  "items": [
   {
    "episode": "episodes/2026-12-31-worst-moments-01-en.json",
    "slot": "19:00",
    "sha": "081855a148d401d37257535916021196274a2d3b",
-   "key": ""
+   "key": "",
+   "veces": 1
   },
   {
    "episode": "episodes/2026-12-31-twelve-grapes-01-en.json",
    "slot": "21:30",
    "sha": "081855a148d401d37257535916021196274a2d3b",
-   "key": ""
+   "key": "",
+   "veces": 1
   },
   {
    "episode": "episodes/2026-12-31-last-one-left-01-en.json",
    "slot": "00:00",
    "sha": "081855a148d401d37257535916021196274a2d3b",
-   "key": ""
+   "key": "",
+   "veces": 1
   }
  ]
 }
