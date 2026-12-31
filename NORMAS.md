@@ -1241,3 +1241,17 @@ Salido de mirar cuatro vídeos plano a plano: en uno de cada cuatro había un r�
 - **Las letras no se salen de su pegatina** (`Words.reliefOf().tone`): al correrse, solo por los colores que ya tenían debajo. Y si lo único que las corta es el borde de abajo, se quedan.
 - **Lo que va en el pecho, cosido al pecho** (`Worn.pinChest`): `chest_sticker`, `good_sticker`, `name_tag`, `name_sticker`, `gold_sticker` y `sash_on` puestos delante de alguien se pegan a su ropa, del lado que diga el sitio, enteros sobre la tela y por debajo de la barba, y se mueven con él. En un primerísimo plano de la propia chapa
   (cámara a menos de 2,2 m y centrada en ella) se queda donde la ponga el sitio. La tarjeta de colgar del cuello (`id_badge`) va por delante de los brazos y no se cose.
+
+## 56. Lo que llena la pantalla: dibujos nítidos, el fondo como fondo y piezas grandes de verdad (31-12-2026, dentro de «hay que seguir mejorando los gráficos, escenarios y personajes y cómo se ven los vídeos»; automático)
+- **Todo dibujo pegado a una pieza se pinta con los puntos que ocupa en pantalla** (`Sharp.ts`). Al montar el sitio se mide desde la cámara y el que saldría ampliado se vuelve a pintar más fino. En una pieza nueva, las texturas se hacen con `drawn`, `inked`, `painted`, `tex` o `hung`, que ya guardan cómo se
+  pintan; una hecha a mano se envuelve en `repaintable(textura, ancho, alto, dibujo)`. **Nunca `new CanvasTexture` a secas para algo grande.**
+- **El decorado lleva línea de fondo y no de personaje** (`Tidy.backdrops`, `userData.celSet`): fachadas, paredes, estanterías y lo grande que queda dos metros por detrás. Lo que hace algo en la escena (coches, animales, mesas, sofás, lo que se come o se lee) sigue con la suya, y un sitio puede pedirla con
+  `"story": true` en la pieza. Las tablas de una casa ya no salen con la línea a trocitos (`Cel.ts`: lo que levanta un centímetro a seis metros no lleva línea).
+- **Las sombras del propio cuerpo, solo de lo que está pegado** (`Cel.OWN_GAP`, 19 cm): la visera sobre la frente sí; una mano levantada ya no mancha la camisa.
+- **Piezas grandes** (`Fronts.ts`): `tablecloth` (cae con pliegues y dobladillo), `plankTop` (madera con su veta), `doorLeaf` (paneles, tirador, bisagras), `hallway` y `corridor` (lo que se ve al abrir), `houseFront` (tejado, canalón, contraventanas, número, farol) y `carNose` (capó con nervios, faros, parrilla).
+  **En una pieza nueva, una mesa vestida, una puerta, una casa o un coche de frente salen de aquí**, no de cajas.
+- **Fondos** (`Vistas.ts`): `shelfRow` (ocho clases de producto, ninguna balda igual a otra, con su tira de precios), `skyline` (la ciudad a cuatro horas) y `seaRows` (olas en pico, con espuma, sin que se vea dónde acaban). El mar abierto llega hasta la cámara.
+- **Por la ventana se ve un sitio** (`Outlook.ts`): el barrio, la calle, el campo, la montaña o el mar, según lo que diga la historia (`sceneOf`), con seis vistas de cada uno. La misma habitación tiene siempre la misma, y sale de sus colores y no de lo que se haya montado antes: cada trozo del vídeo lo dibuja una
+  máquina distinta. Si el guion pone algo al otro lado del cristal, se ve eso.
+- **De noche, la luz cae en la acera** (`Paint.litPanes`): cada escaparate, puerta o ventana encendida deja su charco delante (cuatro como mucho), y el asfalto es azul noche y no negro.
+- **Nubes con forma** (`Sky.FORMS`): pocos bultos y de tamaños muy distintos. Las hojas de una planta no hacen sombra una a una: la mata deja una sola, limpia.
