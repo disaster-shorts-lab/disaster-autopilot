@@ -1,6 +1,11 @@
 name: YouTube directo — comprobación (solo lectura)
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      videos:
+        description: "ids de YouTube para ver si siguen puestos y a qué hora salen (separados por espacios)"
+        required: false
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -10,6 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Comprobar credenciales y canal (no sube nada)
         env:
+          VIDEO_IDS: ${{ inputs.videos }}
           YT_OAUTH_CLIENT_ID: ${{ secrets.YT_OAUTH_CLIENT_ID }}
           YT_OAUTH_CLIENT_SECRET: ${{ secrets.YT_OAUTH_CLIENT_SECRET }}
           YT_OAUTH_REFRESH_TOKEN: ${{ secrets.YT_OAUTH_REFRESH_TOKEN }}

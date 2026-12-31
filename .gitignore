@@ -8,3 +8,6 @@ out/
 
 # Lemo-Opuscar (CC BY-NC en sus guías: no se comparte en este repo público; scripts/dev/fetch_opuscar.sh)
 vendor/lemo-opuscar/
+
+# los monta test_grupos_25dic.py y se quedan si la prueba se corta
+cutaway/render/tools/_grupos_*_test.mjs

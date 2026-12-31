@@ -7,12 +7,12 @@
  * Todo objeto es un grupo apoyado en el suelo (y = 0) con su `kind` (control de choques); los conjuntos que se tocan por naturaleza
  * (mesa con sillas, escritorio con su silla) son UNA pieza.
  * ========================================================================================== */
-import { openLegs, standOn, tuckBeds, underRoof } from "./Footing";
+import { onTables, openLegs, standOn, tuckBeds, underRoof } from "./Footing";
 import { flatSign, plainBox } from "./Framing";
 import { asSpill, spillKind } from "./Spills";
 import { padPiece } from "./CineSet";
 import { BEAT, when } from "./Beat";
-import { lookFrom } from "./View";
+import { axisX, lookFrom, seen, VIEW } from "./View";
 import { stage, turnCamera } from "./Stage";
 import { dressGround } from "./Turf";
 import { pinChest } from "./Worn";
@@ -95,7 +95,10 @@ import { paintPlate, freshPosters } from "./Art";
 import { noise, VOICE } from "./Natural";
 import { heap } from "./Heaps";
 import { heldPaper, paperMesh, PAPERS, type Paper } from "./Papers";
+import { sceneOf } from "./Outlook";
 import { phoneInHand } from "./PhoneHand";
+import { sharpen } from "./Sharp";
+import { backdrops } from "./Tidy";
 import { still } from "./Beast";
 import { lowerSeats, seatedSteps, SEAT_ACTS } from "./SitFit"; import { already, clutch, looseIn, unheldIn } from "./Clutch"; import { armShot } from "./Gestures"; import { bendTo, senseArms, type ArmMem, type Sense } from "./Clear";
 
@@ -254,10 +257,11 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     const winX = deep ? [-2.5, 2.5] : near(has("cel_look") ? 1.28 : 1.6);   // de la pared del fondo se ven ±1,55 m con el plano lleno: a ±1,6 salía menos de media ventana
     if (glazed) winAt.push(...winX);
     const wh = p.size === "arena" ? 18 : 10;   // sala enorme: la pared del fondo llega al techo alto
+    const view = { scene: sceneOf(`${p.name} ${p.desc ?? ""}`, /office|clinic|hospital|store|shop|gym|bank|hotel|motel|station|court|school|class|lobby|\bbar\b|diner|restaurant|airport|studio|salon|police|firehouse/i.test(`${p.name} ${p.desc ?? ""}`) ? "office" : ""), seed: Math.abs(hex(p.wall, 0) * 7 + hex(p.floor, 0)) % 97 };   // qué se ve fuera: lo mismo siempre en la misma habitación
     if (glazed && winX.length) { const back = A.wallWithHoles(k, 2 * hx + 3, wh, z0, wall, winX.map((x) => [x, has("cel_look") && !deep ? 1.62 : 1.75, deep ? 1.5 : 1.3, 1.3]), undefined,
-      /\b(living ?room|bedroom|den|nursery|dining ?room|hotel|home|house|grandma|apartment|lounge)\b/i.test(p.desc ?? "") && !/office|kitchen|firehouse|white house/i.test(p.desc ?? "") ? CURTAINS[Math.abs(Math.round(hex(p.wall, 0) * 7 + hex(p.floor, 0))) % CURTAINS.length] : undefined, /christmas|snow|santa|winter/i.test(p.desc ?? ""));
+      /\b(living ?room|bedroom|den|nursery|dining ?room|hotel|home|house|grandma|apartment|lounge)\b/i.test(p.desc ?? "") && !/office|kitchen|firehouse|white house/i.test(p.desc ?? "") ? CURTAINS[Math.abs(Math.round(hex(p.wall, 0) * 7 + hex(p.floor, 0))) % CURTAINS.length] : undefined, /christmas|snow|santa|winter/i.test(p.desc ?? ""), view);
       // de noche, por la ventana se ve la noche (25-12-2026: «dark kitchen at midnight, moonlit window» con sol y césped)
-      if (has("cel_look") && /\bnight\b|midnight|moonlit|\b(1[12]|[1-5]) ?a\.?m\b/i.test(p.desc ?? "") && !p.props.some((q) => q[0] === "night_window")) winX.forEach((x) => { const g = k.group(x, 0, z0 + 0.08); g.userData.air = true; nightWindow(k, g, { hole: true, snow: /christmas|snow|santa|winter/i.test(p.desc ?? "") }); });
+      if (has("cel_look") && /\bnight\b|midnight|moonlit|\b(1[12]|[1-5]) ?a\.?m\b/i.test(p.desc ?? "") && !p.props.some((q) => q[0] === "night_window")) winX.forEach((x, i) => { const g = k.group(x, 0, z0 + 0.08); g.userData.air = true; nightWindow(k, g, { hole: true, snow: /christmas|snow|santa|winter/i.test(p.desc ?? ""), scene: view.scene, seed: view.seed + i }); });
       // 24-12-2026: las salas CON ventanas se quedaban sin acabado y su suelo llevaba la textura de la calle (tierra con manchas de dos metros, losas de hormigón con grietas)
       if (has("clay_depth") && !p.floorTex && (fl.material as O).isMeshStandardMaterial && back && (back.material as O).isMeshStandardMaterial) finishPlainRoom(back, fl, hex(p.floor, 0xd8c8a8), 2 * hx + 3, wh, floorSize[0], floorSize[1], `${p.name} ${p.desc ?? ""}`);
       else if (has("cel_look") && p.floorTex && back && (back.material as O).isMeshStandardMaterial) finishWall(back, 2 * hx + 3, wh, `${p.name} ${p.desc ?? ""}`);
@@ -314,7 +318,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   // en una sala honda (gimnasio, museo, vestíbulo…) la mitad de lo suyo estaba a ±4–6 m y el plano vertical enseña ±2,3 en medio y ±3,5 al fondo: se veía la pared y un banco del
   // relleno. Lo que cae fuera entra hasta que se ve entero (25-12-2026); lo pegado a las paredes de los lados se queda en su pared.
   const stand0 = (A.CAMS[name]?.stand as number | undefined) ?? 0.8, pull = !byHand && !!p.indoor && deep && !p.size && hx > 2.8 && has("cel_look") && (p as O).dress !== false, seenAt = (z: number) => (1.6 * (8.45 + stand0 - z)) / 8.45;
-  for (const pr of tuck || pull ? [...p.props].sort((a, b) => Math.abs(a[1]) - Math.abs(b[1])) : byHand && has("clean_frame") ? (tuckBeds(p.props as never) as typeof p.props) /* en la cama, tapado (Footing.ts) */ : p.props) {   // primero lo del centro, luego los lados
+  for (const pr of tuck || pull ? [...p.props].sort((a, b) => Math.abs(a[1]) - Math.abs(b[1])) : byHand && has("clean_frame") ? (onTables(tuckBeds(p.props as never)) as typeof p.props) /* en la cama, tapado (Footing.ts) */ : p.props) {   // primero lo del centro, luego los lados
     const [kind, x, z, ry, o1] = pr;
     const f = PROPS[kind];
     if (!f) throw new Error(`${name}: objeto «${kind}» no existe en el kit (KitSets.ts → PROPS)`);
@@ -346,6 +350,9 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   if (byHand && has("clean_frame") && k.s) { const keep = { ...BEAT }, say = { ...VOICE }; Object.assign(BEAT, { bt: 0.3, on: false, marks: [], open: 0 }); Object.assign(VOICE, { now: 0.3, start: 0, list: null, turns: null }); k.ups.forEach((f: (t: number) => void) => f(0.3)); standOn(k.s); underRoof(k.s); openLegs(k.s); pinChest(k.s); /* la chapa, cosida a la camisa (Worn.ts) */ Object.assign(BEAT, keep); Object.assign(VOICE, say); }   // sobre la tarima y bajo el techo del coche (Footing.ts)
   if (byHand && has("clean_frame") && k.s) { const n1 = k.ups.length; inHands(k);   // lo que alguien tiene delante, en sus manos (Clutch.ts)
     armSense(k, [...acts, ...k.ups.slice(n1)]); }
+  if (byHand && k.s && has("clean_frame")) backdrops(k.s, VIEW.at[0], !VIEW.cast.length);   // la fachada, la pared del banco o la calle, con línea de fondo y no de personaje (Tidy.ts)
+  if (p.indoor && k.s && has("clean_frame")) { const B = new A.THREE.Box3(); if (made.some((m) => m.objs.some((q: O) => { B.setFromObject(q); return !B.isEmpty() && B.max.z < z0 - 0.2 && B.max.y > 0.9 && B.min.z > -40; }))) (k.s.children as O[]).forEach((q) => { if (q.name === "cristal_day") q.visible = false; }); }   // algo de la historia, al otro lado del cristal: se tiene que ver
+  if (k.s && has("clean_frame")) sharpen(k.s);   // cada dibujo, con los puntos que ocupa en pantalla (Sharp.ts)
   if (k.s?.children) listPieces(A, k);
   if (k.s) k.s.userData.desc = p.desc ?? "";   // para lo que asoma por delante (Fore.ts)
   if (k.s && byHand) k.s.userData.guion = (JSON.stringify(p.props).match(/"[^"]*[A-Z][^"]*"/g) ?? []).join(" ").toUpperCase();   // lo que ha escrito el guion en sus carteles: eso no se quita (Words.ts)
@@ -497,6 +504,16 @@ let PLACE = "";
 /** Calle de casas (sin tiendas ni rascacielos): su paisaje son lomas con casitas, aunque el texto diga «street». */
 const BARRIO = (p: { props?: unknown[][] }) => { const ks = (p.props ?? []).map((q) => String(q[0])); return ks.some((q) => /^(house|igloo|cabin|barn|pine|snowman|fence)$/.test(q)) && !ks.some((q) => /^(storefront|skyscraper|building|tower|cityhall|billboard|shop)/.test(q)); };
 let ROOM: { z0: number; hx: number; win?: number[]; cloth?: number; snow?: boolean } | null = null, SNOWY = false;
+/** MESA QUE CRUZA EL PLANO (31-12-2026): si va de lado a lado y no se le ve ninguna pata, es un tablón en el aire con las piernas de alguien por debajo. Las patas se arriman hasta entrar en el cuadro; devuelve a qué distancia del centro van, o nada si ya se ven. */
+export function legsIn(x: number, z: number, ry: number, w: number, d: number): number | undefined {
+  if (!VIEW.on || !has("clean_frame") || w < 1 || Math.abs(ry) > 0.6) return undefined; const e = w / 2 - 0.09, f = d / 2 - 0.09, u = (v: (typeof VIEW.at)[number], q: number) => seen(v, x + q * Math.cos(ry) + f * Math.sin(ry), 0.3, z - q * Math.sin(ry) + f * Math.cos(ry)).u; let q = e;
+  for (const v of VIEW.at) { const a = u(v, -e), b = u(v, e); if (a > -0.86 || b < 0.86) continue; while (q > 0.34 && (u(v, -q) < -0.78 || u(v, q) > 0.78)) q -= 0.03; } return q < e ? q : undefined;
+}
+/** UNA PUERTA VA EN LA PARED (31-12-2026): suelta en medio de la habitación, con la ventana por detrás, parecía un mueble cerrado. Se lleva a la del fondo, al mismo sitio de la pantalla; si alguien está pegado a ella, o es un primer plano de la puerta, se queda. */
+export function toWall(x: number, z: number, ry: number): [number, number] {
+  if (!ROOM || !VIEW.on || !has("clean_frame") || Math.abs(ry) > 0.2 || z < ROOM.z0 + 0.3 || z > -1.2 || ROOM.z0 < -4.6 || VIEW.cast.some(([X, Z]) => Math.abs(X - x) < 0.7 && Math.abs(Z - z) < 0.75)) return [x, z];
+  const v = VIEW.at[0], to = ROOM.z0 + 0.25, k = seen(v, x, 1, to).far / Math.max(0.5, seen(v, x, 1, z).far); return [axisX(v, to) + (x - axisX(v, z)) * k, to];
+}
 const C = (o: O, key: string, d: number) => hex(o[key], d);
 /** PALABRAS DEL OBJETO DE DETALLE de un sitio (30 mejoras, n.º 28): los objetos marcados `focus: true` en kit_places.json, con cómo se les
  *  suele llamar. InfoScene las compara con la frase para acercarse solo al objeto en un corte de relleno. */
@@ -722,7 +739,7 @@ const lean2 = (root: O, d: Figure, w: number): void => { if (w <= 0) return; con
 const nums = (o: O): O => Object.fromEntries(Object.entries(o).map(([n, v]) => [n, typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v) ? parseInt(v.slice(1), 16) : v]));
 /** Grupo de una pieza de un plano puesto a mano: no se recoloca, no choca y se dibuja como historia, no como fondo (27-12-2026). `bg: true` = decorado. */
 /** `go` [dx, dy, dz, T, desde cuándo]: la pieza se desplaza eso en T segundos (los pilotos bajan de verdad por la espuma). */
-const own = (k: O, x: number, z: number, ry: number, o: O): O => { const g = k.group(x, o.y ?? 0, z); g.rotation.y = ry; Object.assign(g.userData, { air: true, decor: true, near: !o.bg, ...(o.bg ? {} : { story: true }) }); if (o.go) { const [dx, dy, dz, T, at] = o.go as [number, number, number, number, any], y0 = o.y ?? 0; k.ups.push(() => { const v = Math.min(1, Math.max(0, (BEAT.bt - when(at, 0)) / (T || 1))), u = v * v * (3 - 2 * v); /* el mismo arranque y frenada que quien va encima (`play`) */ g.position.set(x + dx * u, y0 + dy * u, z + dz * u); }); } return g; };
+const own = (k: O, x: number, z: number, ry: number, o: O): O => { const g = k.group(x, o.y ?? 0, z); g.rotation.y = ry; Object.assign(g.userData, { air: true, decor: true, near: !o.bg, ...(o.bg ? {} : { story: true }), ...(o.story ? { tale: true } : {}) }); if (o.go) { const [dx, dy, dz, T, at] = o.go as [number, number, number, number, any], y0 = o.y ?? 0; k.ups.push(() => { const v = Math.min(1, Math.max(0, (BEAT.bt - when(at, 0)) / (T || 1))), u = v * v * (3 - 2 * v); /* el mismo arranque y frenada que quien va encima (`play`) */ g.position.set(x + dx * u, y0 + dy * u, z + dz * u); }); } return g; };
 /** Lo que sale en una foto (26-12-2026): `cast` = [[quién, dx, gesto, cara, tamaño, gorro]…] y `with` = grill | wedding | dinner. Va aplastado contra el papel. */
 function photoOf(A: O, k: O, q: O, o: O, s: number, y0: number, zMax: number): void {
   const f = k.group(0, y0, 0.05, q); f.scale.z = 0.16; void zMax; const w = String(o.with ?? "");
@@ -874,7 +891,7 @@ export const PROPS: Record<string, PropFn> = {
     PC.neonFrame(A, k, g, w, h, C(o, "bg", 0x14101c), C(o, "fg", 0xff3ad0)); g.userData.signRoom = [w + 2.4, w + 0.2, x, h + 0.2];   // tubo encendido alrededor (24-12-2026); si el borde lo corta, fitLabels lo arrima
     k.ups.push((t: number) => { l.visible = !(o.flicker && Math.sin(t * 13) > 0.97); }); },
   velvet_rope(A, k, x, z, ry, o) { PM.velvetRope(k, G(k, x, z, ry, "barrier"), o.w ?? 3, C(o, "c", 0xb0202a)); void A; },
-  door(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "door"); PC.panelDoor(k, g, C(o, "c", [0x8a4a2a, 0x3a5a7a, 0x9a2f2a][seedAt(x, z) % 3]));
+  door(A, k, x, z, ry, o) { [x, z] = toWall(x, z, ry); const g = G(k, x, z, ry, "door"); PC.panelDoor(k, g, C(o, "c", [0x8a4a2a, 0x3a5a7a, 0x9a2f2a][seedAt(x, z) % 3]));
     if (o.text) { const l = A.label(k, [o.text], 0.9, 0.3, o.bg ?? "#d6262e", o.fg ?? "#ffffff", 0, 0, 0, 0, true); l.removeFromParent(); l.position.set(0, 1.62, 0.075); g.add(l); } },
   revolving_door(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "door"); const gl = C(o, "c", 0xbfe6f2); k.cyl(1.2, 1.2, 0.12, 0x3a3e46, 0, 0.06, 0, g, 28); k.cyl(1.25, 1.25, 0.2, 0x3a3e46, 0, 2.3, 0, g, 28); k.cyl(0.07, 0.07, 2.3, 0xb8bcc4, 0, 1.15, 0, g, 10);
     k.box(2.0, 2.1, 0.05, gl, 0, 1.12, 0, 0.01, g); k.box(0.05, 2.1, 2.0, gl, 0, 1.12, 0, 0.01, g);
@@ -1195,7 +1212,8 @@ export const PROPS: Record<string, PropFn> = {
   heart(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 3.2, z); g.userData.air = true; g.userData.loose = true; g.rotation.y = ry; const h = k.mesh(PC.heartGeo(), 0xff2f62, 0, 0, 0, 0.03, g); h.material = A.T(0xff2f62, 0.3); const s = k.ball(0.055, 0xffffff, -0.2, 0.17, 0.13, g); s.scale.set(1.3, 0.8, 0.5); s.rotation.z = 0.7;
     k.ups.push((t: number) => { g.scale.setScalar((o.s ?? 1) * (1 + 0.12 * Math.sin(t * 6))); }); },
   // ---- muebles
-  table(A, k, x, z, ry, o) { PM.table(k, G(k, x, z, ry, "table"), o.w ?? 1.4, o.d ?? 0.8, o.h ?? 0.75, C(o, "c", 0xc89a62)); void A; },
+  table(A, k, x, z, ry, o) { const w = o.w ?? 1.4, d = o.d ?? 0.8, desk = w >= 1.5 && !o.legs && VIEW.on && has("clean_frame") && Math.abs(ry) < 0.5 && /\b(office|boss|ceo|manager|lawyer|principal)\b/i.test(PLACE) && VIEW.cast.some(([X, Z]) => Z < z - 0.1 && Math.abs(X - x) < w / 2);
+    PM.table(k, G(k, x, z, ry, "table"), w, d, o.h ?? 0.75, C(o, "c", 0xc89a62), legsIn(x, z, ry, w, d), desk); void A; },
   dining(A, k, x, z, ry, o) { const c = C(o, "c", 0xb07a48), w = o.w ?? 1.6; const g = G(k, x, z, ry, "table"); PM.table(k, g, w, 0.9, 0.75, c); void A;
     for (let i = 0; i < Math.round(w / 0.7); i++) { const cx = -w / 2 + 0.4 + i * (w - 0.8) / Math.max(1, Math.round(w / 0.7) - 1); chairIn(k, g, cx, -0.75, 0, C(o, "chair", 0x8a5a34)); chairIn(k, g, cx, 0.75, Math.PI, C(o, "chair", 0x8a5a34)); }
     if (o.plates !== false) for (let i = -1; i <= 1; i += 2) PM.placeSet(k, g, i * w / 4, 0.778, 0.06, i); },

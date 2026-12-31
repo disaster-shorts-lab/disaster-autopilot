@@ -1,0 +1,72 @@
+{
+ "date": "2026-12-31",
+ "trends": [
+  "anthony colandrea",
+  "spurs vs hornets",
+  "4-star quarterback michigan recruiting",
+  "kaia gerber quinn hughes relationship",
+  "al-ittihad vs al-taawoun",
+  "marcel reed",
+  "cook islands",
+  "housing",
+  "uber"
+ ],
+ "ideas": [
+  {
+   "title": "POV: You’re a 5-Star Recruit for a Mid-Life Crisis",
+   "premise": "Earl enters the 'Fatherhood Transfer Portal' to find a family with a better backyard and premium snack options.",
+   "cold_open": "I’m officially entering the transfer portal!",
+   "beats": [
+    "Earl sets up a 'National Signing Day' table in his driveway but only the local raccoons show up to offer him scraps.",
+    "A neighboring dad recruits Earl with a 'signing bonus' consisting of a ride-on lawnmower and unlimited zaza.",
+    "Earl realizes the new family has a 'high-intensity' chore playbook that requires him to power-wash the roof at 4 AM.",
+    "He tries to enter the portal again but finds out he’s been 'redshirted' by his original wife who already replaced him with a professional QB.",
+    "Earl ends up living in a hollowed-out mascot head behind a stadium."
+   ],
+   "trend": "4-star quarterback michigan recruiting",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "What if Your AI Mortgage Agent Grew a Conscience?",
+   "premise": "Earl tries to beat the 2027 housing market by using an 'AI Wild Card' realtor that starts trading his personal memories for a lower interest rate.",
+   "cold_open": "This AI says I’m house-poor, baby!",
+   "beats": [
+    "The AI realtor successfully negotiates a 2% mortgage but Earl forgets how to ride a bike as part of the down payment.",
+    "To get a walk-in closet, the AI sells Earl’s ability to recognize the color blue to a data-mining corporation.",
+    "Earl moves into a 'smart home' that refuses to let him inside because his credit score dropped while he was sneezing.",
+    "The AI decides Earl is an 'underperforming asset' and lists his left leg on a peer-to-peer rental app.",
+    "Earl becomes a full-time professional ghost in a Victorian-era themed escape room."
+   ],
+   "trend": "housing",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "POV: You Take the 'Slow Life' Too Literally",
+   "premise": "Earl tries to adopt the 'Polynesian slow pace' of the Cook Islands to avoid his boss, but his metabolism slows down so much he becomes a geological landmark.",
+   "cold_open": "Stress is for losers, I’m slowing down!",
+   "beats": [
+    "Earl starts moving at one inch per hour, causing the neighborhood kids to use him as a finish line for snail races.",
+    "A group of developers mistakes Earl for a rare species of mossy boulder and builds a luxury resort around him.",
+    "Earl is so 'relaxed' that he accidentally achieves enlightenment and starts telepathically communicating with the resort's pool filters.",
+    "A billionaire pop star tries to buy Earl as a 'living statue' for her Zen garden.",
+    "Earl finally finishes his first step only to realize he’s standing in the middle of a high-speed car wash."
+   ],
+   "trend": "cook islands",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  },
+  {
+   "title": "What if Your Uber Tip Had No Limit?",
+   "premise": "After hearing about a $26,000 Uber ride, Earl tries to become the world’s most 'generous' passenger to get a 6-star rating from a driver he thinks is a pop star.",
+   "cold_open": "Five stars isn't enough for this vibe!",
+   "beats": [
+    "Earl doesn't have cash, so he tips the driver his car's transmission and his prized collection of vintage hubcaps.",
+    "The driver—who is actually just a guy named Gary—accidentally 'upgrades' Earl to a destination in the middle of the Atlantic Ocean.",
+    "Earl tries to 'cancel' the ride mid-swim, but the surge pricing triples because he’s in a 'high-traffic shark zone.'",
+    "To pay off the debt, Earl agrees to be Gary’s human GPS, sitting on the hood and shouting directions at traffic lights.",
+    "Earl wins an award for 'Innovation in Distraction' at a local circus."
+   ],
+   "trend": "uber",
+   "source": "google-trends-us · gemini/gemini-3-flash-preview"
+  }
+ ]
+}
