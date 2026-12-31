@@ -23,11 +23,44 @@
     "youtube": {
       "ok": true,
       "via": "direct",
-      "post_id": "FAdPfCa3Zp4",
-      "url": "https://youtube.com/shorts/FAdPfCa3Zp4",
+      "post_id": "A-iafWu5Ga0",
+      "url": "https://youtube.com/shorts/A-iafWu5Ga0",
       "privacy": "private"
     }
   },
-  "due_at": "2027-01-02T20:27:41.000Z",
-  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798719797/mayday/episodes/2027-01-02-drunk-best-friend-01-en/0ff6ba535f49a04d3994.mp4"
+  "due_at": "2027-01-02T20:27:14.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798719797/mayday/episodes/2027-01-02-drunk-best-friend-01-en/0ff6ba535f49a04d3994.mp4",
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2027-01-02T20:27:41.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b355fe1066df54c82ae1200",
+          "cover_s": 9.8,
+          "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798719797/mayday/episodes/2027-01-02-drunk-best-friend-01-en/0ff6ba535f49a04d3994.mp4",
+          "swapped_at": "2026-12-31T12:23:20Z",
+          "render_commit": "f6ba1fe4549b0344babe6834c23d52fc2cb3fcd7"
+        },
+        "tiktok": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b355fe12d966fc1e3cb15a1",
+          "cover_s": 9.8,
+          "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798719797/mayday/episodes/2027-01-02-drunk-best-friend-01-en/0ff6ba535f49a04d3994.mp4",
+          "swapped_at": "2026-12-31T12:23:20Z",
+          "render_commit": "f6ba1fe4549b0344babe6834c23d52fc2cb3fcd7"
+        },
+        "youtube": {
+          "ok": true,
+          "via": "direct",
+          "post_id": "FAdPfCa3Zp4",
+          "url": "https://youtube.com/shorts/FAdPfCa3Zp4",
+          "privacy": "private"
+        }
+      }
+    }
+  ]
 }
