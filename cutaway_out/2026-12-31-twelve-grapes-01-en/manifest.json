@@ -1,0 +1,116 @@
+{
+  "episode_id": "2026-12-31-twelve-grapes-01-en",
+  "title": "What If You Spent New Year's With A Mexican Family?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.989,
+  "duration_s": 64.33,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 5.47
+    },
+    {
+      "id": "s02",
+      "start_s": 5.47,
+      "seconds": 5.5
+    },
+    {
+      "id": "s03",
+      "start_s": 10.97,
+      "seconds": 5.4
+    },
+    {
+      "id": "s04",
+      "start_s": 16.37,
+      "seconds": 5.8
+    },
+    {
+      "id": "s05",
+      "start_s": 22.17,
+      "seconds": 4.8
+    },
+    {
+      "id": "s06",
+      "start_s": 26.97,
+      "seconds": 6.9
+    },
+    {
+      "id": "s07",
+      "start_s": 33.87,
+      "seconds": 6.97
+    },
+    {
+      "id": "s08",
+      "start_s": 40.83,
+      "seconds": 4.97
+    },
+    {
+      "id": "s09",
+      "start_s": 45.8,
+      "seconds": 6.97
+    },
+    {
+      "id": "s10",
+      "start_s": 52.77,
+      "seconds": 5.5
+    },
+    {
+      "id": "s11",
+      "start_s": 58.27,
+      "seconds": 6.07
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 27.47,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 15 (objetivo <= 12)",
+      "ensayo: brazo de hero#10 dentro de prop (12 cm) en 17.8 s «You've gotta»",
+      "ensayo: a prima se le mete el brazo derecho en el cuerpo del de al lado (4 cm) en 20.6 s «And the whole»",
+      "ensayo: building flota a 40 cm del suelo en 35.2 s «And somebody»",
+      "ensayo: tio#13, con la cara cortada 0.3 s desde 2.3 s «You're the»"
+    ],
+    "motion": {
+      "any_moving_pct": 97.1,
+      "local_moving_pct": 96.9,
+      "dead_pct": 2.9,
+      "longest_dead_s": 0.7,
+      "moving_area_pct": 19.5,
+      "composition_change_s": 1.57,
+      "hard_cuts": 15
+    },
+    "color": {
+      "claridad": 52.9,
+      "contraste": 21.9,
+      "negro %": 1.0,
+      "quemado %": 0.5,
+      "color": 42.3,
+      "sombra": 21.6
+    },
+    "duration_s": 64.33,
+    "lufs": -14.1,
+    "size_mb": 74.4,
+    "flashes": [],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 72,
+    "draw_s": 64.3,
+    "keep_s": 0.0
+  },
+  "commit": "081855a148d401d37257535916021196274a2d3b",
+  "audio_sync": {
+    "cuts": 10,
+    "on_beat_pct": 90.0,
+    "median_offset_ms": 54
+  }
+}

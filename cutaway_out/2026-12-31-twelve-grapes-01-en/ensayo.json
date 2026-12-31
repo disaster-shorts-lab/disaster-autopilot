@@ -1,0 +1,88 @@
+{
+ "camera": {
+  "frames": 1930,
+  "still_pct": 3.4,
+  "longest_still_s": 1.1,
+  "longest_still_at": 1897,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.67
+ },
+ "bodies": [
+  {
+   "f": 534,
+   "who": "hero#10",
+   "pose": "",
+   "part": "brazo",
+   "piece": "prop",
+   "cm": 11.6,
+   "n": 8,
+   "at": [
+    0.6266,
+    0.9092,
+    0.1476
+   ],
+   "shape": "Box",
+   "beat": 10,
+   "worst": 534
+  }
+ ],
+ "faces": [
+  [
+   68,
+   10,
+   "tio#13",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [
+  [
+   1257,
+   1,
+   "prima",
+   "izquierdo",
+   "otro",
+   13.6
+  ],
+  [
+   618,
+   3,
+   "prima",
+   "derecho",
+   "otro",
+   3.5
+  ]
+ ],
+ "held": [],
+ "sunk": [],
+ "loose": {
+  "air": [
+   [
+    1056,
+    "building",
+    "wave",
+    0.405
+   ]
+  ],
+  "hold": [],
+  "flick": [
+   [
+    933,
+    "table_top",
+    "Buffer",
+    1
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: brazo de hero#10 dentro de prop (12 cm) en 17.8 s «You've gotta»",
+  "ensayo: a prima se le mete el brazo derecho en el cuerpo del de al lado (4 cm) en 20.6 s «And the whole»",
+  "ensayo: building flota a 40 cm del suelo en 35.2 s «And somebody»",
+  "ensayo: tio#13, con la cara cortada 0.3 s desde 2.3 s «You're the»"
+ ]
+}
