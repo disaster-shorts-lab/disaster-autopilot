@@ -1,6 +1,7 @@
 """31-12-2026: mirando fotograma a fotograma los 1.410 sitios puestos a mano con alguien dentro. En uno de cada tres cambios de gesto una mano aparecía de golpe a más de diez centímetros, y en noventa sitios saltaba en mitad de un
 gesto (al lado de alguien, al borde de una mesa, al soltar el martillo). Ahora cada gesto sale de donde estaba el anterior (`KitSets.play`) y los brazos recuerdan por dónde se apartaban (`Clear.steady`, `KitSets.armSense`)."""
 import json
+import math
 
 import pytest
 
@@ -87,3 +88,35 @@ def test_the_hand_that_writes_goes_back_to_the_top_of_the_page():
     have("fqnothing")
     r = rig(SETUP + """const { b } = site("fqnothing"), h = who(b, "hero"); let was = null; out.d = 0; for (let i = 45; i < 110; i++) { at(b, i / 30); const now = hands(h); if (was) out.d = Math.max(out.d, now[0].distanceTo(was[0]), now[1].distanceTo(was[1])); was = now; }""")
     assert r["d"] < 0.12, r
+
+
+def test_each_footstep_sounds_when_the_foot_lands():
+    """También en el segundo tramo de un paseo que no se para, y en quien corre sobre el suelo que pasa: en el instante del sonido, el ciclo de las piernas está justo en un apoyo."""
+    from cutaway.engine import piece_sounds as P
+    marks = [1.2, 2.4, 3.6, 4.8]
+    T = {}
+    for n in have("xmcross", "xmmud", "ersame", "ercatch", "elhome", "kwrun"):
+        t = sorted({c[1] for c in P.beat_cues({"marks_at": marks}, "toon_" + n, 3.0) if c[0].startswith("step_")})
+        assert t, n
+        T[n] = [x for x in t if x < 2.9]
+    r = rig(SETUP + f"""for (const [n, T] of Object.entries({json.dumps(T)})) {{ const {{ b }} = site(n), C = cast(b); out[n] = T.map((u) => {{ at(b, u); return Math.min(...C.filter((r) => ["walk", "run"].includes(r.userData.act.pose)).map((r) => {{ const x = (r.userData.act.dist * (r.userData.act.pose === "run" ? 3.5 : 6) + 0.9) / Math.PI - 0.5; return Math.abs(x - Math.round(x)); }})); }}); }}""")
+    assert all(max(v) < 0.02 for v in r.values()), r
+
+
+def test_who_walks_faces_where_he_goes_and_steps_along_the_way():
+    """Andando o corriendo en un plano puesto a mano, el gesto añadía su propio giro (51°): andaban de lado como los cangrejos y el que corría hacia la derecha enseñaba la nuca. `ry` es hacia dónde mira; las piernas, en la línea
+    del camino."""
+    got = {}
+    for n, p in PLACES.items():
+        props = p.get("props") or []
+        if any(q[0] == "plano" for q in props):
+            for q in props:
+                S = q[4].get("seq") if q[0] == "actor" and isinstance(q[4], dict) else None
+                if S and q[4].get("who") not in ("cat", "dog") and S[0].get("pose") in ("walk", "run") and S[0].get("to") and float(S[0].get("T") or 1) >= 0.5:
+                    got[n] = [q[4]["who"], math.atan2(S[0]["to"][0] - q[1], S[0]["to"][1] - q[2])]
+    names = dict(list(got.items())[:22]) | ({"ersame": ["hero", math.pi / 2]} if "ersame" in PLACES else {})
+    r = rig(SETUP + f"""for (const [n, [w, dir]] of Object.entries({json.dumps(names)})) {{ const {{ b }} = site(n); at(b, 0.3); const g = who(b, w).userData.rig, yaw = (o) => {{ const v = new THREE.Vector3(0, 0, 1).transformDirection(o.matrixWorld); return Math.atan2(v.x, v.z); }}, d = (a) => Math.abs(Math.atan2(Math.sin(a - dir), Math.cos(a - dir))) * 180 / Math.PI, y = yaw(g.body); out[n] = [Math.round(d(y)), Math.round(d(y + g.L.hip.rotation.y))]; }}""")
+    face = {k: v[0] for k, v in r.items()}
+    assert all(v <= 52 or v >= 128 for v in face.values()), face   # o de espaldas, si reculan
+    legs = {k: min(v[1], 180 - v[1]) for k, v in r.items()}
+    assert all(v <= 14 for v in legs.values()), legs

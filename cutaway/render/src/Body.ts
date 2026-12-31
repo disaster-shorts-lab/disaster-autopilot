@@ -73,9 +73,10 @@ export function stride(p: P, t: number, q: BodyParts, mood: string) {
     const pump = (A: ArmP | undefined, d: number, sd: number) => arm(A, 0.12 - 1.15 * d, sd * (0.16 + 0.1 * Math.max(0, -d)), -1.45 - 0.35 * d, -sd * 0.25 * Math.max(0, d));
     if (mood === "scared" || mood === "shock") {   // huye con los brazos en alto, echado hacia atrás y mirando por encima del hombro
       lean(-0.06 + 0.04 * up, 0.4); torso.rotation.y = 0.12 * s;
-      const fl = (sd: number, f: number) => [-3.05 + 0.42 * Math.sin(c + f), sd * (0.72 + 0.2 * Math.sin(c * 1.5 + f))] as const;
+      // de perfil, un brazo por delante de la cara y otro por detrás de la nuca: el de este lado, abierto hacia el público, se la tapaba en media carrera (31-12-2026)
+      const pf = has("clean_frame") ? p.span?.[3] ?? Math.sin(q.body.rotation.y) : 0, k = Math.abs(pf), fl = (sd: number, f: number) => [-3.05 + 0.42 * Math.sin(c + f) + (sd * pf > 0 ? 0.6 : -0.72) * k, sd * (0.72 - 0.5 * k + 0.2 * (1 - 0.6 * k) * Math.sin(c * 1.5 + f))] as const;
       const [lx, lz] = fl(-1, 0), [rx, rz] = fl(1, 2.6); arm(LA, lx * w, lz, -0.35 - 0.3 * Math.max(0, Math.sin(c + 1)), 0); arm(RA, rx * w, rz, -0.35 - 0.3 * Math.max(0, Math.sin(c + 3.6)), 0);
-      const back = Math.max(0, noise(t * 0.8, who + 31)); head.rotation.y -= 0.55 * smooth(back * 2.2) * Math.sign(q.body.rotation.y || 1);
+      const back = Math.max(0, noise(t * 0.8, who + 31)); head.rotation.y -= 0.55 * smooth(back * 2.2) * Math.sign(pf || q.body.rotation.y || 1);   // hacia el público, corra hacia donde corra
     } else if (mood === "stoned") {   // los brazos hacia atrás, el tronco delante y la cabeza flotando
       lean(0.5 + 0.03 * up, 0.95); torso.rotation.y = 0.07 * s; torso.rotation.z = 0.07 * Math.sin(t * 2.1);
       arm(LA, 0.95 * w + 0.07 * s, -0.2, -0.12, 0); arm(RA, 0.95 * w - 0.07 * s, 0.2, -0.12, 0); head.rotation.z += 0.12 * Math.sin(t * 2.1 - 0.7);
