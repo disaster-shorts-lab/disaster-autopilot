@@ -15,6 +15,15 @@ on:
       min_views:
         description: "Visitas mínimas"
         default: "1000000"
+      days:
+        description: "Publicados en los últimos N días"
+        default: "21"
+      max_s:
+        description: "Duración máxima en segundos"
+        default: "75"
+      solo_lista:
+        description: "si = solo la lista, sin analizar (1-1-2027: elegir a mano qué se replica)"
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -36,7 +45,7 @@ jobs:
           YT_OAUTH_CLIENT_SECRET: ${{ secrets.YT_OAUTH_CLIENT_SECRET }}
           YT_OAUTH_REFRESH_TOKEN: ${{ secrets.YT_OAUTH_REFRESH_TOKEN }}
           BUSCA: ${{ inputs.queries }}
-        run: python -m cutaway.engine.viral_find --n "${{ inputs.n || '6' }}" --min-views "${{ inputs.min_views || '1000000' }}" --queries "$BUSCA"
+        run: python -m cutaway.engine.viral_find --n "${{ inputs.n || '6' }}" --min-views "${{ inputs.min_views || '1000000' }}" --days "${{ inputs.days || '21' }}" --max-s "${{ inputs.max_s || '75' }}" --queries "$BUSCA" ${{ inputs.solo_lista == 'si' && '--dry' || '' }}
       - name: Guardar
         if: always()
         run: |
