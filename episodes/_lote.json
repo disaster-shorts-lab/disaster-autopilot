@@ -1,25 +1,25 @@
 {
- "date": "2026-12-31",
- "launched": "2026-12-31T08:08:06+00:00",
+ "date": "2027-01-02",
+ "launched": "2027-01-01T19:41:37+00:00",
  "items": [
   {
-   "episode": "episodes/2026-12-31-worst-moments-01-en.json",
-   "slot": "19:00",
-   "sha": "081855a148d401d37257535916021196274a2d3b",
-   "key": "",
+   "episode": "episodes/2027-01-03-suntower-01-en.json",
+   "slot": "14:00",
+   "sha": "5dcc5c62a00bfd4a3577a7b605fe558773e83259",
+   "key": "pruebas",
    "veces": 1
   },
   {
-   "episode": "episodes/2026-12-31-twelve-grapes-01-en.json",
-   "slot": "21:30",
-   "sha": "081855a148d401d37257535916021196274a2d3b",
-   "key": "",
+   "episode": "episodes/2027-01-03-funeral-01-en.json",
+   "slot": "16:00",
+   "sha": "5dcc5c62a00bfd4a3577a7b605fe558773e83259",
+   "key": "pruebas",
    "veces": 1
   },
   {
-   "episode": "episodes/2026-12-31-last-one-left-01-en.json",
-   "slot": "00:00",
-   "sha": "ad52595554e2035a1265d0bbe6339c599857fdd7",
+   "episode": "episodes/2027-01-03-dadheard-01-en.json",
+   "slot": "18:00",
+   "sha": "5dcc5c62a00bfd4a3577a7b605fe558773e83259",
    "key": "pruebas",
    "veces": 1
   }
