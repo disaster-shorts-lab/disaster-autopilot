@@ -1,0 +1,26 @@
+{
+  "episode_id": "2027-01-03-got-the-ring-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b376c2885d68a419c1b8503",
+      "cover_s": 28.4
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b376c28392b2fb2d3999ed9",
+      "cover_s": 28.4
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b376c2a1ce30ac4b7eda464",
+      "cover_s": 28.4
+    }
+  },
+  "due_at": "2027-01-03T17:57:35.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798794277/mayday/episodes/2027-01-03-got-the-ring-01-en/61377197e25f2fbdee15.mp4"
+}
