@@ -1,0 +1,20 @@
+{
+  "episode_id": "2027-01-04-ex-porch-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b383c4e85d68a419c7b8100",
+      "cover_s": 2.22
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b383c4e85d68a419c7b8101",
+      "cover_s": 2.22
+    }
+  },
+  "due_at": "2027-01-04T16:57:42.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798847563/mayday/episodes/2027-01-04-ex-porch-01-en/edbab824d10d6a9c7bcb.mp4"
+}
