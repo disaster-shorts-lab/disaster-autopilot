@@ -1,0 +1,138 @@
+{
+  "episode_id": "2027-01-03-wrong-house-dad-01-en",
+  "title": "What If You Got So Drunk You Became Another Family's Dad?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.988,
+  "duration_s": 88.37,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 6.57
+    },
+    {
+      "id": "s2",
+      "start_s": 6.57,
+      "seconds": 5.2
+    },
+    {
+      "id": "s3",
+      "start_s": 11.77,
+      "seconds": 6.93
+    },
+    {
+      "id": "s4",
+      "start_s": 18.7,
+      "seconds": 5.57
+    },
+    {
+      "id": "s5",
+      "start_s": 24.27,
+      "seconds": 6.73
+    },
+    {
+      "id": "s6",
+      "start_s": 31.0,
+      "seconds": 6.57
+    },
+    {
+      "id": "s7",
+      "start_s": 37.57,
+      "seconds": 7.67
+    },
+    {
+      "id": "s8",
+      "start_s": 45.23,
+      "seconds": 6.17
+    },
+    {
+      "id": "s9",
+      "start_s": 51.4,
+      "seconds": 5.8
+    },
+    {
+      "id": "s10",
+      "start_s": 57.2,
+      "seconds": 4.23
+    },
+    {
+      "id": "s11",
+      "start_s": 61.43,
+      "seconds": 5.57
+    },
+    {
+      "id": "s12",
+      "start_s": 67.0,
+      "seconds": 3.27
+    },
+    {
+      "id": "s13",
+      "start_s": 70.27,
+      "seconds": 8.87
+    },
+    {
+      "id": "s14",
+      "start_s": 79.13,
+      "seconds": 9.23
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 4.77,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 20 (objetivo <= 12)",
+      "color: claridad 15 (bien: 20–84) de 38.5 a 41.5 s",
+      "color: negro % 59 (bien: 0–34) de 38.0 a 41.5 s",
+      "color: negro % 44 (bien: 0–34) de 53.5 a 55.0 s",
+      "color: sombras grises de 47.0 a 48.0 s",
+      "ensayo: a hero se le mete el brazo derecho en el cuerpo del de al lado (16 cm) en 1.7 s «You're»",
+      "ensayo: bed flota a 15 cm del suelo en 12.0 s «So you»",
+      "ensayo: sister#16, con la cara cortada 0.5 s desde 58.6 s «You get»",
+      "ensayo: soldier#14, con la cara cortada 0.5 s desde 58.6 s «You get»"
+    ],
+    "motion": {
+      "any_moving_pct": 86.6,
+      "local_moving_pct": 85.7,
+      "dead_pct": 13.4,
+      "longest_dead_s": 0.6,
+      "moving_area_pct": 12.9,
+      "composition_change_s": 3.4,
+      "hard_cuts": 20
+    },
+    "color": {
+      "claridad": 50.7,
+      "contraste": 19.8,
+      "negro %": 1.0,
+      "quemado %": 0.1,
+      "color": 31.6,
+      "sombra": 18.3
+    },
+    "duration_s": 88.37,
+    "lufs": -14.1,
+    "size_mb": 63.8,
+    "flashes": [
+      43.13,
+      50.9
+    ],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 84,
+    "draw_s": 88.4,
+    "keep_s": 0.0
+  },
+  "commit": "0cbd0f763db874c97afb702f794eef0e3fbdbe3d",
+  "audio_sync": {
+    "cuts": 13,
+    "on_beat_pct": 84.6,
+    "median_offset_ms": 58
+  }
+}

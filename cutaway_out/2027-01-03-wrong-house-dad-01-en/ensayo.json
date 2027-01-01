@@ -1,0 +1,80 @@
+{
+ "camera": {
+  "frames": 2651,
+  "still_pct": 25.7,
+  "longest_still_s": 2.23,
+  "longest_still_at": 2584,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 1.29
+ },
+ "bodies": [],
+ "faces": [
+  [
+   1757,
+   16,
+   "sister#16",
+   "cortada"
+  ],
+  [
+   1758,
+   15,
+   "soldier#14",
+   "cortada"
+  ],
+  [
+   1773,
+   16,
+   "sister#16",
+   "fuera"
+  ],
+  [
+   2510,
+   28,
+   "n_brother#13",
+   "cortada"
+  ],
+  [
+   2538,
+   113,
+   "n_brother#13",
+   "fuera"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [
+  [
+   51,
+   6,
+   "hero",
+   "derecho",
+   "otro",
+   16.5
+  ]
+ ],
+ "held": [],
+ "sunk": [],
+ "waists": [],
+ "loose": {
+  "air": [
+   [
+    360,
+    "bed",
+    "shrug",
+    0.149
+   ]
+  ],
+  "hold": [],
+  "flick": []
+ },
+ "warnings": [
+  "ensayo: a hero se le mete el brazo derecho en el cuerpo del de al lado (16 cm) en 1.7 s «You're»",
+  "ensayo: bed flota a 15 cm del suelo en 12.0 s «So you»",
+  "ensayo: sister#16, con la cara cortada 0.5 s desde 58.6 s «You get»",
+  "ensayo: soldier#14, con la cara cortada 0.5 s desde 58.6 s «You get»"
+ ]
+}
