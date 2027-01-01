@@ -1,0 +1,466 @@
+{
+  "url": "https://www.youtube.com/shorts/LXnZ2mGjzto",
+  "slot": "suntower",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "The Neighbor Tower War",
+  "duration_s": 60.0,
+  "why_viral": "Fast-paced storytelling with high visual escalation taps into human pettiness. The comedic irony of an unintended foundation tilt creates a satisfying turn. The final twist sets up a perfect visual loop that encourages immediate rewatching.",
+  "hook": {
+    "first_seconds": "Wealthy man counting coins, high towers, rooftop breakfast visual.",
+    "on_screen_text": "This man spent a fortune just to block his neighbor's sunlight",
+    "technique": "Curiosity hook combining high stakes, petty conflict, and strong visual contrast."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.0,
+      "what": "Wealthy man spends fortune to block sunlight."
+    },
+    {
+      "part": "setup",
+      "t0": 3.0,
+      "t1": 11.0,
+      "what": "Taller neighbor taunts rival during daily rooftop breakfast."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 11.0,
+      "t1": 19.0,
+      "what": "Red guy builds tower high enough to shade neighbor."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 19.0,
+      "t1": 25.0,
+      "what": "Blue neighbor adds floor and moves breakfast higher."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 25.0,
+      "t1": 33.0,
+      "what": "Competitive tower building reaches extreme heights."
+    },
+    {
+      "part": "explanation",
+      "t0": 33.0,
+      "t1": 49.0,
+      "what": "Tilted table reveals leaning tower due to ground failure."
+    },
+    {
+      "part": "payoff",
+      "t0": 49.0,
+      "t1": 54.0,
+      "what": "Top floors removed; neighbor taunts red guy again."
+    },
+    {
+      "part": "loop",
+      "t0": 54.0,
+      "t1": 60.0,
+      "what": "Blue neighbor's egg rolls, holding coin to restart cycle."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 1.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Red-capped stickman wealthy lord",
+      "where": "Rooftop table",
+      "action": "Counts pile of gold coins",
+      "text": "Bottom center yellow/white text",
+      "narration": "Man spent a fortune to block neighbor's sunlight",
+      "words": 8,
+      "sound": "Coins clinking, upbeat music",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.0,
+      "t1": 2.0,
+      "shot": "aerial",
+      "camera": "glide right",
+      "who": "Two roof buildings",
+      "where": "Renaissance city",
+      "action": "Overview of neighbor buildings",
+      "text": "Bottom center yellow/white text",
+      "narration": "Just to block neighbor sunlight",
+      "words": 5,
+      "sound": "Upbeat music",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.0,
+      "t1": 3.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Blue-capped neighbor",
+      "where": "Blue roof table",
+      "action": "Eats breakfast cheerfully in sun",
+      "text": "Bottom center yellow/white text",
+      "narration": "Enjoying sunlight during breakfast",
+      "words": 4,
+      "sound": "Chew sound effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.0,
+      "t1": 5.0,
+      "shot": "aerial",
+      "camera": "static",
+      "who": "Both families on roofs",
+      "where": "Town rooftops",
+      "action": "Overview showing height difference",
+      "text": "Bottom center text",
+      "narration": "Both families ate breakfast on rooftops",
+      "words": 6,
+      "sound": "Ambient city noise",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.0,
+      "t1": 8.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Red lord's family",
+      "where": "Red roof table",
+      "action": "Eating breakfast on lower roof",
+      "text": "Bottom center text",
+      "narration": "Neighbor house was slightly taller",
+      "words": 5,
+      "sound": "Breakfast chatter",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 8.0,
+      "t1": 11.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Blue neighbor",
+      "where": "Railing of blue roof",
+      "action": "Smugs and asks about weather below",
+      "text": "Bottom center text",
+      "narration": "Neighbor looked down asking weather status",
+      "words": 6,
+      "sound": "Giggle/smug vocal sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 11.0,
+      "t1": 14.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Red lord and three stick builders",
+      "where": "Red rooftop",
+      "action": "Red lord pays builders to construct",
+      "text": "Bottom center text",
+      "narration": "Hired builders to erect tower",
+      "words": 5,
+      "sound": "Coin bag thud",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 14.0,
+      "t1": 16.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Stick builder",
+      "where": "Red rooftop",
+      "action": "Asks how high to build",
+      "text": "Bottom center text",
+      "narration": "Builder asks height target",
+      "words": 4,
+      "sound": "Voice grunt sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 16.0,
+      "t1": 19.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Red lord",
+      "where": "Red rooftop",
+      "action": "Points aggressively to neighbor roof",
+      "text": "Bottom center text",
+      "narration": "Build until neighbor is shaded",
+      "words": 5,
+      "sound": "Dramatic accent beat",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 19.0,
+      "t1": 21.0,
+      "shot": "close",
+      "camera": "push in",
+      "who": "Blue neighbor",
+      "where": "Blue roof table",
+      "action": "Shadow falls over breakfast plate",
+      "text": "Bottom center text",
+      "narration": "Shadow reached neighbor's breakfast plate",
+      "words": 5,
+      "sound": "Shadow hum sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 21.0,
+      "t1": 23.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Blue neighbor and builders",
+      "where": "Blue roof",
+      "action": "Hires builders to add floor",
+      "text": "Bottom center text",
+      "narration": "Blue neighbor hired builders too",
+      "words": 5,
+      "sound": "Hammering sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 23.0,
+      "t1": 25.0,
+      "shot": "medium",
+      "camera": "glide up",
+      "who": "Builders carrying table",
+      "where": "Staircase",
+      "action": "Carrying table up to new floor",
+      "text": "Bottom center text",
+      "narration": "Moved table upstairs to new level",
+      "words": 6,
+      "sound": "Footsteps on wood",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 25.0,
+      "t1": 28.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Both towers",
+      "where": "City skyline",
+      "action": "Towers quickly adding floors upward",
+      "text": "Bottom center text",
+      "narration": "Red added floors, neighbor added more",
+      "words": 6,
+      "sound": "Fast construction timelapse sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 28.0,
+      "t1": 33.0,
+      "shot": "aerial",
+      "camera": "pull out",
+      "who": "Both high-rise towers",
+      "where": "High altitude above city",
+      "action": "Eating 200 feet above ground",
+      "text": "Bottom center text",
+      "narration": "Eating breakfast 200 feet high",
+      "words": 5,
+      "sound": "Wind blowing whistle",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 33.0,
+      "t1": 35.0,
+      "shot": "insert",
+      "camera": "static",
+      "who": "Egg on table",
+      "where": "Red table",
+      "action": "Boiled egg rolls off tabletop",
+      "text": "Bottom center text",
+      "narration": "Boiled egg rolled off table",
+      "words": 5,
+      "sound": "Rolling egg sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 35.0,
+      "t1": 38.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Red lord's hand",
+      "where": "Table leg base",
+      "action": "Places gold coin under leg",
+      "text": "Bottom center text",
+      "narration": "Placed coin under table leg",
+      "words": 5,
+      "sound": "Coin clink",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 38.0,
+      "t1": 40.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Table leg",
+      "where": "Table base",
+      "action": "Coin stack increases daily under leg",
+      "text": "Bottom center text",
+      "narration": "Stack of coins grew daily",
+      "words": 5,
+      "sound": "Multiple rapid coin clinks",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 40.0,
+      "t1": 43.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Red lord and builder",
+      "where": "Red top floor",
+      "action": "Complains about slanted table",
+      "text": "Bottom center text",
+      "narration": "Called builders to fix table",
+      "words": 5,
+      "sound": "Frustrated grunt",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 43.0,
+      "t1": 45.0,
+      "shot": "wide",
+      "camera": "pull out",
+      "who": "Both tall towers",
+      "where": "City skyline",
+      "action": "Red tower leans visibly sideways",
+      "text": "Bottom center text",
+      "narration": "Builder warns tower is leaning",
+      "words": 5,
+      "sound": "Creaking wood/brick sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 45.0,
+      "t1": 47.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Ground foundation",
+      "where": "Street level",
+      "action": "Brick foundation cracks under pressure",
+      "text": "Bottom center text",
+      "narration": "Ground beneath was giving way",
+      "words": 5,
+      "sound": "Ground cracking crunch",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 47.0,
+      "t1": 49.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Red tower",
+      "where": "City skyline",
+      "action": "Top 40 feet dismantled",
+      "text": "Bottom center text",
+      "narration": "Removed top forty feet to stop collapse",
+      "words": 7,
+      "sound": "Demolition rumble",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 49.0,
+      "t1": 54.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Blue neighbor",
+      "where": "Blue roof railing",
+      "action": "Laughs mockingly down at red lord",
+      "text": "Bottom center text",
+      "narration": "Neighbor laughs shouting how is weather",
+      "words": 6,
+      "sound": "Loud belly laugh",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 54.0,
+      "t1": 57.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Blue neighbor",
+      "where": "Blue roof table",
+      "action": "Sits down; egg rolls off table",
+      "text": "Bottom center text",
+      "narration": "Egg rolls off blue neighbor's table",
+      "words": 6,
+      "sound": "Rolling egg sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 57.0,
+      "t1": 60.0,
+      "shot": "close",
+      "camera": "push in",
+      "who": "Blue neighbor",
+      "where": "Blue roof table",
+      "action": "Holds up gold coin with sweat drop",
+      "text": "Bottom center text",
+      "narration": "Neighbor holds coin realizing same fate",
+      "words": 6,
+      "sound": "Plink sound effect, loop cue",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 2.5,
+    "cuts": 23,
+    "avg_shot_s": 2.6,
+    "longest_shot_s": 5.0,
+    "camera_never_still": false,
+    "captions": "Short yellow/white captions centered at bottom, 3-7 words per caption.",
+    "voice": "Energetic, clear narrative voiceover with rapid storytelling rhythm.",
+    "music": "Playful orchestral soundtrack driving comic escalation."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Stick figure with red beret and noble red tunic.",
+      "acting": "Proud, easily annoyed, highly competitive."
+    },
+    {
+      "role": "mocker",
+      "look": "Stick figure with blue cap and noble blue tunic.",
+      "acting": "Smug, teasing, gloating."
+    },
+    {
+      "role": "crowd",
+      "look": "Stick figure construction workers with headbands.",
+      "acting": "Neutral workers executing ridiculous build requests."
+    }
+  ],
+  "locations": [
+    "Renaissance town rooftops",
+    "Skyline above Italian-style medieval city"
+  ],
+  "props_and_gags": [
+    "Gold coins stacking under table legs",
+    "Hard-boiled eggs rolling off tilted tables",
+    "Towers reaching ridiculous heights (~200ft)",
+    "Foundation ground cracking sound/visual"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "3D render of Renaissance city skyline",
+      "Modular brick towers"
+    ],
+    "secondary_characters": [
+      "Stickmen builders"
+    ],
+    "props": [
+      "Rooftop breakfast table with eggs and wine",
+      "Gold coins"
+    ],
+    "effects": [
+      "Shadow cast effect",
+      "Ground cracking decal/particles",
+      "Sweat drop icon"
+    ]
+  },
+  "recipe": [
+    "Establish petty rivalry between two neighbors over small inconvenience.",
+    "Use visual escalation where each response is double the previous size.",
+    "Keep voiceover pacing brisk (2.5 words/sec).",
+    "Introduce subtle physical detail (rolling egg / coin shim) that foreshadows problem.",
+    "Turn story via unexpected structural flaw caused by the character's workaround.",
+    "Enforce consequence: forced reduction of progress.",
+    "Deliver initial mocking payoff from rival.",
+    "Repeat initial trigger condition on rival to complete humorous infinite loop."
+  ]
+}

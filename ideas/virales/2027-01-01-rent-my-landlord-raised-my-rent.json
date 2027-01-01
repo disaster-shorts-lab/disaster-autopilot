@@ -1,0 +1,374 @@
+{
+  "url": "https://www.youtube.com/shorts/ik8OBMQpvLw",
+  "slot": "rent",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "My Landlord Raised My Rent",
+  "duration_s": 57.5,
+  "why_viral": "Fast-paced escalation comedic narrative with a satisfying revenge loop. Uses surreal cartoon logic, absurd technicalities, and perfect visual timing to keep viewers hooked to see how high the house goes.",
+  "hook": {
+    "first_seconds": "Cross-section of house lifted up by hydraulic jack as landlord falls.",
+    "on_screen_text": "My landlord raised my rent.",
+    "technique": "Immediate absurd visual gag paired with relatable premise."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.2,
+      "what": "Landlord raises rent, tenant jacks up house."
+    },
+    {
+      "part": "setup",
+      "t0": 3.2,
+      "t1": 9.4,
+      "what": "Landlord charges for sunshine, tenant raises house further."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 9.4,
+      "t1": 18.0,
+      "what": "Tenant creates garden, jacks house higher into clouds."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 18.0,
+      "t1": 29.8,
+      "what": "Tenant reads lease loophole and builds 9 apartment floors underneath."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 29.8,
+      "t1": 40.8,
+      "what": "Tenant charges landlord $5/step for stairs until buying the house."
+    },
+    {
+      "part": "payoff",
+      "t0": 40.8,
+      "t1": 47.9,
+      "what": "Roles reverse: landlord in basement, tenant raises rent."
+    },
+    {
+      "part": "loop",
+      "t0": 47.9,
+      "t1": 57.5,
+      "what": "Landlord jacks up house in response, repeating the cycle."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 0.7,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Older landlord in green robe and young tenant in yellow shirt",
+      "where": "House cross-section and basement",
+      "action": "House sits on basement",
+      "text": "1-5 yellow words bottom centered",
+      "narration": "Landlord raised rent.",
+      "words": 4,
+      "sound": "Subtle ambient background",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.7,
+      "t1": 3.2,
+      "shot": "medium",
+      "camera": "glide up",
+      "who": "Landlord and tenant",
+      "where": "Outside porch",
+      "action": "Tenant jacks house up, landlord tumbles",
+      "text": "1-5 yellow words bottom centered",
+      "narration": "Raised landlord's house in response.",
+      "words": 5,
+      "sound": "Mechanical jack clanking",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.2,
+      "t1": 6.2,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Tenant in yellow shirt",
+      "where": "Windowless basement",
+      "action": "Tenant gestures at dark walls",
+      "text": "1-5 yellow words bottom centered",
+      "narration": "Lives in windowless basement for 900 a month.",
+      "words": 10,
+      "sound": "Light pop sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 6.2,
+      "t1": 9.4,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Landlord looking down wall and tenant",
+      "where": "Basement wall edge",
+      "action": "Landlord posts $100 Sunshine sign",
+      "text": "1-5 yellow words bottom centered",
+      "narration": "Landlord charges extra for sunshine.",
+      "words": 6,
+      "sound": "Paper slap sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 9.4,
+      "t1": 11.5,
+      "shot": "wide",
+      "camera": "tilt up",
+      "who": "Tenant",
+      "where": "Under raised house",
+      "action": "Tenant operates jack again",
+      "text": "1-5 yellow words bottom centered",
+      "narration": "Raises house higher.",
+      "words": 5,
+      "sound": "Jack racheting",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 11.5,
+      "t1": 14.7,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Tenant in lawn chair and landlord",
+      "where": "New yard under house",
+      "action": "Landlord posts $200 Garden sign",
+      "text": "1-5 yellow words bottom centered",
+      "narration": "Creates garden, landlord charges extra for garden.",
+      "words": 7,
+      "sound": "Slap sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 14.7,
+      "t1": 18.0,
+      "shot": "wide",
+      "camera": "tilt up",
+      "who": "Landlord on high porch",
+      "where": "Clouds high above ground",
+      "action": "Bucket pulls pizza up to top house",
+      "text": "1-5 yellow words bottom centered",
+      "narration": "Keeps raising house; pizza delivered by bucket.",
+      "words": 9,
+      "sound": "Pulley rope sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 18.0,
+      "t1": 21.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Landlord",
+      "where": "Porch in clouds",
+      "action": "Landlord yells and drops lease document",
+      "text": "1-5 yellow words bottom centered",
+      "narration": "Landlord yells to read lease.",
+      "words": 7,
+      "sound": "Wind / shout sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 21.0,
+      "t1": 24.5,
+      "shot": "medium close",
+      "camera": "static",
+      "who": "Tenant in lawn chair",
+      "where": "Basement lawn",
+      "action": "Tenant points to lease clause",
+      "text": "1-5 yellow words bottom centered",
+      "narration": "Lease says tenant rents everything under house.",
+      "words": 10,
+      "sound": "Paper rustle",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 24.5,
+      "t1": 29.8,
+      "shot": "wide",
+      "camera": "tilt up",
+      "who": "Tenant building",
+      "where": "Ground to 90ft sky",
+      "action": "Stack of 9 colorful apartment floors builds instantly",
+      "text": "1-5 yellow words bottom centered",
+      "narration": "Builds 9 floor tower underneath house.",
+      "words": 11,
+      "sound": "Fast snap building sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 29.8,
+      "t1": 32.1,
+      "shot": "medium",
+      "camera": "glide up",
+      "who": "Tenant collecting buckets",
+      "where": "Tower stairwell",
+      "action": "Tenant grabs buckets of rent cash from windows",
+      "text": "1-5 yellow words bottom centered",
+      "narration": "All new tenants pay rent to him.",
+      "words": 7,
+      "sound": "Cash chimes",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 32.1,
+      "t1": 36.6,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Landlord and tenant",
+      "where": "Top stair landing",
+      "action": "Tenant places sign: STAIRS $5 A STEP",
+      "text": "1-5 yellow words bottom centered",
+      "narration": "Landlord wants milk; charges him per step.",
+      "words": 11,
+      "sound": "Wooden sign clack",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 36.6,
+      "t1": 40.8,
+      "shot": "wide",
+      "camera": "tilt down",
+      "who": "Landlord walking down stairs with bags",
+      "where": "Snowy exterior stairs",
+      "action": "Landlord descends stairs dropping money into bucket",
+      "text": "1-5 yellow words bottom centered",
+      "narration": "By Christmas landlord owes so much tenant owns house.",
+      "words": 12,
+      "sound": "Footsteps / jingle bells",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 40.8,
+      "t1": 44.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Landlord in green robe",
+      "where": "Basement",
+      "action": "Landlord stands in dark basement holding mug",
+      "text": "1-5 yellow words bottom centered",
+      "narration": "Landlord now lives in dark basement for 900.",
+      "words": 12,
+      "sound": "Sad hum",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 44.8,
+      "t1": 47.9,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Tenant relaxing in armchair",
+      "where": "Top porch",
+      "action": "Tenant kicks back on porch balcony",
+      "text": "1-5 yellow words bottom centered",
+      "narration": "Tenant lives on top floor and raises rent.",
+      "words": 9,
+      "sound": "Birds chirping",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 47.9,
+      "t1": 50.5,
+      "shot": "wide",
+      "camera": "pull out",
+      "who": "Landlord in basement, house rising",
+      "where": "Exterior house tower",
+      "action": "Landlord jacks up entire tower from basement",
+      "text": "1-5 yellow words bottom centered",
+      "narration": "Landlord jacks up the house in return.",
+      "words": 6,
+      "sound": "Heavy hydraulic jack sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 50.5,
+      "t1": 53.3,
+      "shot": "close",
+      "camera": "static",
+      "who": "Tenant",
+      "where": "Porch balcony",
+      "action": "Tenant shouts down holding lease",
+      "text": "1-5 yellow words bottom centered",
+      "narration": "Tenant yells to read lease.",
+      "words": 7,
+      "sound": "Wind blowing",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 53.3,
+      "t1": 57.5,
+      "shot": "wide",
+      "camera": "tilt up to sky",
+      "who": "Landlord reading lease in basement",
+      "where": "Tower going up into clouds",
+      "action": "Tower extends endlessly into space as money flies",
+      "text": "1-5 yellow words bottom centered",
+      "narration": "Cycle repeats infinitely into the clouds.",
+      "words": 3,
+      "sound": "Whoosh / comical rise tone",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 2.5,
+    "cuts": 17,
+    "avg_shot_s": 3.2,
+    "longest_shot_s": 5.3,
+    "camera_never_still": true,
+    "captions": "Short yellow bold auto-captions centered at bottom, 2-4 words per beat",
+    "voice": "Casual deadpan male narrator, high clarity, energetic upbeat cadence",
+    "music": "Light whimsical acoustic pizzicato string arrangement with punchy sound effects"
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Young male 3D avatar in yellow shirt and blue jeans",
+      "acting": "Cunning, relaxed, smirking, resourceful"
+    },
+    {
+      "role": "victim",
+      "look": "Older grey-haired landlord in green bathrobe and striped pajamas",
+      "acting": "Greedy, angry, frustrated, eventually defeated"
+    }
+  ],
+  "locations": [
+    "Suburban house exterior with cross-section basement view",
+    "High-rise tower of colorful modular apartment blocks reaching sky"
+  ],
+  "props_and_gags": [
+    "Red hydraulic jack lifting whole house",
+    "Paper price signs slapped onto walls",
+    "Rope bucket delivering food to clouds",
+    "Stairs pay toll sign",
+    "Infinite stack of building floors"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Cross-section house model with basement",
+      "Modular sky-high apartment block stack"
+    ],
+    "secondary_characters": [
+      "Animated hands throwing rent money from windows"
+    ],
+    "props": [
+      "Hydraulic jack",
+      "Price signs",
+      "Lease document",
+      "Armchair",
+      "Bucket on rope"
+    ],
+    "effects": [
+      "Instant snap construction animations",
+      "Cloud layers",
+      "Snow overlay for winter beat"
+    ]
+  },
+  "recipe": [
+    "Start with a relatable annoyance flipped into literal visual action.",
+    "Escalate the retaliation step-by-step using absurd cartoon logic.",
+    "Keep narration deadpan and concise while actions grow ridiculous.",
+    "Use visual price tags/signs to quantify escalation.",
+    "Introduce a legal rule or technicality halfway through to unlock a huge visual shift.",
+    "Deliver a satisfying role reversal payoff near the end.",
+    "End on a recursive loop where the victim repeats the original hero action."
+  ]
+}

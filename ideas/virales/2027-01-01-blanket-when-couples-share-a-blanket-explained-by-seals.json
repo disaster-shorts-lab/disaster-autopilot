@@ -1,0 +1,283 @@
+{
+  "url": "https://www.youtube.com/shorts/a8tmaP4nR5Q",
+  "slot": "blanket",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "When Couples Share a Blanket (explained by seals)",
+  "duration_s": 45.3,
+  "why_viral": "Relatable relationship trope presented via adorable seal animations. Clear narrative escalation, funny visual gags (burrito wrap, temperature gauge, pie chart), and punchy voiceover keep viewers engaged.",
+  "hook": {
+    "first_seconds": "Title screen showing seals under blanket with heart graphics.",
+    "on_screen_text": "When Couples Share a Blanket (explained by seals)",
+    "technique": "Relatable question coupled with cute animal imagery."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 0.2,
+      "what": "Title card introduction."
+    },
+    {
+      "part": "setup",
+      "t0": 0.2,
+      "t1": 0.7,
+      "what": "Seals start movie night sharing blanket comfortably."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 0.7,
+      "t1": 1.7,
+      "what": "Girlfriend seal gets cold, takes blanket, boyfriend gets cold."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 1.7,
+      "t1": 2.6,
+      "what": "Girlfriend wraps into a burrito; boyfriend surrenders."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 2.6,
+      "t1": 3.7,
+      "what": "Girlfriend gets too hot and discards blanket."
+    },
+    {
+      "part": "payoff",
+      "t0": 3.7,
+      "t1": 4.5,
+      "what": "Boyfriend takes blanket back, girlfriend claims it was hers all along."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 0.2,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Two seal characters under blanket",
+      "where": "White background",
+      "action": "Seals snuggle with hearts floating",
+      "text": "When Couples Share a Blanket (explained by seals)",
+      "narration": "Title intro",
+      "words": 7,
+      "sound": "Upbeat pop tune",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.2,
+      "t1": 0.7,
+      "shot": "medium wide",
+      "camera": "static",
+      "who": "Male and female seals on couch",
+      "where": "Living room",
+      "action": "Male seal places blanket over both",
+      "text": "Boyfriend seal gets blanket for movie night",
+      "narration": "Boyfriend gets blanket for movie night; both fit comfortably.",
+      "words": 10,
+      "sound": "Movie ambient sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.7,
+      "t1": 1.1,
+      "shot": "medium wide",
+      "camera": "static",
+      "who": "Seals on couch",
+      "where": "Living room",
+      "action": "Female seal shivering, pulls blanket",
+      "text": "Girlfriend seal gets cold",
+      "narration": "Girlfriend seal gets cold, pulls blanket closer.",
+      "words": 8,
+      "sound": "Shiver effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.1,
+      "t1": 1.4,
+      "shot": "medium wide",
+      "camera": "static",
+      "who": "Seals on couch",
+      "where": "Living room",
+      "action": "Male seal's flipper freezes",
+      "text": "Boyfriend seal has one cold flipper",
+      "narration": "Boyfriend seal ends up with one cold flipper.",
+      "words": 8,
+      "sound": "Ice freeze SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.4,
+      "t1": 1.7,
+      "shot": "medium wide",
+      "camera": "static",
+      "who": "Seals on couch",
+      "where": "Living room",
+      "action": "Female seal rolls blanket under herself",
+      "text": "Girlfriend seal tucks blanket underneath herself",
+      "narration": "Girlfriend tucks blanket underneath herself.",
+      "words": 6,
+      "sound": "Rustle SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.7,
+      "t1": 2.0,
+      "shot": "medium wide",
+      "camera": "static",
+      "who": "Seals on couch",
+      "where": "Living room",
+      "action": "Pie chart appears above male seal showing blanket share",
+      "text": "Boyfriend seal now has small corner",
+      "narration": "Boyfriend now has only a tiny corner.",
+      "words": 7,
+      "sound": "Pop SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.0,
+      "t1": 2.6,
+      "shot": "medium wide",
+      "camera": "static",
+      "who": "Seals on couch",
+      "where": "Living room",
+      "action": "Male seal pulls blanket; female rolls over and male surrenders white flag",
+      "text": "Boyfriend seal tries pulling corner back",
+      "narration": "Boyfriend tries pulling back blanket, female rolls over, boyfriend surrenders.",
+      "words": 12,
+      "sound": "Roll and flag wave SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.6,
+      "t1": 3.0,
+      "shot": "medium wide",
+      "camera": "static",
+      "who": "Seals on couch",
+      "where": "Living room",
+      "action": "Female is wrapped into a burrito shape; thought bubble shows burrito",
+      "text": "Girlfriend seal has become burrito",
+      "narration": "Movie continues while girlfriend becomes a burrito.",
+      "words": 7,
+      "sound": "Burrito pop sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.0,
+      "t1": 3.3,
+      "shot": "medium wide",
+      "camera": "static",
+      "who": "Seals on couch",
+      "where": "Living room",
+      "action": "Temperature indicators show freezing vs hot climates over seals",
+      "text": "Boyfriend seal is watching movie in different climate",
+      "narration": "Boyfriend watches movie in a completely different climate.",
+      "words": 9,
+      "sound": "Wind / heat SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.3,
+      "t1": 3.7,
+      "shot": "medium wide",
+      "camera": "static",
+      "who": "Seals on couch",
+      "where": "Living room",
+      "action": "Female seal throws blanket off onto floor",
+      "text": "Girlfriend seal says she is too hot",
+      "narration": "Girlfriend complains she is too hot and throws blanket on floor.",
+      "words": 11,
+      "sound": "Swoosh / drop SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.7,
+      "t1": 3.9,
+      "shot": "medium wide",
+      "camera": "static",
+      "who": "Seals on couch",
+      "where": "Living room",
+      "action": "Male seal grabs blanket and wraps himself happily",
+      "text": "Boyfriend seal finally gets blanket",
+      "narration": "Boyfriend seal finally gets the blanket back.",
+      "words": 7,
+      "sound": "Happy chime SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.9,
+      "t1": 4.5,
+      "shot": "medium wide",
+      "camera": "static",
+      "who": "Seals on couch",
+      "where": "Living room",
+      "action": "Female seal glares and snatches blanket back",
+      "text": "WHY DO YOU HAVE MY BLANKET?",
+      "narration": "Girlfriend notices and demands why he has her blanket.",
+      "words": 9,
+      "sound": "Dramatic sting SFX",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 2.2,
+    "cuts": 11,
+    "avg_shot_s": 3.7,
+    "longest_shot_s": 0.6,
+    "camera_never_still": false,
+    "captions": "Large bold text centered at the top/bottom matching voiceover beat by beat.",
+    "voice": "Deadpan male voiceover reciting high-level descriptive sentences.",
+    "music": "Lighthearted, playful background comedy tune."
+  },
+  "characters": [
+    {
+      "role": "victim",
+      "look": "Spotted seal with plain face",
+      "acting": "Passive, cold, surrendering"
+    },
+    {
+      "role": "mocker",
+      "look": "Spotted seal with pink hair bow",
+      "acting": "Blanket hog, dramatic temperature changes, possessive"
+    }
+  ],
+  "locations": [
+    "Living room with couch, TV, and lamp"
+  ],
+  "props_and_gags": [
+    "Grey blanket",
+    "TV screen playing seal movie",
+    "Pie chart overlay",
+    "Ice flipper effect",
+    "Burrito thought bubble",
+    "White surrender flag",
+    "Climate temperature gauges"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Cartoon living room couch setup"
+    ],
+    "secondary_characters": [
+      "Seals in TV movie"
+    ],
+    "props": [
+      "Blanket",
+      "Lamp",
+      "Soda cup"
+    ],
+    "effects": [
+      "Ice overlay",
+      "Hearts",
+      "Speech bubbles",
+      "Pie chart graphic"
+    ]
+  },
+  "recipe": [
+    "Choose a universally recognizable couple dilemma.",
+    "Use cute non-human animals to perform human actions.",
+    "Keep scenes static and punchy with 2D cartoon cutouts.",
+    "Add bold, large text overlays synchronized with voice narration.",
+    "Use exaggerated graphic overlays (pie charts, temperature gauges, ice effects).",
+    "Escalate the inconvenience step-by-step.",
+    "End on an absurd, hypocritical twist ending."
+  ]
+}

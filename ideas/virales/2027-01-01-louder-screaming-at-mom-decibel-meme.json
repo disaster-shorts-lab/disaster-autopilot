@@ -1,0 +1,304 @@
+{
+  "url": "https://www.youtube.com/shorts/njC5BeT4GsI",
+  "slot": "louder",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "Screaming at Mom (Decibel Meme)",
+  "duration_s": 59.5,
+  "why_viral": "Fast-paced decibel escalation meme with chaotic visuals and loud sound design. Uses classic subversion where extreme volume yields zero response. Features a plot twist ending and a seamless video loop.",
+  "hook": {
+    "first_seconds": "Milk character screams loudly while a decibel meter spikes to 192 dB over a suburban town.",
+    "on_screen_text": "192 dB MOM / LOUD / town",
+    "technique": "Immediate maximum chaos and visual decibel visualizer."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 0.3,
+      "what": "High decibel visualizer and screaming character intro."
+    },
+    {
+      "part": "setup",
+      "t0": 0.3,
+      "t1": 0.7,
+      "what": "Mom calls Kevin downstairs while he explains her hearing issue."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 0.7,
+      "t1": 0.13,
+      "what": "Kevin shouts at increasing decibel levels, but Mom hears nothing."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 0.13,
+      "t1": 0.24,
+      "what": "Neighbors and police intervene as decibels reach jet/firework levels."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 0.24,
+      "t1": 0.39,
+      "what": "Scientist joins; volume reaches billions of dB, shattering reality and screen."
+    },
+    {
+      "part": "explanation",
+      "t0": 0.4,
+      "t1": 0.5,
+      "what": "Space silence reveals Mom was wearing noise-canceling earbuds."
+    },
+    {
+      "part": "payoff",
+      "t0": 0.5,
+      "t1": 0.55,
+      "what": "Sponsorship gag followed by realization that the house is destroyed."
+    },
+    {
+      "part": "loop",
+      "t0": 0.55,
+      "t1": 0.59,
+      "what": "Kevin screams there is no downstairs, resetting to overhead town shot."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 0.7,
+      "shot": "aerial",
+      "camera": "push in",
+      "who": "Suburban neighborhood",
+      "where": "Town road",
+      "action": "Camera rushes toward house with floating dB meter UI",
+      "text": "192 dB MOM",
+      "narration": "Narrator states he must scream because mom cannot hear.",
+      "words": 10,
+      "sound": "Scream SFX, bass boost",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.7,
+      "t1": 0.3,
+      "shot": "close",
+      "camera": "shake",
+      "who": "Kevin (milk carton avatar)",
+      "where": "Bedroom",
+      "action": "Kevin screams enthusiastically",
+      "text": "LOUD",
+      "narration": "Explaining the need to yell loud.",
+      "words": 5,
+      "sound": "Loud yell",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.3,
+      "t1": 0.7,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Kevin",
+      "where": "Bedroom",
+      "action": "Kevin looks down as Mom calls him",
+      "text": "62 dB MOM, DOWNSTAIRS",
+      "narration": "Mom asks Kevin to come downstairs.",
+      "words": 4,
+      "sound": "Calm voice",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.7,
+      "t1": 0.13,
+      "shot": "medium",
+      "camera": "shake",
+      "who": "Kevin",
+      "where": "Bedroom",
+      "action": "Screaming 'MOM' through escalating sound effects",
+      "text": "70 dB - 131 dB MOM!",
+      "narration": "Repeatedly shouting for Mom at extreme volume.",
+      "words": 6,
+      "sound": "Escalating distorted screams, chainsaw, jet engine SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.13,
+      "t1": 0.14,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Mom (back turned)",
+      "where": "Kitchen",
+      "action": "Mom humming calmly while washing dishes",
+      "text": "0 dB WHAT MOM HEARS",
+      "narration": "Mom hums peacefully.",
+      "words": 3,
+      "sound": "Gentle humming",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.14,
+      "t1": 0.24,
+      "shot": "wide",
+      "camera": "shake",
+      "who": "Kevin, Brad, Cop",
+      "where": "Street outside house",
+      "action": "Crowd and police try to suppress yelling",
+      "text": "137 dB - 155 dB MOM!",
+      "narration": "Neighbors and cops tell him to stop shouting.",
+      "words": 8,
+      "sound": "Sirens, train horn, fireworks SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.24,
+      "t1": 0.32,
+      "shot": "wide",
+      "camera": "push in",
+      "who": "Scientist, Kevin",
+      "where": "Street",
+      "action": "Scientist fires sound cannon; house explodes",
+      "text": "SHUSHER 9000 / 995 dB",
+      "narration": "Scientist uses device to blast sound, destroying house.",
+      "words": 6,
+      "sound": "Laser blast, massive explosion",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.32,
+      "t1": 0.39,
+      "shot": "medium",
+      "camera": "shake",
+      "who": "Kevin on pole",
+      "where": "Wasteland / Sky",
+      "action": "Kevin yells at astronomical dB, screen cracks",
+      "text": "9,999,999 dB MOM!",
+      "narration": "Screaming at maximum ear-destroying intensity.",
+      "words": 2,
+      "sound": "Extremely distorted deep bass shockwave",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.39,
+      "t1": 0.42,
+      "shot": "wide",
+      "camera": "orbit",
+      "who": "Earth in space",
+      "where": "Outer Space",
+      "action": "Sound wave ripples across planet in silence",
+      "text": "0 dB SPACE",
+      "narration": "Faint echo in space.",
+      "words": 2,
+      "sound": "Space ambient echo",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.42,
+      "t1": 0.5,
+      "shot": "close",
+      "camera": "zoom punch",
+      "who": "Mom",
+      "where": "Kitchen ruins",
+      "action": "Camera zooms in to reveal earbuds in Mom's ear",
+      "text": "NOISE CANCELING RAYCONS",
+      "narration": "Revealing Mom was wearing noise-canceling earbuds.",
+      "words": 8,
+      "sound": "Click sound effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.5,
+      "t1": 0.54,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Kevin, Mom",
+      "where": "Kitchen ruins",
+      "action": "Mom greets him casually; Kevin holds earbud",
+      "text": "50 dB OH HI SWEETIE",
+      "narration": "Mom asks why he is yelling; Kevin reacts.",
+      "words": 9,
+      "sound": "Normal dialogue",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 0.54,
+      "t1": 0.59,
+      "shot": "aerial",
+      "camera": "pull out",
+      "who": "Kevin, Mom",
+      "where": "Destroyed town",
+      "action": "Kevin shouts there is no downstairs as scene zooms out to match opening shot",
+      "text": "131 dB NO DOWNSTAIRS",
+      "narration": "Kevin yells there is no downstairs left.",
+      "words": 6,
+      "sound": "Loud yell, transition swoop",
+      "transition_out": "hard cut"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 2.8,
+    "cuts": 12,
+    "avg_shot_s": 4.9,
+    "longest_shot_s": 10.0,
+    "camera_never_still": true,
+    "captions": "Center-screen impact text with dynamic color changes per decibel tier.",
+    "voice": "High-pitched energetic gaming style narration with heavily distorted screaming.",
+    "music": "No background music; relies entirely on sound effects and vocal escalation."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Roblox blocky character inside a milk carton box wearing a cow hat",
+      "acting": "Hyperactive, expressive screaming, frantic movements"
+    },
+    {
+      "role": "victim",
+      "look": "Roblox Mom figure with brown hair bun and pink shirt",
+      "acting": "Oblivious, calm, continually doing kitchen chores"
+    },
+    {
+      "role": "mocker",
+      "look": "Roblox scientist with white coat and wild hair",
+      "acting": "Manic device operator"
+    }
+  ],
+  "locations": [
+    "Suburban Town Street",
+    "Roblox House Bedroom & Kitchen",
+    "Outer Space"
+  ],
+  "props_and_gags": [
+    "Milk Carton Body Box",
+    "Decibel Meter Graphic Top UI",
+    "Shusher 9000 Sound Cannon",
+    "Raycon Noise-Canceling Earbuds",
+    "Shattered Screen Overlay"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Suburban blocky street",
+      "Modular blocky kitchen/bedroom"
+    ],
+    "secondary_characters": [
+      "Policeman avatar",
+      "Blonde neighbor avatar",
+      "Mad scientist avatar"
+    ],
+    "props": [
+      "Earbud prop",
+      "Sci-fi sound blaster cannon"
+    ],
+    "effects": [
+      "Screen glass crack PNG overlay",
+      "Decibel meter UI element",
+      "Explosion debris particle system"
+    ]
+  },
+  "recipe": [
+    "Establish a clear visual UI gauge (e.g., decibel meter) at top of frame.",
+    "Create an absurd premise: protagonist needs to reach a character right next to them.",
+    "Escalate intensity numerically with rapid visual and auditory jump cuts.",
+    "Show side-by-side contrast between maximum noise and zero-response target.",
+    "Introduce comedic side characters who get affected by the escalation.",
+    "Push escalation to reality-breaking extremes (planet scale / screen breaking).",
+    "Abruptly cut to absolute silence for comedic timing.",
+    "Reveal a mundane twist explanation for why the target couldn't hear.",
+    "End on a meta-joke or self-referential punchline.",
+    "Construct the final dialogue line to loop back into the opening setting."
+  ]
+}

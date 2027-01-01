@@ -1,0 +1,262 @@
+{
+  "url": "https://www.youtube.com/shorts/mdYr7nyLIPY",
+  "slot": "trashtank",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "Crazy Ex Chases You in a Trash Can",
+  "duration_s": 55.5,
+  "why_viral": "Fast-paced escalation of creative DIY tank upgrades in a 3D video game aesthetic. The rapid problem-and-solution structure keeps viewer retention high. Ends with a satisfying full-circle joke that encourages rewatches.",
+  "hook": {
+    "first_seconds": "Woman chases boy into trash can and kicks it down hill",
+    "on_screen_text": "crazy",
+    "technique": "Immediate chase action and slapstick obstacle within first 2 seconds"
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 4.0,
+      "what": "Girl chases boy into trash can and kicks him down hill"
+    },
+    {
+      "part": "setup",
+      "t0": 4.1,
+      "t1": 8.0,
+      "what": "Boy cuts leg holes and runs wearing the trash can"
+    },
+    {
+      "part": "escalation 1",
+      "t0": 8.1,
+      "t1": 19.5,
+      "what": "Upgrades can with wheels, pedals, and tank tracks to climb stairs"
+    },
+    {
+      "part": "escalation 2",
+      "t0": 19.6,
+      "t1": 27.0,
+      "what": "Adds angled steel plates to deflect incoming bowling balls"
+    },
+    {
+      "part": "escalation 3",
+      "t0": 27.1,
+      "t1": 41.0,
+      "what": "Adds periscope after paint splat and 360 turret for tracking"
+    },
+    {
+      "part": "payoff",
+      "t0": 41.1,
+      "t1": 50.5,
+      "what": "Cannon upgrade blasts through ex's pillow fort"
+    },
+    {
+      "part": "loop",
+      "t0": 50.6,
+      "t1": 55.5,
+      "what": "Ex ends up trapped in trash can and gets kicked down hill"
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 2.5,
+      "shot": "medium",
+      "camera": "orbit",
+      "who": "Red-haired boy, woman in teal tracksuit",
+      "where": "Suburban street",
+      "action": "Girl chases boy into metal trash can",
+      "text": "1-2 bold words center bottom",
+      "narration": "Crazy ex chases you into trash can",
+      "words": 7,
+      "sound": "Upbeat music, footsteps",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.6,
+      "t1": 4.5,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Boy in trash can, girl",
+      "where": "Street hill",
+      "action": "Girl kicks can rolling down hill",
+      "text": "1-2 bold words center bottom",
+      "narration": "Kicks it down a hill",
+      "words": 5,
+      "sound": "Metal clatter FX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 4.6,
+      "t1": 7.5,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Boy wearing trash can",
+      "where": "Suburban street",
+      "action": "Cuts leg holes and runs away wearing can",
+      "text": "1-2 bold words center bottom",
+      "narration": "Cut leg holes and run away wearing it",
+      "words": 8,
+      "sound": "Running footsteps FX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 7.6,
+      "t1": 11.5,
+      "shot": "medium",
+      "camera": "orbit",
+      "who": "Boy and chasing girl",
+      "where": "Suburban street",
+      "action": "Adds steel skirt, wheels, and pedals",
+      "text": "1-2 bold words center bottom",
+      "narration": "Hide feet behind steel skirt with wheels and pedals inside",
+      "words": 10,
+      "sound": "Mechanical assembly FX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 11.6,
+      "t1": 19.5,
+      "shot": "medium",
+      "camera": "tilt",
+      "who": "Boy in vehicle",
+      "where": "Staircase to house",
+      "action": "Wraps wheels in tank tracks to climb stairs",
+      "text": "1-2 bold words center bottom",
+      "narration": "Wrap wheels in tank tracks to climb giant stairs",
+      "words": 9,
+      "sound": "Track clanking FX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 19.6,
+      "t1": 27.0,
+      "shot": "medium",
+      "camera": "glide left",
+      "who": "Boy in tank, girl at top",
+      "where": "Staircase",
+      "action": "Adds angled steel armor plates to deflect bowling balls",
+      "text": "1-2 bold words center bottom",
+      "narration": "Add tilted steel plates to deflect bowling balls",
+      "words": 8,
+      "sound": "Ball bounce FX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 27.1,
+      "t1": 33.5,
+      "shot": "medium",
+      "camera": "orbit",
+      "who": "Boy in tank, girl",
+      "where": "Lawn",
+      "action": "Girl dumps paint; boy builds periscope with mirrors",
+      "text": "1-2 bold words center bottom",
+      "narration": "Covered in paint, build periscope to see over top",
+      "words": 9,
+      "sound": "Paint splat FX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 33.6,
+      "t1": 41.0,
+      "shot": "medium",
+      "camera": "orbit",
+      "who": "Boy in tank, girl",
+      "where": "Lawn",
+      "action": "Girl sneaks behind; boy adds 360 rotating turret",
+      "text": "1-2 bold words center bottom",
+      "narration": "Add rotating turret to keep her in sight",
+      "words": 8,
+      "sound": "Motor spin FX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 41.1,
+      "t1": 50.5,
+      "shot": "wide",
+      "camera": "push in",
+      "who": "Boy in tank, girl in fort",
+      "where": "Lawn",
+      "action": "Tank gets cannon and armor, blasting pillow fort",
+      "text": "1-2 bold words center bottom",
+      "narration": "Bolt on cannon and armor to transform into full tank",
+      "words": 10,
+      "sound": "Cannon shot and explosion FX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 50.6,
+      "t1": 55.5,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Boy in tank, girl in trash can",
+      "where": "Suburban street hill",
+      "action": "Girl trapped in trash can is kicked down hill",
+      "text": "1-2 bold words center bottom",
+      "narration": "When she hides in trash can, kick her down hill",
+      "words": 9,
+      "sound": "Rolling metal can FX",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 2.5,
+    "cuts": 9,
+    "avg_shot_s": 5.5,
+    "longest_shot_s": 9.4,
+    "camera_never_still": true,
+    "captions": "Center-bottom kinetic pop-up text, 1-2 words per frame",
+    "voice": "Energetic, fast-paced male narrator describing fast problem-solving",
+    "music": "Upbeat game background track"
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "3D animated boy in yellow top",
+      "acting": "Escapes, builds DIY tank armor inside can"
+    },
+    {
+      "role": "mocker",
+      "look": "3D animated woman in teal tracksuit",
+      "acting": "Aggressive chaser throwing obstacles"
+    }
+  ],
+  "locations": [
+    "Suburban street hill",
+    "House front yard with stairs"
+  ],
+  "props_and_gags": [
+    "Trash can armor",
+    "Wheeled skirt mod",
+    "Stair-climbing tank tracks",
+    "Bowling ball deflection plates",
+    "Periscope sight",
+    "360 rotating turret",
+    "Trash cannon vs pillow fort"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Suburban street",
+      "Large stairs to house"
+    ],
+    "secondary_characters": [
+      "Girl tracker/antagonist model"
+    ],
+    "props": [
+      "Trash can",
+      "Bowling balls",
+      "Pillows",
+      "Eggs"
+    ],
+    "effects": [
+      "Paint splat",
+      "Explosion pillow scatter"
+    ]
+  },
+  "recipe": [
+    "Start immediately with a chase into a makeshift hiding spot",
+    "Introduce a new absurd obstacle every 5-8 seconds",
+    "Solve each obstacle with a fast DIY mechanical upgrade",
+    "Keep narrator voiceover using fast 'Problem -> So you add X' format",
+    "Progressively evolve simple item into heavy machinery",
+    "Deliver a big climax destroying the antagonist's base",
+    "End on a seamless narrative loop reversing the opening scene"
+  ]
+}

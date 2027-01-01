@@ -1,0 +1,217 @@
+{
+  "url": "https://www.youtube.com/shorts/HuAKG-7riHk",
+  "slot": "schoolbus",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "Escaping the Bully / Catching the School Bus",
+  "duration_s": 61.0,
+  "why_viral": "Fast-paced escalation sequence with inventive gadgets keeps viewers engaged. Relatable school bus chase scenario featuring a bully getting outsmarted. High-energy audio and rapid visual progression encourage completion and rewatches.",
+  "hook": {
+    "first_seconds": "Boy chases school bus; bus accelerates away.",
+    "on_screen_text": "corriendo / escuela / antes / acelera",
+    "technique": "Immediate conflict and fast movement."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 5.0,
+      "what": "Boy misses bus; bully laughs."
+    },
+    {
+      "part": "setup",
+      "t0": 5.0,
+      "t1": 15.0,
+      "what": "Boy equips inline skates to catch up."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 15.0,
+      "t1": 25.0,
+      "what": "Hill problem; boy adds electric motors."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 25.0,
+      "t1": 34.0,
+      "what": "Dirt road crash; boy adds spring legs."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 34.0,
+      "t1": 51.0,
+      "what": "Rockets attached to springs; flies past bus blowing off bully cap."
+    },
+    {
+      "part": "payoff",
+      "t0": 51.0,
+      "t1": 61.0,
+      "what": "Bully gets off to grab hat; hero boards bus and laughs back."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 5.0,
+      "shot": "medium",
+      "camera": "glide left",
+      "who": "Hero boy running, bus, bully kid",
+      "where": "Suburban street",
+      "action": "Boy tries to board bus; bus speeds away as bully laughs.",
+      "text": "Subtitles centered",
+      "narration": "You run after the bus, but it accelerates away while bully laughs.",
+      "words": 20,
+      "sound": "Upbeat music, engine rev",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.0,
+      "t1": 15.0,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Hero boy",
+      "where": "Suburban street",
+      "action": "Boy realizes running is too slow, attaches roller skates.",
+      "text": "Subtitles centered",
+      "narration": "Realizing running fails, you add inline wheels to shoes and skate after bus.",
+      "words": 22,
+      "sound": "Whoosh, skate roll",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 15.0,
+      "t1": 25.0,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Hero boy, bus driver, bully",
+      "where": "Uphill street",
+      "action": "Bus climbs hill, boy slips back, adds electric motors to skates.",
+      "text": "Subtitles centered",
+      "narration": "Bus goes uphill; you slide back so you attach electric motors.",
+      "words": 23,
+      "sound": "Engine hum, electric spark",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 25.0,
+      "t1": 34.0,
+      "shot": "wide",
+      "camera": "tilt",
+      "who": "Hero boy",
+      "where": "Dirt road",
+      "action": "Bus enters dirt road; small wheels stall, boy crashes. Switches to spring legs.",
+      "text": "Subtitles centered",
+      "narration": "Bus turns on dirt, small wheels jam, you crash and switch to spring legs.",
+      "words": 25,
+      "sound": "Crash sfx, spring boing",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 34.0,
+      "t1": 41.0,
+      "shot": "medium",
+      "camera": "glide left",
+      "who": "Hero boy, bully",
+      "where": "Dirt road / farm",
+      "action": "Boy hops on spring legs; bully still mocks from back window.",
+      "text": "Subtitles centered",
+      "narration": "Springs jump high, but bus remains far while bully continues mocking.",
+      "words": 21,
+      "sound": "Boing sfx, laughing",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 41.0,
+      "t1": 51.0,
+      "shot": "wide",
+      "camera": "glide right",
+      "who": "Hero boy flying, bully",
+      "where": "Suburban street near school",
+      "action": "Boy attaches rockets, flies past bus. Wind blows bully's hat off.",
+      "text": "Subtitles centered",
+      "narration": "Attaching rockets, you fly past bus at high speed, blowing off bully's hat.",
+      "words": 24,
+      "sound": "Rocket blast, wind rush",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 51.0,
+      "t1": 61.0,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Bully, hero boy, school kids",
+      "where": "School bus stop",
+      "action": "Bully steps off to pick up hat; hero boards bus; bus leaves bully behind.",
+      "text": "Subtitles centered",
+      "narration": "Bully exits for hat; you board bus, leave him behind, and laugh back.",
+      "words": 22,
+      "sound": "Door shut, bus drive away, cheer sfx",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 2.6,
+    "cuts": 6,
+    "avg_shot_s": 8.7,
+    "longest_shot_s": 10.0,
+    "camera_never_still": true,
+    "captions": "Single/double word dynamic subtitles center-screen",
+    "voice": "Hindi narrative tone, energetic and conversational",
+    "music": "Upbeat cartoon action background track"
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Brown curly hair, blue hoodie, blue pants, orange backpack",
+      "acting": "Determined, inventive, triumphant"
+    },
+    {
+      "role": "mocker",
+      "look": "Red cap, green jacket, blonde/brown hair",
+      "acting": "Laughing, mocking, dismayed at end"
+    }
+  ],
+  "locations": [
+    "Suburban residential street",
+    "Uphill road",
+    "Dirt country road",
+    "School front entrance"
+  ],
+  "props_and_gags": [
+    "Yellow school bus",
+    "Inline skates",
+    "Electric motors",
+    "Spring leg boots",
+    "Rockets",
+    "Bully's red cap"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Suburban street",
+      "Dirt road",
+      "School exterior"
+    ],
+    "secondary_characters": [
+      "Bus driver",
+      "Other bus kids"
+    ],
+    "props": [
+      "School bus",
+      "Modular shoes/gadgets",
+      "Red cap"
+    ],
+    "effects": [
+      "Motor sparks",
+      "Dirt dust cloud",
+      "Rocket fire and smoke trails"
+    ]
+  },
+  "recipe": [
+    "Start with simple relatable failure (missing bus).",
+    "Introduce an antagonist mocking the protagonist.",
+    "Escalate solution iteratively with progressively ridiculous gadgets.",
+    "Hit a temporary failure obstacle for each upgrade.",
+    "Final gadget overpowers problem dramatically.",
+    "Turn antagonist's trick against them for ultimate payoff.",
+    "End with protagonist celebrating victory from antagonist's former spot."
+  ]
+}

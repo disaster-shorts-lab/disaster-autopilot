@@ -1,0 +1,226 @@
+{
+  "url": "https://www.youtube.com/shorts/sQoDv7feMEw",
+  "slot": "funeral",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "Crazy Ex At Fake Funeral Underground Bunker",
+  "duration_s": 55.7,
+  "why_viral": "Fast-paced escalation of ridiculous solutions to an obsessed ex. Split-screen layout keeps viewers watching both surface action and underground bunker life. Visual comedy and satisfying trick ending encourage rewatches.",
+  "hook": {
+    "first_seconds": "Crazy ex cries at fake funeral while guy dates new girlfriend in subterranean coffin room.",
+    "on_screen_text": "ex",
+    "technique": "High-stakes split-screen premise introduced immediately with fast narration."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.0,
+      "what": "Guy fakes death to date new girlfriend underground while ex cries above."
+    },
+    {
+      "part": "setup",
+      "t0": 3.0,
+      "t1": 10.0,
+      "what": "Coffin shakes, so bunker lowers 6 feet deeper."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 10.0,
+      "t1": 19.5,
+      "what": "Ex digs straight down; they seal top with submarine hatch."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 19.5,
+      "t1": 28.5,
+      "what": "Ex digs sideways from adjacent plot; they line wall with tombstones."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 28.5,
+      "t1": 37.0,
+      "what": "Ex blocks air vent; they build chimney date room and pizza slide."
+    },
+    {
+      "part": "escalation 4",
+      "t0": 37.0,
+      "t1": 44.5,
+      "what": "Ex hears giggles, brings excavator to dig up bunker."
+    },
+    {
+      "part": "payoff",
+      "t0": 44.5,
+      "t1": 55.7,
+      "what": "Couple shifts side room, traps ex in main room, locks hatch with shovel."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 3.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Crying ex above ground, guy and new gf inside coffin room.",
+      "where": "Graveyard surface and underground red plush coffin bunker.",
+      "action": "Ex cries over tombstone photo while couple eats popcorn below.",
+      "text": "1-3 bold words centered",
+      "narration": "Guy relaxes in coffin with new girlfriend while ex cries above.",
+      "words": 14,
+      "sound": "crying sfx, upbeat fast narration",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.0,
+      "t1": 9.5,
+      "shot": "wide",
+      "camera": "push in",
+      "who": "Ex on top, couple inside bunker.",
+      "where": "Graveyard underground section.",
+      "action": "Coffin shakes; bunker drops 6 feet into deeper shaft.",
+      "text": "1-3 bold words centered",
+      "narration": "Bunker shakes, so they drop coffin 6 feet down.",
+      "words": 15,
+      "sound": "rumble sfx, mechanical drop",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 9.5,
+      "t1": 19.5,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Ex digging above, couple below.",
+      "where": "Graveyard shaft.",
+      "action": "Ex digs straight down; couple seals top opening with submarine hatch.",
+      "text": "1-3 bold words centered",
+      "narration": "Ex digs down, so couple bolts heavy submarine hatch.",
+      "words": 13,
+      "sound": "digging sfx, metallic clank",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 19.5,
+      "t1": 28.5,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Ex in adjacent dirt wall, couple in bunker.",
+      "where": "Underground dirt wall and room.",
+      "action": "Ex digs sideways; couple lines walls with tombstones to block her.",
+      "text": "1-3 bold words centered",
+      "narration": "Ex digs sideways, so they block dirt wall with tombstones.",
+      "words": 14,
+      "sound": "thump sfx, stone placement",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 28.5,
+      "t1": 37.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Ex above, couple inside pizza bunker section.",
+      "where": "Graveyard surface and chimney room.",
+      "action": "Ex plants rose bush over air pipe; couple adds chimney and pizza slide.",
+      "text": "1-3 bold words centered",
+      "narration": "Ex blocks air hose, so couple builds chimney and pizza slide.",
+      "words": 13,
+      "sound": "whistle sfx, slide swish",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 37.0,
+      "t1": 44.5,
+      "shot": "wide",
+      "camera": "shake",
+      "who": "Ex in yellow excavator, panicking couple below.",
+      "where": "Graveyard surface.",
+      "action": "Ex hears noise, digs up site with excavator claw.",
+      "text": "1-3 bold words centered",
+      "narration": "Ex hears noise and uses excavator to dig up grave.",
+      "words": 14,
+      "sound": "engine roar, mechanical digging",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 44.5,
+      "t1": 55.7,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Ex trapped in hatch room, couple chilling above.",
+      "where": "Graveyard bunker and surface hammock.",
+      "action": "Couple escapes to side chamber, ex falls into hatch, guy locks hatch with shovel.",
+      "text": "1-3 bold words centered",
+      "narration": "Couple traps ex inside hatch room, locks it with shovel, and relaxes.",
+      "words": 15,
+      "sound": "lock metallic snap, relaxing birds music",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 2.5,
+    "cuts": 6,
+    "avg_shot_s": 7.9,
+    "longest_shot_s": 11.2,
+    "camera_never_still": false,
+    "captions": "Center-screen yellow/white 1-3 word dynamic text matching voice track.",
+    "voice": "Energetic, fast-paced male narrator doing hyper-casual storytelling.",
+    "music": "Upbeat upbeat synth soundtrack with quick cartoon sound effects."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "3D animated guy with dreadlocks in white outfit.",
+      "acting": "Casual, clever, laid-back reactions to threats."
+    },
+    {
+      "role": "mocker",
+      "look": "3D animated girl with blonde hair in purple top/shorts.",
+      "acting": "Supportive girlfriend, helps build defenses."
+    },
+    {
+      "role": "victim",
+      "look": "3D animated girl with red pigtails in red shirt.",
+      "acting": "Over-emotional, aggressive, obsessed ex."
+    }
+  ],
+  "locations": [
+    "Subterranean underground coffin bunker",
+    "Suburban cemetery graveyard surface"
+  ],
+  "props_and_gags": [
+    "Plush red coffin room",
+    "Submarine hatch cover",
+    "Tombstone wall shield",
+    "Pizza delivery slide",
+    "Excavator heavy machinery",
+    "Shovel lock mechanism"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Cross-section graveyard environment (above and underground split)"
+    ],
+    "secondary_characters": [
+      "Dreadlock guy",
+      "Blonde girlfriend",
+      "Redhead ex-girlfriend"
+    ],
+    "props": [
+      "Submarine hatch",
+      "Tombstones",
+      "Yellow excavator",
+      "Pizza box",
+      "Shovel"
+    ],
+    "effects": [
+      "Dirt digging particles",
+      "Heart visual effects",
+      "Screen shake"
+    ]
+  },
+  "recipe": [
+    "Establish absurd split-screen scenario in first 3 seconds.",
+    "Alternate threats from top character with quick engineering solutions from bottom character.",
+    "Escalate methods from basic tools to heavy machinery.",
+    "Use center-screen bold fast-moving captions.",
+    "Maintain steady fast narration without pauses.",
+    "End with clever table-turn trapping the antagonist."
+  ]
+}

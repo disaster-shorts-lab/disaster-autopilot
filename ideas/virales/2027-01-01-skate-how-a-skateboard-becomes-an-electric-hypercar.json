@@ -1,0 +1,315 @@
+{
+  "url": "https://www.youtube.com/shorts/web4UW70A8k",
+  "slot": "skate",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "How a Skateboard Becomes an Electric Hypercar",
+  "duration_s": 61.1,
+  "why_viral": "Fast-paced visual problem-solving narrative. Iterative upgrades keep viewers curious about the final form. Uses game-like physics simulation aesthetic and speed counters to sustain engagement.",
+  "hook": {
+    "first_seconds": "A 3D skateboard rolls downhill, accelerates, hits a tiny stone, and flips.",
+    "on_screen_text": "10 KM/H, 15 KM/H, 0 KM/H",
+    "technique": "Immediate problem statement using physical visual gag and clear speed metric."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 6.0,
+      "what": "Standard skateboard fails on small stone"
+    },
+    {
+      "part": "escalation 1",
+      "t0": 6.0,
+      "t1": 17.0,
+      "what": "Soft wheels and longer deck solve obstacles and instability"
+    },
+    {
+      "part": "escalation 2",
+      "t0": 17.0,
+      "t1": 32.5,
+      "what": "Motor, embedded battery, and suspension are added to solve hill, tipping, and bump issues"
+    },
+    {
+      "part": "escalation 3",
+      "t0": 32.5,
+      "t1": 52.0,
+      "what": "Aerodynamic body and quad motors are added to solve lift and high-speed drag"
+    },
+    {
+      "part": "payoff",
+      "t0": 52.0,
+      "t1": 61.1,
+      "what": "Hypercar reaches 500 km/h, revealing underlying skateboard chassis"
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 3.0,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "3D Skateboard",
+      "where": "Suburban downhill street",
+      "action": "Board rolls downhill fast.",
+      "text": "Bottom center subtitles, speed counter top center",
+      "narration": "Releasing a skateboard downhill generates high speed rapidly.",
+      "words": 8,
+      "sound": "Rolling noise, engine-like hum",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.0,
+      "t1": 6.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "3D Skateboard",
+      "where": "Street asphalt",
+      "action": "Hits small rock and stops abruptly.",
+      "text": "Bottom center subtitles, 0 KM/H top center",
+      "narration": "A tiny pebble brings the board to a sudden halt.",
+      "words": 9,
+      "sound": "Impact click, screech",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 6.0,
+      "t1": 9.5,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "3D Skateboard",
+      "where": "Street asphalt",
+      "action": "Equips large soft orange wheels and rolls over stone.",
+      "text": "Bottom center subtitles",
+      "narration": "Installing large soft wheels lets it roll directly over obstacles.",
+      "words": 9,
+      "sound": "Upgrade pop, smooth rolling sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 9.5,
+      "t1": 13.0,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "3D Skateboard",
+      "where": "Downhill road",
+      "action": "Shakes at high speed and flips.",
+      "text": "Bottom center subtitles, speed counter",
+      "narration": "Higher speed causes wobble and instability, leading to a crash.",
+      "words": 9,
+      "sound": "Wobble frequency sound, crash impact",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 13.0,
+      "t1": 17.0,
+      "shot": "medium",
+      "camera": "orbit",
+      "who": "3D Skateboard",
+      "where": "Road track",
+      "action": "Deck expands wider and longer, stabilizes.",
+      "text": "Dimensions text top center, subtitles bottom",
+      "narration": "Elongating and widening the deck ensures stable straight-line tracking.",
+      "words": 8,
+      "sound": "Mechanical morph sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 17.0,
+      "t1": 22.0,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "3D Skateboard with motor box",
+      "where": "Uphill road",
+      "action": "Top-mounted battery/motor drives board uphill.",
+      "text": "Speed counter top center, subtitles bottom",
+      "narration": "Adding a motor and top battery enables self-powered hill climbs.",
+      "words": 9,
+      "sound": "Electric motor whine",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 22.0,
+      "t1": 25.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "3D Skateboard",
+      "where": "Road turn",
+      "action": "High center of mass causes board to roll over in turn.",
+      "text": "Speed counter top center, subtitles bottom",
+      "narration": "Top-heavy weight distribution causes the board to flip during turns.",
+      "words": 9,
+      "sound": "Tire slide, crash sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 25.0,
+      "t1": 29.5,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "3D Skateboard",
+      "where": "Curved track",
+      "action": "Deck opens to integrate battery flat inside chassis.",
+      "text": "Speed counter top center, subtitles bottom",
+      "narration": "Embedding batteries into the frame lowers gravity center for cornering stability.",
+      "words": 10,
+      "sound": "Mechanical transformation sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 29.5,
+      "t1": 32.5,
+      "shot": "medium",
+      "camera": "side tracking",
+      "who": "3D Skateboard",
+      "where": "Bumpy track",
+      "action": "Board bounces into air off road humps.",
+      "text": "Speed counter top center, subtitles bottom",
+      "narration": "Surface unevenness launches the rigid frame off the ground.",
+      "words": 8,
+      "sound": "Bounce and thump sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 32.5,
+      "t1": 36.5,
+      "shot": "medium",
+      "camera": "side tracking",
+      "who": "3D Skateboard",
+      "where": "Bumpy track",
+      "action": "Suspension springs added; wheels absorb bumps seamlessly.",
+      "text": "Subtitles bottom center",
+      "narration": "Adding spring suspension allows wheels to flex while keeping body level.",
+      "words": 10,
+      "sound": "Spring compress noise",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 36.5,
+      "t1": 40.0,
+      "shot": "medium",
+      "camera": "side tracking",
+      "who": "3D Skateboard",
+      "where": "High speed straightaway",
+      "action": "Aerodynamic lift raises board off ground at 150 km/h.",
+      "text": "Speed counter top center, subtitles bottom",
+      "narration": "Extreme speeds generate underbody aerodynamic lift.",
+      "words": 6,
+      "sound": "Wind rush roar",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 40.0,
+      "t1": 44.5,
+      "shot": "medium",
+      "camera": "side tracking",
+      "who": "3D Hypercar",
+      "where": "Race track",
+      "action": "Aerodynamic body shell attaches, pushing vehicle down.",
+      "text": "Speed counter top center, subtitles bottom",
+      "narration": "Inverted wing bodywork creates downforce to lock car onto road.",
+      "words": 9,
+      "sound": "Slam snap sound, engine hum",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 44.5,
+      "t1": 52.0,
+      "shot": "medium",
+      "camera": "orbit",
+      "who": "3D Hypercar internal view",
+      "where": "Race track",
+      "action": "Body lifts up, showing 4 in-wheel motors and massive battery array.",
+      "text": "Power output KW text center, subtitles bottom",
+      "narration": "Quad individual wheel motors and full-deck battery cells supply extreme power.",
+      "words": 10,
+      "sound": "Power charging whirr",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 52.0,
+      "t1": 57.0,
+      "shot": "wide",
+      "camera": "push in",
+      "who": "3D Orange Hypercar vs Blue Car",
+      "where": "Race track straightaway",
+      "action": "Launches from line and accelerates up to 500 km/h.",
+      "text": "Speed counter top center, vehicle labels",
+      "narration": "Unmatched electric power propels car to record 500 km/h speed.",
+      "words": 9,
+      "sound": "Futuristic electric launch roar",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 57.0,
+      "t1": 61.1,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "3D Hypercar render",
+      "where": "Race track",
+      "action": "Body turns semi-transparent, revealing original skateboard chassis layout.",
+      "text": "SKATEBOARD CHASSIS label center",
+      "narration": "Modern electric hypercars rely fundamentally on an evolved skateboard chassis design.",
+      "words": 10,
+      "sound": "X-ray reveal hum sound",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 2.2,
+    "cuts": 14,
+    "avg_shot_s": 4.1,
+    "longest_shot_s": 7.5,
+    "camera_never_still": true,
+    "captions": "Center bottom dynamic captions with prominent top center speed/metric counters",
+    "voice": "Clear, informative, upbeat narrator",
+    "music": "Rhythmic, electronic background track synced to action"
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Minimalist 3D skateboard evolving sequentially into a sleek orange electric hypercar",
+      "acting": "Demonstrates mechanical failure and engineering solutions dynamically"
+    }
+  ],
+  "locations": [
+    "Suburban asphalt street",
+    "Curved suburban road",
+    "Professional race track"
+  ],
+  "props_and_gags": [
+    "Small road pebble causing catastrophic crash",
+    "Top-mounted luggage-style battery causing rollover",
+    "Morphing deck chassis expansion",
+    "X-ray transparency mode reveal"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Suburban road segment",
+      "Multi-lane racing circuit"
+    ],
+    "secondary_characters": [
+      "Blue competitor vehicle"
+    ],
+    "props": [
+      "3D Skateboard model",
+      "Custom wheels and suspension parts",
+      "Battery pack modules",
+      "Hypercar body shell"
+    ],
+    "effects": [
+      "Speedometer overlay",
+      "X-ray interior shader effect",
+      "Part assembly morph animations"
+    ]
+  },
+  "recipe": [
+    "Start with a simple everyday object attempting a basic task.",
+    "Fail immediately due to a physical limitation.",
+    "Apply an incremental engineering solution.",
+    "Introduce a new obstacle caused by the previous upgrade.",
+    "Iterate continuously, combining mechanical solutions.",
+    "Maintain continuous speed or power metrics on screen.",
+    "Escalate until reaching an extreme, high-tech final form.",
+    "Reveal the core connection between initial object and ultimate design."
+  ]
+}

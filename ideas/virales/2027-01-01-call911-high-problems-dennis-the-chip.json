@@ -1,0 +1,424 @@
+{
+  "url": "https://www.youtube.com/shorts/w3V2jE07XWc",
+  "slot": "call911",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "High Problems - Dennis the Chip",
+  "duration_s": 67.0,
+  "why_viral": "The animation uses absurd deadpan comedy where a trivial incident (a broken potato chip named Dennis) is treated with total seriousness by emergency responders. Hyperbolic escalation, surreal dialogue, and relatable high-paranoia tropes keep viewers engaged until the dark comedy twist ending.",
+  "hook": {
+    "first_seconds": "High character panics on couch about breathing.",
+    "on_screen_text": "YOU'RE HIGH AS...",
+    "technique": "Relatable absurdity and dramatic visual style."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.0,
+      "what": "High guy forgets how to breathe."
+    },
+    {
+      "part": "setup",
+      "t0": 3.0,
+      "t1": 10.0,
+      "what": "Calls 911 on himself in panic."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 10.0,
+      "t1": 20.0,
+      "what": "Confusing 911 questions about feeling hands."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 20.0,
+      "t1": 32.0,
+      "what": "Mistakes 40 spilled chips for people; Dennis is broken."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 32.0,
+      "t1": 47.0,
+      "what": "Emergency responders storm apartment and treat chip with band-aid."
+    },
+    {
+      "part": "payoff",
+      "t0": 47.0,
+      "t1": 57.0,
+      "what": "Everyone cries; fireman eats Dennis."
+    },
+    {
+      "part": "loop",
+      "t0": 57.0,
+      "t1": 67.0,
+      "what": "Calls 911 back to report a murder."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 3.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Stoned boy with red eyes wearing orange beanie and hoodie.",
+      "where": "Living room sofa",
+      "action": "Sweating and looking frantic.",
+      "text": "Center, bold yellow with outline, 2-3 words",
+      "narration": "You are extremely high and forgot how to breathe.",
+      "words": 9,
+      "sound": "ambient nervous music",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.0,
+      "t1": 6.0,
+      "shot": "medium",
+      "camera": "whip",
+      "who": "Stoned boy",
+      "where": "Living room sofa",
+      "action": "Picks up phone and dials 911 on himself.",
+      "text": "Center, bold yellow, 2 words",
+      "narration": "So you call 911 on yourself.",
+      "words": 6,
+      "sound": "phone dialing",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 6.0,
+      "t1": 10.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "911 female operator with headset",
+      "where": "Call center desk",
+      "action": "Types and speaks into headset.",
+      "text": "Center, bold yellow, 2 words",
+      "narration": "Operator asks for the emergency.",
+      "words": 5,
+      "sound": "keyboard clicking",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 10.0,
+      "t1": 12.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Stoned boy",
+      "where": "Living room sofa",
+      "action": "Responds slowly with blank look.",
+      "text": "Center, bold yellow, 1 word",
+      "narration": "You just answer yes.",
+      "words": 4,
+      "sound": "voice monologue",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 12.0,
+      "t1": 14.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "911 female operator",
+      "where": "Call center desk",
+      "action": "Asks if he can feel his hands.",
+      "text": "Center, bold yellow, 2 words",
+      "narration": "She asks if you can feel your hands.",
+      "words": 8,
+      "sound": "voice monologue",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 14.0,
+      "t1": 15.0,
+      "shot": "pov",
+      "camera": "static",
+      "who": "Stoned boy's hands",
+      "where": "Living room",
+      "action": "Raises hands into view.",
+      "text": "Center, bold yellow, 1 word",
+      "narration": "You look at them.",
+      "words": 4,
+      "sound": "none",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 15.0,
+      "t1": 17.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Stoned boy",
+      "where": "Living room sofa",
+      "action": "Confusedly asks 'Whose?'.",
+      "text": "Center, bold yellow, 1 word",
+      "narration": "You ask whose hands they are.",
+      "words": 6,
+      "sound": "voice monologue",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 17.0,
+      "t1": 19.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "911 female operator",
+      "where": "Call center desk",
+      "action": "Asks if he is alone.",
+      "text": "Center, bold yellow, 2 words",
+      "narration": "She asks if you are alone.",
+      "words": 6,
+      "sound": "voice monologue",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 19.0,
+      "t1": 22.0,
+      "shot": "aerial",
+      "camera": "tilt",
+      "who": "Stoned boy looking down",
+      "where": "Floor around sofa",
+      "action": "Sees potato chips scattered everywhere.",
+      "text": "Center, bold yellow, 2 words",
+      "narration": "You look down at spilled chips.",
+      "words": 6,
+      "sound": "rustle sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 22.0,
+      "t1": 25.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Stoned boy",
+      "where": "Living room sofa",
+      "action": "Gestures to floor claiming forty people are present.",
+      "text": "Center, bold yellow, 2 words",
+      "narration": "You claim there are forty people here.",
+      "words": 7,
+      "sound": "voice monologue",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 25.0,
+      "t1": 27.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "911 female operator",
+      "where": "Call center desk",
+      "action": "Asks if anyone is hurt.",
+      "text": "Center, bold yellow, 1 word",
+      "narration": "She asks if anyone is hurt.",
+      "words": 6,
+      "sound": "voice monologue",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 27.0,
+      "t1": 29.0,
+      "shot": "insert",
+      "camera": "push in",
+      "who": "Single broken chip",
+      "where": "Floor",
+      "action": "Shows one cracked potato chip.",
+      "text": "Center, bold yellow, 2 words",
+      "narration": "One chip is broken.",
+      "words": 4,
+      "sound": "dramatic sting",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 29.0,
+      "t1": 31.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Stoned boy crying",
+      "where": "Living room sofa",
+      "action": "Names the broken chip Dennis.",
+      "text": "Center, bold yellow, 1 word",
+      "narration": "You whisper Dennis.",
+      "words": 3,
+      "sound": "sad violin note",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 31.0,
+      "t1": 36.0,
+      "shot": "wide",
+      "camera": "whip",
+      "who": "Police, fireman, helicopter",
+      "where": "City exterior / Apartment",
+      "action": "Montage of sirens and emergency responders rushing.",
+      "text": "Center, bold yellow, 1 word",
+      "narration": "She dispatches full emergency services.",
+      "words": 5,
+      "sound": "sirens and helicopter blades",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 36.0,
+      "t1": 39.0,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Police officer in doorway",
+      "where": "Apartment entrance",
+      "action": "Kicks door open and asks for Dennis.",
+      "text": "Center, bold yellow, 2 words",
+      "narration": "Cops break door and demand Dennis' location.",
+      "words": 7,
+      "sound": "door crash sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 39.0,
+      "t1": 41.0,
+      "shot": "insert",
+      "camera": "zoom punch",
+      "who": "Broken chip Dennis",
+      "where": "Floor spotlight",
+      "action": "Spotlight hits broken chip.",
+      "text": "Center, bold yellow, 2 words",
+      "narration": "You point directly at Dennis.",
+      "words": 5,
+      "sound": "dramatic zoom chord",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 41.0,
+      "t1": 43.0,
+      "shot": "over-the-shoulder",
+      "camera": "orbit",
+      "who": "Responders and boy looking down",
+      "where": "Living room floor",
+      "action": "Group looks down silently in solemn respect.",
+      "text": "Center, bold yellow, 2 words",
+      "narration": "Everyone stays dead silent.",
+      "words": 4,
+      "sound": "tense silence",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 43.0,
+      "t1": 47.0,
+      "shot": "close",
+      "camera": "push in",
+      "who": "Medic character",
+      "where": "Floor",
+      "action": "Applies small band-aid to connect chip halves.",
+      "text": "Center, bold yellow, 2 words",
+      "narration": "Medic puts a band-aid on Dennis and calls him a fighter.",
+      "words": 11,
+      "sound": "gentle tape sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 47.0,
+      "t1": 52.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Cop and stoned boy crying",
+      "where": "Living room sofa",
+      "action": "Both tear up in emotional relief.",
+      "text": "Center, bold yellow, 2 words",
+      "narration": "Cop and boy weep together.",
+      "words": 5,
+      "sound": "crying sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 52.0,
+      "t1": 57.0,
+      "shot": "extreme close",
+      "camera": "push in",
+      "who": "Stoned boy and fireman",
+      "where": "Living room",
+      "action": "Boy hears crunching; turns to see fireman eating Dennis.",
+      "text": "Center, bold yellow, 2 words",
+      "narration": "A loud crunch reveals the fireman chewing Dennis.",
+      "words": 8,
+      "sound": "loud chip crunch",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 57.0,
+      "t1": 67.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Stoned boy and 911 operator",
+      "where": "Living room / Call center split",
+      "action": "Boy redials 911 with stern face and reports murder.",
+      "text": "Center, bold yellow, 1 word",
+      "narration": "Boy redials 911 to report murder.",
+      "words": 6,
+      "sound": "outro sting",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 1.7,
+    "cuts": 20,
+    "avg_shot_s": 3.3,
+    "longest_shot_s": 10.0,
+    "camera_never_still": true,
+    "captions": "Large bold yellow text centered per word chunk.",
+    "voice": "Deadpan storytelling narrative voice.",
+    "music": "Nervous synth leading into absurd dramatic orchestral hits."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Claymation-style boy in orange beanie and turquoise hoodie with red high eyes.",
+      "acting": "Sluggish, paranoid, emotional."
+    },
+    {
+      "role": "mocker",
+      "look": "911 female operator with red bun hair and headset.",
+      "acting": "Calm, deadpan typing."
+    },
+    {
+      "role": "crowd",
+      "look": "Police officer, paramedic, and firefighter in uniform.",
+      "acting": "Overly serious, solemn, emotional."
+    }
+  ],
+  "locations": [
+    "Cartoon apartment living room",
+    "911 dispatch office"
+  ],
+  "props_and_gags": [
+    "Bag of chips named Very Crispy",
+    "Spilled potato chips treated as people",
+    "Broken chip named Dennis receiving a band-aid",
+    "Fireman eating the patient chip"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Stylized 3D living room with couch",
+      "911 call desk setup"
+    ],
+    "secondary_characters": [
+      "Police officer model",
+      "Medic model",
+      "Fireman model",
+      "911 dispatcher model"
+    ],
+    "props": [
+      "Chip bag",
+      "Potato chip props",
+      "Band-aid prop",
+      "Headset and desk phone"
+    ],
+    "effects": [
+      "Tears graphics",
+      "Spotlight effect",
+      "Chip crunch sound effects"
+    ]
+  },
+  "recipe": [
+    "Take a mundane everyday blunder or high thought.",
+    "Frame it as a high-stakes life-or-death emergency.",
+    "Use deadpan second-person narration ('You do X, She goes Y').",
+    "Maintain stylized 3D claymation aesthetics for absurd contrast.",
+    "Escalate response exponentially (sending entire emergency squad).",
+    "Have authority figures fully validate the absurd delusion.",
+    "Add tender emotional beat over a ridiculous object.",
+    "Deliver a sudden betrayal/twist that ruins the resolution.",
+    "End on a sharp deadpan punchline looping back to start."
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "url": "https://www.youtube.com/shorts/tXPplF_JUWE",
+  "slot": "purse",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "POV: Your girlfriend's tiny purse has EVERYTHING.",
+  "duration_s": 28.5,
+  "why_viral": "The video relies on visual comedy and scaling absurdity (the 'bottomless bag' trope). Escalating surrealism keeps viewers watching to see what impossible item comes out next. High quality 3D animation style paired with expressive character reactions creates high rewatch value.",
+  "hook": {
+    "first_seconds": "A tough guy looks annoyed until his girlfriend opens a tiny pink purse.",
+    "on_screen_text": "POV: Your girlfriend's tiny purse has EVERYTHING.",
+    "technique": "Relatable absurdity premise with immediate visual gag."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 2.8,
+      "what": "Setup of the couple and introduction of the tiny purse."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 2.8,
+      "t1": 7.8,
+      "what": "Girlfriend pulls a full-sized umbrella from the tiny purse."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 7.8,
+      "t1": 14.8,
+      "what": "Girlfriend pulls a full picnic feast and roast turkey from the purse."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 14.8,
+      "t1": 20.8,
+      "what": "Girlfriend pulls a lit lantern and a live kitten out of the purse."
+    },
+    {
+      "part": "payoff",
+      "t0": 20.8,
+      "t1": 28.5,
+      "what": "Girlfriend pulls a full-sized yellow taxi out of the purse and they ride away."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 2.8,
+      "shot": "two-shot",
+      "camera": "static",
+      "who": "Blonde woman and muscular bearded man",
+      "where": "City street",
+      "action": "Man looks grumpily ahead while woman prepares her purse.",
+      "text": "POV: Your girlfriend's tiny purse has EVERYTHING.",
+      "narration": "None",
+      "words": 0,
+      "sound": "Melodic background music",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.8,
+      "t1": 4.1,
+      "shot": "close",
+      "camera": "push in",
+      "who": "Blonde woman's hand and purse",
+      "where": "City street",
+      "action": "Woman reaches into tiny pink purse and pulls out a huge black umbrella.",
+      "text": "POV: Your girlfriend's tiny purse has EVERYTHING.",
+      "narration": "None",
+      "words": 0,
+      "sound": "Whimsical sound effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 4.1,
+      "t1": 7.8,
+      "shot": "two-shot",
+      "camera": "static",
+      "who": "Blonde woman and bearded man under umbrella",
+      "where": "City street",
+      "action": "Man looks wide-eyed in disbelief; woman winks playfully.",
+      "text": "POV: Your girlfriend's tiny purse has EVERYTHING.",
+      "narration": "None",
+      "words": 0,
+      "sound": "Pop effect, background music continues",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 7.8,
+      "t1": 9.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Blonde woman and bearded man",
+      "where": "Park lawn",
+      "action": "Man pats his belly in hunger; woman opens purse again.",
+      "text": "POV: Your girlfriend's tiny purse has EVERYTHING.",
+      "narration": "None",
+      "words": 0,
+      "sound": "Music continues",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 9.8,
+      "t1": 11.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Blonde woman and picnic setup",
+      "where": "Park lawn",
+      "action": "Woman pulls a whole cooked turkey and fruit basket from the purse onto a picnic blanket.",
+      "text": "POV: Your girlfriend's tiny purse has EVERYTHING.",
+      "narration": "None",
+      "words": 0,
+      "sound": "Magic chime effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 11.8,
+      "t1": 14.8,
+      "shot": "two-shot",
+      "camera": "push in",
+      "who": "Blonde woman and bearded man",
+      "where": "Park lawn",
+      "action": "Woman feeds turkey drumstick to the man, who eats happily.",
+      "text": "POV: Your girlfriend's tiny purse has EVERYTHING.",
+      "narration": "None",
+      "words": 0,
+      "sound": "Munching SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 14.8,
+      "t1": 17.8,
+      "shot": "two-shot",
+      "camera": "static",
+      "who": "Blonde woman and bearded man",
+      "where": "Dark park at night",
+      "action": "Woman pulls a glowing street lantern from purse to light up the dark.",
+      "text": "POV: Your girlfriend's tiny purse has EVERYTHING.",
+      "narration": "None",
+      "words": 0,
+      "sound": "Glowing sound effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 17.8,
+      "t1": 20.8,
+      "shot": "two-shot",
+      "camera": "static",
+      "who": "Blonde woman, bearded man, kitten",
+      "where": "Dark park",
+      "action": "Woman pulls a live kitten out of purse and places it on man's head.",
+      "text": "POV: Your girlfriend's tiny purse has EVERYTHING.",
+      "narration": "None",
+      "words": 0,
+      "sound": "Meow SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 20.8,
+      "t1": 22.8,
+      "shot": "insert",
+      "camera": "push in",
+      "who": "Pink purse",
+      "where": "Park picnic table",
+      "action": "Purse opens, revealing bright golden magical light inside.",
+      "text": "POV: Your girlfriend's tiny purse has EVERYTHING.",
+      "narration": "None",
+      "words": 0,
+      "sound": "Magical swell SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 22.8,
+      "t1": 24.8,
+      "shot": "medium wide",
+      "camera": "pull out",
+      "who": "Blonde woman, taxi",
+      "where": "Street curb at night",
+      "action": "Woman pulls an actual full-size yellow taxi out of the purse onto the road.",
+      "text": "POV: Your girlfriend's tiny purse has EVERYTHING.",
+      "narration": "None",
+      "words": 0,
+      "sound": "Car horn / screech SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 24.8,
+      "t1": 28.5,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Blonde woman, bearded man, kitten",
+      "where": "Inside yellow taxi",
+      "action": "Couple sits in taxi together happily as it drives away.",
+      "text": "POV: Your girlfriend's tiny purse has EVERYTHING.",
+      "narration": "None",
+      "words": 0,
+      "sound": "Music climax & fade out",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 0.0,
+    "cuts": 10,
+    "avg_shot_s": 2.6,
+    "longest_shot_s": 3.7,
+    "camera_never_still": false,
+    "captions": "Static text banner fixed at top of frame throughout entire video.",
+    "voice": "None",
+    "music": "Playful accordion and orchestral theme that builds as items get bigger."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Glamorous blonde woman in white top",
+      "acting": "Confident, playful, smiling, effortlessly pulling huge items from purse."
+    },
+    {
+      "role": "victim",
+      "look": "Muscular, tough bearded man in leather jacket",
+      "acting": "Starts grumpy, transitions to extreme shock and joyful delight."
+    }
+  ],
+  "locations": [
+    "City street (day)",
+    "Park lawn",
+    "Park lawn (night)"
+  ],
+  "props_and_gags": [
+    "Tiny pink leather handbag",
+    "Large black umbrella",
+    "Full roast turkey and picnic basket",
+    "Lit street lantern",
+    "Orange tabby kitten",
+    "Full-sized yellow NYC taxi"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "City street day/night",
+      "Park lawn day/night"
+    ],
+    "secondary_characters": [
+      "Orange kitten"
+    ],
+    "props": [
+      "Micro purse",
+      "Over-sized everyday objects (umbrella, lantern)",
+      "Food props",
+      "Yellow cab vehicle"
+    ],
+    "effects": [
+      "Magical glow inside purse",
+      "Scale expansion effect when items emerge"
+    ]
+  },
+  "recipe": [
+    "Establish a recognizable trope/relatable scenario in the title caption.",
+    "Contrast a tiny container with disproportionately large items.",
+    "Pair a tough, skeptical character with a cheery, playful character.",
+    "Escalate gag size sequentially: small object -> medium object -> live creature -> vehicle.",
+    "Use exaggerated character facial expressions for reaction humor.",
+    "Keep audio lighthearted with synchronized comedic sound effects.",
+    "Maintain fast pacing with cuts every 2-3 seconds."
+  ]
+}

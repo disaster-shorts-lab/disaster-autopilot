@@ -1,0 +1,377 @@
+{
+  "url": "https://www.youtube.com/shorts/r_LtX_qh45I",
+  "slot": "copycat",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "Hitman for Your Neighbor",
+  "duration_s": 48.0,
+  "why_viral": "Fast-paced subversion of hitman tropes using app-delivery logic. High-energy narrative voiceover maintains strong engagement. Relatable suburban neighbor rivalry escalated to extreme absurdity. Comedic loop payoff keeps viewers watching to the end.",
+  "hook": {
+    "first_seconds": "Man uses phone app to order hitman to own address.",
+    "on_screen_text": "HITMAN FOR YOUR NEIGHBOR ONLINE",
+    "technique": "Absurd high-concept premise framed as a quick life hack."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.0,
+      "what": "Main character orders hitman to own house by mistake."
+    },
+    {
+      "part": "setup",
+      "t0": 3.0,
+      "t1": 7.0,
+      "what": "Explains rivalry with neighbor who copies everything."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 7.0,
+      "t1": 19.0,
+      "what": "Hitman arrives; protagonist exploits rating loophole to survive."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 19.0,
+      "t1": 36.0,
+      "what": "Hitman does domestic chores for star ratings while protagonist withholds 5 stars."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 36.0,
+      "t1": 44.0,
+      "what": "Neighbor copies scheme, orders hitman to own address, house explodes."
+    },
+    {
+      "part": "payoff",
+      "t0": 44.0,
+      "t1": 48.0,
+      "what": "Protagonist retains endless hitman butler by rating 4.5 stars."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 1.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Low-poly man in blue shirt holding smartphone",
+      "where": "Front porch of yellow house",
+      "action": "Man scrolls on phone app",
+      "text": "Yellow bold caption centered lower third",
+      "narration": "You ordered a hitman online for your neighbor.",
+      "words": 8,
+      "sound": "Upbeat soundtrack kick",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.0,
+      "t1": 2.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Phone screen showing HitMart app",
+      "where": "Front porch",
+      "action": "User selects hitman item",
+      "text": "Yellow bold caption centered lower third",
+      "narration": "You typed in your own address.",
+      "words": 6,
+      "sound": "UI click sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.0,
+      "t1": 3.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Phone screen address input field",
+      "where": "Front porch",
+      "action": "Inputs 12 Maple St",
+      "text": "Yellow bold caption centered lower third",
+      "narration": "You entered your home address.",
+      "words": 5,
+      "sound": "Keypress sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.0,
+      "t1": 5.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Protagonist and bald neighbor waving over white fence",
+      "where": "Backyard",
+      "action": "Neighbor mimics protagonist drinking coffee",
+      "text": "Yellow bold caption centered lower third",
+      "narration": "You want neighbor dead because he copies everything.",
+      "words": 8,
+      "sound": "Sip audio effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.0,
+      "t1": 6.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Protagonist in hot tub, then neighbor in hot tub",
+      "where": "Backyard",
+      "action": "Neighbor copies hot tub purchase",
+      "text": "Yellow bold caption centered lower third",
+      "narration": "You got hot tub, he got hot tub.",
+      "words": 7,
+      "sound": "Water splash sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 6.5,
+      "t1": 8.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Neighbor and wife walking away with suitcase",
+      "where": "Neighbor's front yard",
+      "action": "Neighbor gets divorced like protagonist",
+      "text": "Yellow bold caption centered lower third",
+      "narration": "You got divorced, he got divorced.",
+      "words": 5,
+      "sound": "Footsteps sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 8.0,
+      "t1": 10.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Protagonist answering front door",
+      "where": "Inside front hallway",
+      "action": "Hitman points orange toy gun at face",
+      "text": "Yellow bold caption centered lower third",
+      "narration": "Doorbell rings, gun pointed in your face.",
+      "words": 7,
+      "sound": "Doorbell chime sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 10.0,
+      "t1": 13.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Hitman in suit and ski mask",
+      "where": "Porch doorway",
+      "action": "Hitman verifies order address on phone",
+      "text": "Yellow bold caption centered lower third",
+      "narration": "Hitman checks order details, address is correct.",
+      "words": 7,
+      "sound": "Screen tap sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 13.0,
+      "t1": 16.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Hitman displaying app star rating on phone screen",
+      "where": "Porch doorway",
+      "action": "Displays low 1.8 rating",
+      "text": "Yellow bold caption centered lower third",
+      "narration": "Protagonist notices hitman has terrible ratings.",
+      "words": 6,
+      "sound": "Buzzer sound effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 16.0,
+      "t1": 19.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Hitman and protagonist shaking hands",
+      "where": "Porch doorway",
+      "action": "Hitman agrees to earn 5 stars before hit",
+      "text": "Yellow bold caption centered lower third",
+      "narration": "Hitman demands five stars before doing hit.",
+      "words": 7,
+      "sound": "Handshake sound effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 19.0,
+      "t1": 22.0,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Hitman mowing lawn while protagonist sits in chair",
+      "where": "Front yard lawn",
+      "action": "Hitman mows grass in suit and mask",
+      "text": "Yellow bold caption centered lower third",
+      "narration": "Hitman mows lawn trying to earn stars.",
+      "words": 7,
+      "sound": "Lawnmower engine noise",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 22.0,
+      "t1": 25.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Protagonist lying in grave-shaped flower bed",
+      "where": "Garden bed",
+      "action": "Protagonist holds up 3-star sign",
+      "text": "Yellow bold caption centered lower third",
+      "narration": "Hitman digs flowerbed grave, gets 3 stars.",
+      "words": 7,
+      "sound": "Shovel dirt sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 25.0,
+      "t1": 27.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Hitman beside incapacitated boss in office",
+      "where": "Office room",
+      "action": "Protagonist holds up 3.5 star sign",
+      "text": "Yellow bold caption centered lower third",
+      "narration": "Hitman handles boss, earns 3.5 stars.",
+      "words": 6,
+      "sound": "Paper rustle sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 27.5,
+      "t1": 31.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Protagonist in bed, hitman sitting bedside reading book",
+      "where": "Bedroom",
+      "action": "Hitman reads bedtime story, protagonist holds 4-star sign",
+      "text": "Yellow bold caption centered lower third",
+      "narration": "Hitman reads bedtime story, gets 4 stars.",
+      "words": 7,
+      "sound": "Book page turn effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 31.5,
+      "t1": 36.5,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Protagonist at kitchen table, hitman wearing apron",
+      "where": "Kitchen room",
+      "action": "Hitman serves lasagna; protagonist quickly lowers 5 to 4.5 star sign",
+      "text": "Yellow bold caption centered lower third",
+      "narration": "Hitman bakes lasagna, gets 4.5 stars.",
+      "words": 6,
+      "sound": "Gun cock sound effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 36.5,
+      "t1": 41.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Neighbor asking protagonist over fence, then tapping phone",
+      "where": "Yard / 14 Maple porch",
+      "action": "Neighbor orders hitman to own address intentionally",
+      "text": "Yellow bold caption centered lower third",
+      "narration": "Neighbor orders hitman to his house too.",
+      "words": 7,
+      "sound": "Phone touch sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 41.0,
+      "t1": 44.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Hitman holding RPG launcher at neighbor's front door",
+      "where": "Neighbor's house",
+      "action": "Hitman fires RPG, exploding neighbor's home",
+      "text": "Yellow bold caption centered lower third",
+      "narration": "Hitman blows up neighbor's home.",
+      "words": 5,
+      "sound": "Explosion sound effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 44.0,
+      "t1": 48.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Protagonist relaxing in backyard hot tub with hitman",
+      "where": "Backyard area",
+      "action": "Protagonist holds up 4.5 star sign",
+      "text": "Yellow bold caption centered lower third",
+      "narration": "Protagonist gives 4.5 stars and keeps hitman butler.",
+      "words": 8,
+      "sound": "Hot tub bubbling sound",
+      "transition_out": "hard cut"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 3.8,
+    "cuts": 17,
+    "avg_shot_s": 2.8,
+    "longest_shot_s": 5.0,
+    "camera_never_still": false,
+    "captions": "Center-bottom aligned yellow bold text with black outline, single line, 3-6 words per line.",
+    "voice": "High-energy male narrator delivering comedic fast-talk commentary.",
+    "music": "Driving upbeat background beat with steady rhythmic momentum."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Low-poly man with brown hair and blue shirt",
+      "acting": "Stiff low-poly head turns, holding up star rating paddles"
+    },
+    {
+      "role": "hitman",
+      "look": "Low-poly assassin in black suit and ski mask",
+      "acting": "Rigid robotic movements, exaggerated threat poses"
+    },
+    {
+      "role": "mocker",
+      "look": "Bald neighbor with mustache in orange shirt and khakis",
+      "acting": "Copycat gestures, cheerful waving over fence"
+    }
+  ],
+  "locations": [
+    "Suburban house exterior (12 Maple St)",
+    "Suburban backyard and fence",
+    "Office interior",
+    "Bedroom",
+    "Kitchen",
+    "Neighbor house (14 Maple St)"
+  ],
+  "props_and_gags": [
+    "HitMart ordering smartphone app",
+    "Handheld star rating signs (3, 3.5, 4, 4.5, 5 stars)",
+    "Toy orange gun",
+    "RPG launcher",
+    "Lawnmower",
+    "Tray of lasagna",
+    "Children's bedtime storybook"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Low-poly suburban house neighborhood",
+      "Simple interior rooms (bedroom, kitchen, office)"
+    ],
+    "secondary_characters": [
+      "Neighbor ex-wife character"
+    ],
+    "props": [
+      "Hitman order smartphone UI",
+      "Star rating paddle props",
+      "Toy gun and RPG models"
+    ],
+    "effects": [
+      "Low-poly house explosion effect",
+      "Hot tub steam particles"
+    ]
+  },
+  "recipe": [
+    "Start with accidental bad order placed on delivery app.",
+    "Introduce rival character who copies protagonist's actions.",
+    "Establish incoming threat bound by customer satisfaction ratings.",
+    "Exploit rating system rule to delay execution indefinitely.",
+    "Escalate domestic tasks performed by threat to earn perfect rating.",
+    "Keep rating under 100% to keep threat trapped in service loop.",
+    "Have rival copy scheme without understanding the loophole.",
+    "Conclude with protagonist enjoying perpetual service benefits."
+  ]
+}
