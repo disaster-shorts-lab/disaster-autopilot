@@ -1,0 +1,27 @@
+{
+  "episode_id": "2027-01-03-guy-following-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b3770e14ded4d9c91dc2bd2",
+      "cover_s": 0.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b3770e15871fb99d553f02d",
+      "cover_s": 0.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "9b7n2GGswFI",
+      "url": "https://youtube.com/shorts/9b7n2GGswFI",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2027-01-03T22:57:44.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798795485/mayday/episodes/2027-01-03-guy-following-01-en/0a6086a7c98b79a33bca.mp4"
+}
