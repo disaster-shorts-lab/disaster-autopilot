@@ -1,0 +1,81 @@
+{
+ "camera": {
+  "frames": 1746,
+  "still_pct": 8.2,
+  "longest_still_s": 1.0,
+  "longest_still_at": 431,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.67
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   1134,
+   "WELCOME",
+   9,
+   1.0
+  ],
+  [
+   1302,
+   "WELCOME",
+   17,
+   1.2
+  ]
+ ],
+ "veils": [],
+ "arms": [],
+ "held": [
+  [
+   1353,
+   1,
+   "girlfriend",
+   "suitcase",
+   "su cuerpo",
+   8.8
+  ]
+ ],
+ "sunk": [],
+ "waists": [
+  [
+   870,
+   5,
+   "hero"
+  ],
+  [
+   945,
+   4,
+   "hero"
+  ]
+ ],
+ "masked": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": [
+   [
+    867,
+    "face_bus",
+    "face_bus",
+    1
+   ],
+   [
+    947,
+    "face_bus",
+    "face_bus",
+    2
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: a hero se le ve la cintura cortada, sin piernas, en 29.0 s «Six. You put»: quítale el \"legs\": false y siéntalo",
+  "ensayo: a hero se le ve la cintura cortada, sin piernas, en 31.5 s «He cries»: quítale el \"legs\": false y siéntalo",
+  "ensayo: face_bus y face_bus están en el mismo sitio y pueden parpadear en 31.6 s «He cries»",
+  "ensayo: el letrero «WELCOME» se corta por el borde (17 %) en 43.4 s «She looks at her suit»",
+  "ensayo: el letrero «WELCOME» se corta por el borde (9 %) en 37.8 s «And she»"
+ ]
+}
