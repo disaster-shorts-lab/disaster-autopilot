@@ -2572,6 +2572,8 @@ export const PROPS: Record<string, PropFn> = {
   stop_light(A, k, x, z, ry, o) { PM41.stopLight(k, own(k, x, z, ry, o), o); void A; },
   fly_slipper(A, k, x, z, ry, o) { PM41.flySlipper(k, own(k, x, z, ry, o), o); void A; },
   brake_close(A, k, x, z, ry, o) { PM41.brakeClose(k, own(k, x, z, ry, o), o); void A; },
+  lost_box(A, k, x, z, ry, o) { PM41.lostBox(k, own(k, x, z, ry, o), o); void A; },
+  board_carry(A, k, x, z, ry, o) { PM41.boardCarry(k, own(k, x, z, ry, o), o); void A; },
   hoodie_hall(A, k, x, z, ry, o) { PM35.hoodieHall(k, own(k, x, z, ry, o), o); void A; },
   one_hoodie(A, k, x, z, ry, o) { PM35.oneHoodie(k, own(k, x, z, ry, o), o); void A; },
   peep_hole(A, k, x, z, ry, o) { PM35.peepHole(k, own(k, x, z, ry, o), o); void A; },

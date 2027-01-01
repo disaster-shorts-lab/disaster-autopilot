@@ -1062,5 +1062,8 @@
  "comment_hook": "¿qué decía tu padre en esa puerta?; «It is in this house»; el padre dando saltitos",
  "end_hold": 1.5,
  "prueba": true,
- "lane": "test"
+ "lane": "test",
+ "nets": [
+  "instagram"
+ ]
 }

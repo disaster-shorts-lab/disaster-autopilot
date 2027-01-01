@@ -1042,5 +1042,8 @@
  "comment_hook": "¿quién ganó, Earl o Gary?; la moneda; «How's the weather down there?»",
  "end_hold": 1.6,
  "prueba": true,
- "lane": "test"
+ "lane": "test",
+ "nets": [
+  "instagram"
+ ]
 }

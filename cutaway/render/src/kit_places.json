@@ -81216,7 +81216,8 @@
         "pose": "sit",
         "mood": "happy",
         "y": 0.02,
-        "seat": true
+        "seat": true,
+        "T": 0.9
        }
       ],
       "s": 0.9
@@ -81244,7 +81245,8 @@
         "pose": "sit",
         "mood": "shock",
         "y": 0.02,
-        "seat": true
+        "seat": true,
+        "T": 0.9
        }
       ],
       "s": 0.9
@@ -82641,22 +82643,22 @@
      0.55,
      0,
      {
-      "y": [
+      "at": [
        [
         0,
-        4.6
+        4.9
        ],
        [
         "m0-.25",
-        2.0
+        2.2
        ],
        [
         "m0",
-        1.9
+        2.1
        ],
        [
         "m0+.8",
-        5.4
+        5.6
        ]
       ],
       "dirt": 1
@@ -82776,20 +82778,20 @@
     ],
     [
      "plano",
-     -0.35,
+     -0.3,
      -0.4,
      0,
      {
       "focus": true,
-      "y": 2.55,
+      "y": 2.9,
       "pitch": 0.0,
-      "d": 7.9,
+      "d": 9.0,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 7.4
+         "d": 8.6
         }
        ]
       ]
@@ -83376,8 +83378,8 @@
     ],
     [
      "lock_hatch",
-     0.2,
-     1.1,
+     0.95,
+     -1.3,
      0,
      {
       "knock": [
@@ -83385,7 +83387,8 @@
        0.6,
        1.0,
        1.4,
-       1.8
+       1.8,
+       2.2
       ]
      }
     ],
@@ -83396,15 +83399,15 @@
      0,
      {
       "focus": true,
-      "y": 1.45,
+      "y": 1.4,
       "pitch": 0.04,
-      "d": 3.7,
+      "d": 4.1,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 3.33
+         "d": 3.69
         }
        ]
       ]
@@ -264499,7 +264502,7 @@
         0.66,
         0,
         {
-         "of": "cactus"
+         "of": "slice"
         }
        ],
        [
@@ -264510,7 +264513,7 @@
         0.7,
         0,
         {
-         "of": "moon"
+         "of": "boat"
         }
        ]
       ]
@@ -264601,7 +264604,7 @@
         0.66,
         0,
         {
-         "of": "cactus"
+         "of": "slice"
         }
        ],
        [
@@ -264612,7 +264615,7 @@
         0.7,
         0,
         {
-         "of": "moon"
+         "of": "boat"
         }
        ]
       ]
@@ -264753,7 +264756,7 @@
         0.66,
         0,
         {
-         "of": "cactus"
+         "of": "slice"
         }
        ],
        [
@@ -264764,7 +264767,7 @@
         0.7,
         0,
         {
-         "of": "moon"
+         "of": "boat"
         }
        ]
       ]
@@ -264960,7 +264963,7 @@
         0.66,
         0,
         {
-         "of": "cactus"
+         "of": "slice"
         }
        ],
        [
@@ -264971,7 +264974,7 @@
         0.7,
         0,
         {
-         "of": "moon"
+         "of": "boat"
         }
        ]
       ]
@@ -265234,7 +265237,7 @@
         0.66,
         0,
         {
-         "of": "cactus"
+         "of": "slice"
         }
        ],
        [
@@ -265245,7 +265248,7 @@
         0.7,
         0,
         {
-         "of": "moon"
+         "of": "boat"
         }
        ]
       ]
@@ -265508,7 +265511,7 @@
         0.66,
         0,
         {
-         "of": "cactus"
+         "of": "slice"
         }
        ],
        [
@@ -265519,7 +265522,7 @@
         0.7,
         0,
         {
-         "of": "moon"
+         "of": "boat"
         }
        ]
       ]
@@ -266382,7 +266385,7 @@
         0.66,
         0,
         {
-         "of": "cactus"
+         "of": "slice"
         }
        ],
        [
@@ -266393,7 +266396,7 @@
         0.7,
         0,
         {
-         "of": "moon"
+         "of": "boat"
         }
        ]
       ]
@@ -267086,7 +267089,7 @@
         0.66,
         0,
         {
-         "of": "cactus"
+         "of": "slice"
         }
        ],
        [
@@ -267097,7 +267100,7 @@
         0.7,
         0,
         {
-         "of": "moon"
+         "of": "boat"
         }
        ]
       ]
@@ -267359,7 +267362,7 @@
         0.66,
         0,
         {
-         "of": "cactus"
+         "of": "slice"
         }
        ],
        [
@@ -267370,7 +267373,7 @@
         0.7,
         0,
         {
-         "of": "moon"
+         "of": "boat"
         }
        ]
       ]
@@ -267477,7 +267480,7 @@
         0.66,
         0,
         {
-         "of": "cactus"
+         "of": "slice"
         }
        ],
        [
@@ -267488,7 +267491,7 @@
         0.7,
         0,
         {
-         "of": "moon"
+         "of": "boat"
         }
        ]
       ]
@@ -272001,7 +272004,8 @@
         "pose": "drink",
         "mood": "happy",
         "prop": "coffee",
-        "y": 6.5
+        "y": 6.5,
+        "T": 0.9
        }
       ]
      }
@@ -275799,8 +275803,8 @@
     ],
     [
      "actor",
-     0.85,
-     -1.0,
+     0.95,
+     -0.5,
      -0.35,
      {
       "who": "dad",
@@ -278884,7 +278888,7 @@
      0,
      0,
      {
-      "y": 0.72
+      "y": 0.56
      }
     ],
     [
@@ -282225,7 +282229,7 @@
     [
      "bed",
      0,
-     -1.55,
+     -1.85,
      0,
      {
       "c": "#3a6ab0",
@@ -282378,7 +282382,7 @@
     [
      "bed",
      0,
-     -1.55,
+     -1.85,
      0,
      {
       "c": "#3a6ab0",
@@ -282650,7 +282654,7 @@
     [
      "bed",
      0,
-     -1.55,
+     -1.85,
      0,
      {
       "c": "#3a6ab0",
@@ -283069,7 +283073,7 @@
      0.06,
      0,
      {
-      "y": 0.72
+      "y": 0.8
      }
     ],
     [
@@ -283153,7 +283157,7 @@
      0.06,
      0,
      {
-      "y": 0.72
+      "y": 0.8
      }
     ],
     [
@@ -284429,6 +284433,11361 @@
          "d": 12.5,
          "y": 2.6,
          "pitch": 0.12
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woaa",
+   "desc": "at a house party at night: he stands alone in the middle of the dance floor with red eyes and a cup, frozen; everybody around him dances, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     -0.9,
+     -0.85,
+     0.4,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.92,
+     -0.9,
+     -0.4,
+     {
+      "who": "folk:8",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.42,
+     -1.85,
+     0.1,
+     {
+      "who": "folk:11",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -1.95,
+     -0.1,
+     {
+      "who": "folk:6",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.05,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "scared",
+        "prop": "cup"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.31
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2a2448",
+   "floor": "#2a2448",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woab",
+   "desc": "close-up of his phone: a chat with JAY where he sent three messages and nobody answers, on a phone screen",
+   "props": [
+    [
+     "chat_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.62,
+      "title": "JAY",
+      "msgs": [
+       {
+        "s": [
+         "WHERE ARE YOU?"
+        ],
+        "t": -3,
+        "me": 1
+       },
+       {
+        "s": [
+         "BRO"
+        ],
+        "t": -2,
+        "me": 1
+       },
+       {
+        "s": [
+         "I'M BY THE FRIDGE"
+        ],
+        "t": "m0-.1",
+        "me": 1
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.0,
+      "d": 4.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c8a06a",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woac",
+   "desc": "the bathroom door is closed, a red light says OCCUPIED; the clock on the wall runs twenty minutes; a guest waits with her legs crossed, in the hallway of a house party at night",
+   "props": [
+    [
+     "bath_door",
+     -0.25,
+     -1.0,
+     0,
+     {
+      "at": "m0-.35"
+     }
+    ],
+    [
+     "actor",
+     0.72,
+     -0.25,
+     -0.55,
+     {
+      "who": "folk:9",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clench",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4f8f96",
+   "floor": "#8a6a4a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woad",
+   "desc": "in the kitchen he leans on the fridge with the cup in his hand and looks around with his red eyes, in the kitchen of a house party at night",
+   "props": [
+    [
+     "fridge",
+     -0.42,
+     -0.75,
+     0.1,
+     {
+      "c": "#e8eef4"
+     }
+    ],
+    [
+     "actor",
+     0.45,
+     -0.35,
+     -0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "stoned",
+        "prop": "cup"
+       },
+       {
+        "t": "m0",
+        "pose": "look",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.35,
+     -1.7,
+     -0.4,
+     {
+      "who": "folk:8",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.41
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4f8f96",
+   "floor": "#8a6a4a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woae",
+   "desc": "now there is a velvet rope in front of the fridge and he wears sunglasses like a bouncer; a guest with an empty cup gets a no, in the kitchen of a house party at night",
+   "props": [
+    [
+     "fridge",
+     -0.1,
+     -0.95,
+     0,
+     {
+      "c": "#e8eef4"
+     }
+    ],
+    [
+     "velvet_rope",
+     0,
+     0.25,
+     0,
+     {
+      "w": 1.9
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     -0.35,
+     0.2,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "angry"
+       },
+       {
+        "t": "m0",
+        "pose": "shake_head",
+        "mood": "angry"
+       }
+      ],
+      "hat": "sunglasses"
+     }
+    ],
+    [
+     "actor",
+     0.85,
+     -0.2,
+     -0.6,
+     {
+      "who": "folk:6",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "sad",
+        "prop": "cup"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woaf",
+   "desc": "across the crowded room a big guy with a red backwards cap looks right at the camera and nods, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0.38,
+     -1.75,
+     -0.1,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "nod",
+        "mood": "angry"
+       }
+      ],
+      "hat": "backcap",
+      "s": 1.16
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     -2.1,
+     0.2,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.35,
+     -1.1,
+     -0.5,
+     {
+      "who": "folk:8",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     0.45,
+     2.75,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "stoned",
+        "prop": "cup"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.86
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woag",
+   "desc": "medium shot of the big guy from below; the cap is on backwards, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     0.3,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry"
+       }
+      ],
+      "hat": "backcap",
+      "s": 1.16
+     }
+    ],
+    [
+     "actor",
+     -0.92,
+     -2.15,
+     0.3,
+     {
+      "who": "folk:14",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -2.15,
+     -0.3,
+     {
+      "who": "folk:5",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": -0.06,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woah",
+   "desc": "extreme close-up of his face: he nods once, very slowly, very serious, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     0,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry"
+       },
+       {
+        "t": "m0-.25",
+        "pose": "nod",
+        "mood": "angry"
+       }
+      ],
+      "hat": "backcap",
+      "s": 1.16
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.72,
+      "pitch": 0.0,
+      "d": 3.1,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woai",
+   "desc": "close-up of him: he thinks with his hand on his chin; in the cloud over his head: GYM? WORK? COUSIN? UBER?, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "thought_cloud",
+     0.05,
+     -0.35,
+     0,
+     {
+      "y": 2.02,
+      "w": 1.05,
+      "words": [
+       "GYM?",
+       "WORK?",
+       "COUSIN?",
+       "UBER?",
+       "MY DAD?"
+      ],
+      "T": 0.42,
+      "from": [
+       0.3,
+       -0.3
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woaj",
+   "desc": "he nods back with his chin up, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "nod",
+        "mood": "smug",
+        "prop": "cup"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.92,
+     -2.15,
+     0.3,
+     {
+      "who": "folk:14",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -2.15,
+     -0.3,
+     {
+      "who": "folk:5",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.1,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.69
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woak",
+   "desc": "closer: he can't stop nodding, his smile is way too big, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "nod",
+        "mood": "happy",
+        "prop": "cup"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woal",
+   "desc": "the big guy waves at him over the crowd, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.9,
+     0,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "hat": "backcap",
+      "s": 1.16
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.75,
+     0.5,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.97,
+     -0.75,
+     -0.5,
+     {
+      "who": "folk:8",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.04
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woam",
+   "desc": "close-up: the big guy calls him with both hands, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     0,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "hands_up",
+        "mood": "happy"
+       }
+      ],
+      "hat": "backcap",
+      "s": 1.16
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.51
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woan",
+   "desc": "the crowd opens a hallway for him; over his head a tape measure says 40 FT; he starts to walk, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     -0.9,
+     -0.95,
+     0.45,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.92,
+     -0.95,
+     -0.45,
+     {
+      "who": "folk:8",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.1,
+     -2.1,
+     0.3,
+     {
+      "who": "folk:14",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.12,
+     -2.15,
+     -0.3,
+     {
+      "who": "folk:5",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "feet_meter",
+     0,
+     0.15,
+     0,
+     {
+      "y": 2.52,
+      "v": [
+       [
+        0,
+        40
+       ],
+       [
+        "m0-.1",
+        40
+       ],
+       [
+        "m0+.25",
+        38
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -1.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "scared",
+        "to": [
+         0,
+         -0.75
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.04
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woao",
+   "desc": "he fixes the strings of his hoodie with both paws, very nervous, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     -1.1,
+     -2.1,
+     0.3,
+     {
+      "who": "folk:14",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.12,
+     -2.15,
+     -0.3,
+     {
+      "who": "folk:5",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 3.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.24
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woap",
+   "desc": "the tape measure says 30 FT; he walks between the dancers, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     -0.9,
+     -0.95,
+     0.45,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.92,
+     -0.95,
+     -0.45,
+     {
+      "who": "folk:8",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.1,
+     -2.1,
+     0.3,
+     {
+      "who": "folk:14",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.12,
+     -2.15,
+     -0.3,
+     {
+      "who": "folk:5",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "feet_meter",
+     0,
+     0.15,
+     0,
+     {
+      "y": 2.52,
+      "v": [
+       [
+        0,
+        38
+       ],
+       [
+        "m0-.1",
+        38
+       ],
+       [
+        "m0+.25",
+        30
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -1.0,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "confused",
+        "to": [
+         0,
+         -0.4
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woaq",
+   "desc": "close-up: he puts on a face, all teeth, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       },
+       {
+        "t": "m0",
+        "pose": "thumbs_up",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.06
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woar",
+   "desc": "extreme close-up: a giant smile with heart eyes, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "love"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 2.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.43
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woas",
+   "desc": "extreme close-up: now he looks terrified, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "ears",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 2.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.43
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woat",
+   "desc": "his face, dead, inside the picture of a passport that says MOOD: NONE, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "passport_page",
+     0,
+     0.18,
+     0,
+     {
+      "y": 1.42
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.32,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored"
+       }
+      ],
+      "y": 0.2
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.36,
+      "pitch": 0.0,
+      "d": 5.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woau",
+   "desc": "20 FT: he walks and waves a little with his hand low, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     -0.9,
+     -0.95,
+     0.45,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.92,
+     -0.95,
+     -0.45,
+     {
+      "who": "folk:8",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.1,
+     -2.1,
+     0.3,
+     {
+      "who": "folk:14",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.12,
+     -2.15,
+     -0.3,
+     {
+      "who": "folk:5",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "feet_meter",
+     0,
+     0.15,
+     0,
+     {
+      "y": 2.52,
+      "v": [
+       [
+        0,
+        30
+       ],
+       [
+        "m0-.1",
+        30
+       ],
+       [
+        "m0+.25",
+        20
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.8,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "happy",
+        "to": [
+         0,
+         -0.25
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woav",
+   "desc": "close-up: he thinks with one eye closed, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.15
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6fb848",
+   "floor": "#6fb848",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "name": "woaw",
+   "desc": "his imagination: a sunny backyard, the big guy and he at the grill with chef hats, they laugh together, at a barbecue in a sunny backyard",
+   "props": [
+    [
+     "grill",
+     0,
+     -0.75,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.58,
+     -0.35,
+     -0.4,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "laugh",
+        "mood": "happy"
+       }
+      ],
+      "hat": "chef",
+      "s": 1.16
+     }
+    ],
+    [
+     "actor",
+     -0.58,
+     -0.3,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "happy",
+        "prop": "bbq_fork"
+       },
+       {
+        "t": "m0",
+        "pose": "laugh",
+        "mood": "happy"
+       }
+      ],
+      "hat": "chef"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 6.1,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.49
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woax",
+   "desc": "10 FT: he walks with his hand already out in front of him, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     -0.9,
+     -0.95,
+     0.45,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.92,
+     -0.95,
+     -0.45,
+     {
+      "who": "folk:8",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.1,
+     -2.1,
+     0.3,
+     {
+      "who": "folk:14",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.12,
+     -2.15,
+     -0.3,
+     {
+      "who": "folk:5",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "feet_meter",
+     0,
+     0.15,
+     0,
+     {
+      "y": 2.52,
+      "v": [
+       [
+        0,
+        20
+       ],
+       [
+        "m0-.1",
+        20
+       ],
+       [
+        "m0+.25",
+        10
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.2,
+     -0.35,
+     0.75,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "handshake",
+        "mood": "angry",
+        "pair": 1,
+        "gap": 1.05
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.32
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woay",
+   "desc": "extreme close-up of his eyes, focus lines: nothing can stop him now, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     -0.1,
+     -0.3,
+     0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "handshake",
+        "mood": "angry",
+        "pair": 1,
+        "gap": 1.05
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woaz",
+   "desc": "a tall raccoon walks right past his hand with his arms open, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     -1.05,
+     -2.1,
+     0.3,
+     {
+      "who": "folk:14",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.1,
+     -2.15,
+     -0.3,
+     {
+      "who": "folk:5",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.45,
+     -0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "handshake",
+        "mood": "happy",
+        "pair": -1,
+        "gap": 1.05
+       },
+       {
+        "t": "m0",
+        "pose": "handshake",
+        "mood": "shock",
+        "pair": -1,
+        "gap": 1.05
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.25,
+     0.1,
+     -0.9,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "happy",
+        "to": [
+         -0.55,
+         0.05
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.41
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "woba",
+   "desc": "the big guy opens his arms with a giant smile, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.35,
+     0.2,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "happy",
+        "talk": true
+       }
+      ],
+      "hat": "backcap",
+      "s": 1.16
+     }
+    ],
+    [
+     "actor",
+     -0.92,
+     -2.15,
+     0.3,
+     {
+      "who": "folk:14",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.04,
+      "d": 4.1,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.69
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wobb",
+   "desc": "the two of them hug; behind them he is still there with his hand out, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     -0.05,
+     0.9,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "happy",
+        "pair": 1,
+        "gap": 0.62
+       }
+      ],
+      "hat": "backcap",
+      "s": 1.16
+     }
+    ],
+    [
+     "actor",
+     0.0,
+     -0.05,
+     -0.9,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "happy",
+        "pair": -1,
+        "gap": 0.62
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -0.85,
+     -0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "handshake",
+        "mood": "shock",
+        "pair": -1,
+        "gap": 0.95
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#4f8f96",
+   "floor": "#8a6a4a",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wobc",
+   "desc": "old film: the kitchen again; he nods by the fridge, and right behind him Marcus nods too, in the kitchen of a house party at night",
+   "props": [
+    [
+     "fridge",
+     -0.95,
+     -1.1,
+     0.1,
+     {
+      "c": "#e8eef4"
+     }
+    ],
+    [
+     "actor",
+     -0.12,
+     -0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "nod",
+        "mood": "smug",
+        "prop": "cup"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.62,
+     -0.85,
+     -0.1,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       },
+       {
+        "t": "m0",
+        "pose": "nod",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.23
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wobd",
+   "desc": "old film: he walks down the hallway of people, and Marcus walks two steps behind him waving at his friend, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     -0.9,
+     -0.95,
+     0.45,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.92,
+     -0.95,
+     -0.45,
+     {
+      "who": "folk:8",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.1,
+     -2.1,
+     0.3,
+     {
+      "who": "folk:14",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.12,
+     -2.15,
+     -0.3,
+     {
+      "who": "folk:5",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "dance",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.3,
+     -0.4,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "handshake",
+        "mood": "happy",
+        "pair": 1,
+        "gap": 1.0
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -1.25,
+     -0.1,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.32
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wobe",
+   "desc": "a spotlight on him: he is alone with his hand out in front of nobody, at a house party at night",
+   "props": [
+    [
+     "actor",
+     -0.15,
+     -0.35,
+     0.75,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "handshake",
+        "mood": "shock",
+        "pair": 1,
+        "gap": 1.05
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.87
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wobf",
+   "desc": "the camera goes back: the whole party is in a circle around him and stares, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     -1.5,
+     -0.95,
+     0.6,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.5,
+     -0.95,
+     -0.6,
+     {
+      "who": "folk:8",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     -2.2,
+     0.3,
+     {
+      "who": "folk:14",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.95,
+     -2.2,
+     -0.3,
+     {
+      "who": "folk:5",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.15,
+     -0.35,
+     0.75,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "handshake",
+        "mood": "scared",
+        "pair": 1,
+        "gap": 1.05
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wobg",
+   "desc": "close-up: he looks at his own hand like he has never seen it, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0.25,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "inspect",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 3.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.15
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wobh",
+   "desc": "a cardboard box that says LOST AND FOUND with an umbrella, a sock and his own hand in it, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "lost_box",
+     0,
+     -0.2,
+     0,
+     {
+      "s": 1.0
+     }
+    ],
+    [
+     "paw_up",
+     0,
+     -0.3,
+     0,
+     {
+      "y": 0.32
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 0.56,
+      "pitch": 0.02,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wobi",
+   "desc": "he grabs Marcus's hand and shakes it very hard, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     -0.56,
+     -0.25,
+     0.8,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "handshake",
+        "mood": "happy",
+        "pair": 1,
+        "gap": 1.12
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.56,
+     -0.25,
+     -0.8,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "handshake",
+        "mood": "confused",
+        "pair": -1,
+        "gap": 1.12
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.1,
+     -1.5,
+     0,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       }
+      ],
+      "hat": "backcap",
+      "s": 1.16
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.41
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wobj",
+   "desc": "close-up: he says it very serious, with a hand on his heart, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.3,
+     0.15,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "nod",
+        "mood": "happy",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.06
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wobk",
+   "desc": "Marcus and the big guy look at each other; Marcus shrugs, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     -0.38,
+     -0.3,
+     0.1,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shrug",
+        "mood": "confused",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.68,
+     -0.7,
+     -0.5,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       }
+      ],
+      "hat": "backcap",
+      "s": 1.16
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.78
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#6a4aa8",
+   "floor": "#7a5236",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wobl",
+   "desc": "he walks between the two of them with his chin up; both turn their heads, at a house party at night",
+   "props": [
+    [
+     "party_wall",
+     0,
+     -2.9,
+     0,
+     {
+      "sign": false
+     }
+    ],
+    [
+     "actor",
+     0.98,
+     -0.7,
+     -0.6,
+     {
+      "who": "brother",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       }
+      ],
+      "hat": "backcap",
+      "s": 1.16
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     -0.7,
+     0.6,
+     {
+      "who": "mocker",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -1.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "smug",
+        "to": [
+         0,
+         0.25
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8fb4c8",
+   "floor": "#b8bcc8",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wobm",
+   "desc": "he closes the door behind him: a tiny laundry room with a washer, a dryer and soap; he looks around, in a small laundry room at night",
+   "props": [
+    [
+     "laundry_nook",
+     0,
+     0,
+     0,
+     {}
+    ],
+    [
+     "dryer_pal",
+     0.0,
+     -0.85,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.78,
+     -0.1,
+     -0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.86
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8fb4c8",
+   "floor": "#b8bcc8",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wobn",
+   "desc": "he sits on the floor next to the dryer with an arm on it; the washer says 0:06, in a small laundry room at night",
+   "props": [
+    [
+     "laundry_nook",
+     0,
+     0,
+     0,
+     {
+      "wx": -1.15
+     }
+    ],
+    [
+     "dryer_pal",
+     -0.1,
+     -0.75,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.72,
+     -0.3,
+     -0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "sad"
+       }
+      ],
+      "y": -0.2,
+      "seat": false
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.32
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8fb4c8",
+   "floor": "#b8bcc8",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wobo",
+   "desc": "close-up: the dryer's two knobs look like eyes; it nods at him and he nods back, in a small laundry room at night",
+   "props": [
+    [
+     "laundry_nook",
+     0,
+     0,
+     0,
+     {
+      "wx": -1.35
+     }
+    ],
+    [
+     "dryer_pal",
+     -0.32,
+     -0.55,
+     0.15,
+     {
+      "nod": [
+       "m0-.1",
+       "m0+.5"
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     -0.35,
+     -0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "nod",
+        "mood": "happy"
+       }
+      ],
+      "y": -0.15
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#2a2448",
+   "floor": "#2a2448",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wobp",
+   "desc": "close-up of his phone: JAY writes WHERE ARE YOU?, on a phone screen",
+   "props": [
+    [
+     "chat_phone",
+     0,
+     0,
+     0,
+     {
+      "y": 1.62,
+      "title": "JAY",
+      "msgs": [
+       {
+        "s": [
+         "I'M BY THE FRIDGE"
+        ],
+        "t": -3,
+        "me": 1
+       },
+       {
+        "s": [
+         "SORRY BRO"
+        ],
+        "t": "m0-.1"
+       },
+       {
+        "s": [
+         "WHERE ARE YOU?"
+        ],
+        "t": "m1-.1"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.0,
+      "d": 4.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#8fb4c8",
+   "floor": "#b8bcc8",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wobq",
+   "desc": "he hugs the dryer with his phone in his hand; he is not coming out; the dryer nods, in a small laundry room at night",
+   "props": [
+    [
+     "laundry_nook",
+     0,
+     0,
+     0,
+     {
+      "wx": -1.35
+     }
+    ],
+    [
+     "dryer_pal",
+     -0.3,
+     -0.55,
+     0.1,
+     {
+      "nod": [
+       "m0+.5",
+       "m0+1.1",
+       "m0+1.7"
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     -0.35,
+     -0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "use",
+        "mood": "smug",
+        "prop": "smartphone"
+       },
+       {
+        "t": "m0+.3",
+        "pose": "cheek",
+        "mood": "happy"
+       }
+      ],
+      "y": -0.1
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpaa",
+   "desc": "he runs after a green city bus that drives away; in the last window a guy with a cowboy hat points at him and laughs, in a suburban street on a sunny morning",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 5.5
+     }
+    ],
+    [
+     "bus_tail",
+     0.3,
+     0.5,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     1.08,
+     -0.12,
+     -0.5,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "laugh",
+        "mood": "happy"
+       }
+      ],
+      "hat": "cowboy",
+      "y": 0.4,
+      "legs": false
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     0.75,
+     0.95,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.24,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.0,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpab",
+   "desc": "he stretches his arm to the door; the bus leaves in a cloud of smoke and he coughs, in a suburban street on a sunny morning",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 6.5
+     }
+    ],
+    [
+     "bus_tail",
+     0,
+     0.5,
+     0,
+     {
+      "x": [
+       [
+        0,
+        0.1
+       ],
+       [
+        1.7,
+        2.6
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     0.75,
+     0.9,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared"
+       },
+       {
+        "t": "m0",
+        "pose": "cough",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.0,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpac",
+   "desc": "closer: the back window of the bus; the guy with the cowboy hat puts his face out, in a suburban street on a sunny morning",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 5.5
+     }
+    ],
+    [
+     "bus_tail",
+     -0.5,
+     0.5,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.28,
+     -0.12,
+     -0.3,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "t": "m0-.2",
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "hat": "cowboy",
+      "y": 0.4,
+      "legs": false
+     }
+    ],
+    [
+     "plano",
+     0.2,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.7,
+      "pitch": 0.0,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpad",
+   "desc": "close-up: he points right at us and laughs so hard that his hat moves, in a suburban street on a sunny morning",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 5.5
+     }
+    ],
+    [
+     "bus_tail",
+     -0.62,
+     0.5,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.16,
+     -0.12,
+     -0.15,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "point",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "laugh",
+        "mood": "happy"
+       }
+      ],
+      "hat": "cowboy",
+      "y": 0.4,
+      "legs": false
+     }
+    ],
+    [
+     "plano",
+     0.16,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.72,
+      "pitch": 0.0,
+      "d": 3.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpae",
+   "desc": "he runs with his tongue out, drops of sweat; a snail is faster, in a suburban street on a sunny morning",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 3.2
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.75,
+     0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.87
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8b93a6",
+   "floor": "#8b93a6",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpaf",
+   "desc": "close-up of his feet: four little wheels on each shoe; they spin, in the street, close-up",
+   "props": [
+    [
+     "slope_run",
+     0,
+     0,
+     0,
+     {
+      "kind": "hill",
+      "a": 0,
+      "v": 4
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.3,
+     0.85,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.13
+     }
+    ],
+    [
+     "foot_gear",
+     0,
+     0,
+     0,
+     {
+      "of": "wheels",
+      "who": "hero"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.3,
+     0,
+     {
+      "focus": true,
+      "y": 0.3,
+      "pitch": 0.1,
+      "d": 2.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpag",
+   "desc": "he skates at full speed, leaning forward with a big smile; the bus is right there, in a suburban street on a sunny morning",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 8.5
+     }
+    ],
+    [
+     "bus_tail",
+     0.2,
+     0.5,
+     0,
+     {
+      "x": [
+       [
+        0,
+        0.5
+       ],
+       [
+        1.4,
+        0
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.48,
+     -0.12,
+     -0.6,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock",
+        "to": [
+         0.98,
+         -0.12
+        ],
+        "T": 1.4,
+        "y": 0.4
+       }
+      ],
+      "hat": "cowboy",
+      "y": 0.4,
+      "legs": false
+     }
+    ],
+    [
+     "actor",
+     -0.56,
+     0.75,
+     0.95,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.13
+     }
+    ],
+    [
+     "foot_gear",
+     0,
+     0,
+     0,
+     {
+      "of": "wheels",
+      "who": "hero"
+     }
+    ],
+    [
+     "plano",
+     0.12,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.0,
+      "d": 6.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpah",
+   "desc": "the street goes up a steep hill; the bus climbs it with smoke and he is behind it, on a steep street going up a hill",
+   "props": [
+    [
+     "slope_run",
+     0,
+     0,
+     0,
+     {
+      "kind": "hill",
+      "a": 0.2,
+      "v": 3.4,
+      "up": 0.7
+     }
+    ],
+    [
+     "bus_tail",
+     0.3,
+     0.35,
+     0,
+     {
+      "y": 0.76,
+      "tilt": 0.2
+     }
+    ],
+    [
+     "actor",
+     0.94,
+     -0.27,
+     -0.5,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "laugh",
+        "mood": "happy"
+       }
+      ],
+      "hat": "cowboy",
+      "y": 1.22,
+      "legs": false,
+      "rz": 0.2
+     }
+    ],
+    [
+     "actor",
+     -0.72,
+     0.75,
+     0.95,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "almost_fall",
+        "mood": "shock"
+       }
+      ],
+      "y": 0.68
+     }
+    ],
+    [
+     "foot_gear",
+     0,
+     0,
+     0,
+     {
+      "of": "wheels",
+      "who": "hero"
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 2.6,
+      "pitch": 0.1,
+      "d": 7.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpai",
+   "desc": "he rolls back down the hill with his arms like windmills, on a steep street going up a hill",
+   "props": [
+    [
+     "slope_run",
+     0,
+     0,
+     0,
+     {
+      "kind": "hill",
+      "a": 0.2,
+      "v": -4.5,
+      "up": 0.7
+     }
+    ],
+    [
+     "actor",
+     0.55,
+     0.75,
+     0.95,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "almost_fall",
+        "mood": "shock",
+        "y": 0.94
+       },
+       {
+        "t": 0.05,
+        "pose": "almost_fall",
+        "mood": "shock",
+        "to": [
+         -0.5,
+         0.75
+        ],
+        "y": 0.73,
+        "T": 1.3
+       },
+       {
+        "t": "m0",
+        "pose": "panic",
+        "mood": "scared",
+        "y": 0.73
+       }
+      ],
+      "y": 0.94
+     }
+    ],
+    [
+     "foot_gear",
+     0,
+     0,
+     0,
+     {
+      "of": "wheels",
+      "who": "hero"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 2.3,
+      "pitch": 0.1,
+      "d": 5.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8b93a6",
+   "floor": "#8b93a6",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpaj",
+   "desc": "close-up of his feet: a little red motor behind each shoe, they shake and smoke, in the street, close-up",
+   "props": [
+    [
+     "slope_run",
+     0,
+     0,
+     0,
+     {
+      "kind": "hill",
+      "a": 0,
+      "v": 5
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.3,
+     0.85,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry"
+       }
+      ],
+      "y": 0.13
+     }
+    ],
+    [
+     "foot_gear",
+     0,
+     0,
+     0,
+     {
+      "of": "motor",
+      "who": "hero"
+     }
+    ],
+    [
+     "plano",
+     -0.05,
+     0.3,
+     0,
+     {
+      "focus": true,
+      "y": 0.32,
+      "pitch": 0.1,
+      "d": 2.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.05
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#9ccf5a",
+   "floor": "#9ccf5a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpak",
+   "desc": "the bus turns into a dirt road full of rocks; everything shakes; he is behind it, on a dirt road between farms",
+   "props": [
+    [
+     "slope_run",
+     0,
+     0,
+     0,
+     {
+      "kind": "dirt",
+      "a": 0,
+      "v": 6
+     }
+    ],
+    [
+     "bus_tail",
+     0.3,
+     0.4,
+     0,
+     {
+      "bump": 0.05
+     }
+    ],
+    [
+     "actor",
+     1.08,
+     -0.22,
+     -0.5,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "laugh",
+        "mood": "happy"
+       }
+      ],
+      "hat": "cowboy",
+      "y": 0.4,
+      "legs": false
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     0.75,
+     0.95,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "panic",
+        "mood": "shock"
+       }
+      ],
+      "y": 0.13
+     }
+    ],
+    [
+     "foot_gear",
+     0,
+     0,
+     0,
+     {
+      "of": "motor",
+      "who": "hero"
+     }
+    ],
+    [
+     "plano",
+     0.2,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.0,
+      "d": 6.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#9ccf5a",
+   "floor": "#9ccf5a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpal",
+   "desc": "extreme close-up: the little wheels jump over the stones, on a dirt road between farms",
+   "props": [
+    [
+     "slope_run",
+     0,
+     0,
+     0,
+     {
+      "kind": "dirt",
+      "a": 0,
+      "v": 5
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.3,
+     0.85,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shiver",
+        "mood": "scared"
+       }
+      ],
+      "y": 0.13
+     }
+    ],
+    [
+     "foot_gear",
+     0,
+     0,
+     0,
+     {
+      "of": "motor",
+      "who": "hero"
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0.3,
+     0,
+     {
+      "focus": true,
+      "y": 0.26,
+      "pitch": 0.1,
+      "d": 2.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 1.85
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#9ccf5a",
+   "floor": "#9ccf5a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpam",
+   "desc": "his shoe hits a giant rock, on a dirt road between farms",
+   "props": [
+    [
+     "slope_run",
+     0,
+     0,
+     0,
+     {
+      "kind": "dirt",
+      "a": 0,
+      "v": 0
+     }
+    ],
+    [
+     "rock",
+     0.66,
+     0.4,
+     0,
+     {
+      "s": 0.34
+     }
+    ],
+    [
+     "actor",
+     -0.3,
+     0.35,
+     0.95,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "shock"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "tumble",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0.2,
+     0,
+     {
+      "focus": true,
+      "y": 0.95,
+      "pitch": 0.03,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#9ccf5a",
+   "floor": "#9ccf5a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpan",
+   "desc": "he is face down in the dirt with his tail up, on a dirt road between farms",
+   "props": [
+    [
+     "slope_run",
+     0,
+     0,
+     0,
+     {
+      "kind": "dirt",
+      "a": 0,
+      "v": 0
+     }
+    ],
+    [
+     "rock",
+     -1.0,
+     0.1,
+     0,
+     {
+      "s": 0.7
+     }
+    ],
+    [
+     "land_dust",
+     0.1,
+     0.5,
+     0,
+     {
+      "at": 0
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     0.35,
+     1.1,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "faceplant",
+        "mood": "sad"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.14,
+     0.2,
+     0,
+     {
+      "focus": true,
+      "y": 0.75,
+      "pitch": 0.06,
+      "d": 4.5,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#9ccf5a",
+   "floor": "#9ccf5a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpao",
+   "desc": "close-up of the window: the guy cries laughing and hits the bus with his hand, on a dirt road between farms",
+   "props": [
+    [
+     "slope_run",
+     0,
+     0,
+     0,
+     {
+      "kind": "dirt",
+      "a": 0,
+      "v": 5
+     }
+    ],
+    [
+     "bus_tail",
+     -0.62,
+     0.4,
+     0,
+     {
+      "bump": 0.03
+     }
+    ],
+    [
+     "actor",
+     0.16,
+     -0.22,
+     -0.1,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "laugh",
+        "mood": "cry"
+       }
+      ],
+      "hat": "cowboy",
+      "y": 0.5,
+      "legs": false
+     }
+    ],
+    [
+     "plano",
+     0.16,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.72,
+      "pitch": 0.0,
+      "d": 3.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#9ccf5a",
+   "floor": "#9ccf5a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpap",
+   "desc": "he throws the wheels away, on a dirt road between farms",
+   "props": [
+    [
+     "slope_run",
+     0,
+     0,
+     0,
+     {
+      "kind": "dirt",
+      "a": 0,
+      "v": 0
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.3,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shake_head",
+        "mood": "angry"
+       },
+       {
+        "t": "m0-.15",
+        "pose": "kick",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "land_dust",
+     0.3,
+     0.5,
+     0,
+     {
+      "at": "m0"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.14
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#9ccf5a",
+   "floor": "#9ccf5a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpaq",
+   "desc": "close-up of his feet on two giant springs; they stretch and he goes up, on a dirt road between farms",
+   "props": [
+    [
+     "slope_run",
+     0,
+     0,
+     0,
+     {
+      "kind": "dirt",
+      "a": 0,
+      "v": 0
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.3,
+     0.4,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "ready",
+        "mood": "angry"
+       },
+       {
+        "t": "m0",
+        "pose": "hands_up",
+        "mood": "happy",
+        "y": 1.15,
+        "T": 0.35
+       }
+      ],
+      "y": 0.35
+     }
+    ],
+    [
+     "foot_gear",
+     0,
+     0,
+     0,
+     {
+      "of": "spring",
+      "who": "hero",
+      "len": [
+       [
+        0,
+        0.35
+       ],
+       [
+        "m0",
+        0.35
+       ],
+       [
+        "m0+.35",
+        1.15
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.0,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.0,
+         "y": 1.35
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#9ccf5a",
+   "floor": "#9ccf5a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpar",
+   "desc": "he flies over a cow that looks up, with his springs hanging, in a green field with a farm",
+   "props": [
+    [
+     "cow",
+     0.1,
+     -0.2,
+     0.35,
+     {}
+    ],
+    [
+     "actor",
+     -1.0,
+     0.2,
+     0.8,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "jump",
+        "mood": "happy",
+        "to": [
+         0.75,
+         0.2
+        ],
+        "y": 1.75,
+        "T": 1.1
+       }
+      ],
+      "y": 1.35
+     }
+    ],
+    [
+     "foot_gear",
+     0,
+     0,
+     0,
+     {
+      "of": "spring",
+      "who": "hero",
+      "len": 0.55
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.9,
+      "pitch": 0.0,
+      "d": 7.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#9ccf5a",
+   "floor": "#9ccf5a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpas",
+   "desc": "higher: he flies over the roof of a red barn, in a green field with a farm",
+   "props": [
+    [
+     "barn",
+     0,
+     -9.5,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -1.2,
+     0.2,
+     0.8,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "happy",
+        "to": [
+         0.95,
+         0.2
+        ],
+        "y": 4.5,
+        "T": 1.2
+       }
+      ],
+      "y": 4.1
+     }
+    ],
+    [
+     "foot_gear",
+     0,
+     0,
+     0,
+     {
+      "of": "spring",
+      "who": "hero",
+      "len": 0.7
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 3.75,
+      "pitch": 0.0,
+      "d": 8.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 8.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#9ccf5a",
+   "floor": "#9ccf5a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpat",
+   "desc": "he goes up and down like a ball in the same place; he gets dizzy, on a dirt road between farms",
+   "props": [
+    [
+     "slope_run",
+     0,
+     0,
+     0,
+     {
+      "kind": "dirt",
+      "a": 0,
+      "v": 2.5
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.3,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       },
+       {
+        "t": 0.1,
+        "pose": "stand",
+        "mood": "shock",
+        "y": 1.5,
+        "T": 0.32
+       },
+       {
+        "t": "m0",
+        "pose": "stand",
+        "mood": "confused",
+        "y": 0.35,
+        "T": 0.3
+       },
+       {
+        "t": "m0+.34",
+        "pose": "stand",
+        "mood": "shock",
+        "y": 1.5,
+        "T": 0.3
+       },
+       {
+        "t": "m0+.68",
+        "pose": "stand",
+        "mood": "disgust",
+        "y": 0.35,
+        "T": 0.3
+       }
+      ],
+      "y": 0.35
+     }
+    ],
+    [
+     "foot_gear",
+     0,
+     0,
+     0,
+     {
+      "of": "spring",
+      "who": "hero",
+      "len": [
+       [
+        0,
+        0.35
+       ],
+       [
+        0.1,
+        0.35
+       ],
+       [
+        0.42,
+        1.5
+       ],
+       [
+        "m0",
+        1.5
+       ],
+       [
+        "m0+.3",
+        0.35
+       ],
+       [
+        "m0+.34",
+        0.35
+       ],
+       [
+        "m0+.64",
+        1.5
+       ],
+       [
+        "m0+.68",
+        1.5
+       ],
+       [
+        "m0+.98",
+        0.35
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.9,
+      "pitch": 0.04,
+      "d": 6.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.58
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#9ccf5a",
+   "floor": "#9ccf5a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpau",
+   "desc": "far away down the road the bus keeps going; the guy waves goodbye with his hat on, on a dirt road between farms",
+   "props": [
+    [
+     "slope_run",
+     0,
+     0,
+     0,
+     {
+      "kind": "dirt",
+      "a": 0,
+      "v": 6
+     }
+    ],
+    [
+     "bus_tail",
+     -0.55,
+     0.4,
+     0,
+     {
+      "bump": 0.03
+     }
+    ],
+    [
+     "actor",
+     0.23,
+     -0.22,
+     -0.2,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "smug"
+       }
+      ],
+      "hat": "cowboy",
+      "y": 0.4,
+      "legs": false
+     }
+    ],
+    [
+     "plano",
+     0.2,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.0,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpav",
+   "desc": "close-up of his feet: a white and red rocket on each leg, in a suburban street on a sunny morning",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 0
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.75,
+     0.45,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry"
+       }
+      ],
+      "y": 0.42
+     }
+    ],
+    [
+     "foot_gear",
+     0,
+     0,
+     0,
+     {
+      "of": "rocket",
+      "who": "hero"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.6,
+     0,
+     {
+      "focus": true,
+      "y": 0.55,
+      "pitch": 0.08,
+      "d": 2.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpaw",
+   "desc": "he puts his goggles on; smoke comes out of the rockets, in a suburban street on a sunny morning",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 0
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.75,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       }
+      ],
+      "hat": "sunglasses",
+      "y": 0.42
+     }
+    ],
+    [
+     "foot_gear",
+     0,
+     0,
+     0,
+     {
+      "of": "rocket",
+      "who": "hero"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.0,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpax",
+   "desc": "extreme close-up of his eyes, in a suburban street on a sunny morning",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 0
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.75,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry"
+       }
+      ],
+      "hat": "sunglasses",
+      "y": 0.42
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.9,
+      "pitch": 0.0,
+      "d": 2.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpay",
+   "desc": "the rockets light up and he leaves the ground, in a suburban street on a sunny morning",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 0
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.75,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "angry"
+       },
+       {
+        "t": "m0",
+        "pose": "fly",
+        "mood": "angry",
+        "y": 3.4,
+        "T": 0.45
+       }
+      ],
+      "hat": "sunglasses",
+      "y": 0.42
+     }
+    ],
+    [
+     "foot_gear",
+     0,
+     0,
+     0,
+     {
+      "of": "rocket",
+      "who": "hero",
+      "fire": "m0-.1"
+     }
+    ],
+    [
+     "land_dust",
+     0,
+     0.75,
+     0,
+     {
+      "at": "m0"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.0,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpaz",
+   "desc": "he flies past the bus window like a missile; the guy turns his head, in a suburban street on a sunny morning",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 7
+     }
+    ],
+    [
+     "bus_tail",
+     -0.45,
+     0.3,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.33,
+     -0.32,
+     -0.3,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "shock"
+       }
+      ],
+      "hat": "cowboy",
+      "y": 0.4,
+      "legs": false
+     }
+    ],
+    [
+     "actor",
+     -2.6,
+     1.15,
+     1.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "fly",
+        "mood": "angry"
+       },
+       {
+        "t": "m0-.35",
+        "pose": "fly",
+        "mood": "angry",
+        "to": [
+         2.8,
+         1.15
+        ],
+        "T": 0.75
+       }
+      ],
+      "hat": "sunglasses",
+      "y": 1.15,
+      "rz": -0.5
+     }
+    ],
+    [
+     "foot_gear",
+     0,
+     0,
+     0,
+     {
+      "of": "rocket",
+      "who": "hero",
+      "fire": -1
+     }
+    ],
+    [
+     "plano",
+     0.15,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.0,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpba",
+   "desc": "close-up: the cowboy hat flies off his head and he tries to catch it, in a suburban street on a sunny morning",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 7
+     }
+    ],
+    [
+     "bus_tail",
+     -0.62,
+     0.5,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.16,
+     -0.12,
+     -0.15,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "recoil",
+        "mood": "shock"
+       },
+       {
+        "t": "m0",
+        "pose": "hands_up",
+        "mood": "cry"
+       }
+      ],
+      "hat": null,
+      "y": 0.4,
+      "legs": false
+     }
+    ],
+    [
+     "fly_cap",
+     0,
+     0,
+     0,
+     {
+      "kind": "cowboy",
+      "from": [
+       0.2,
+       2.25,
+       0.75
+      ],
+      "to": [
+       -1.05,
+       1.7,
+       0.95
+      ],
+      "at": -0.08,
+      "T": 1.6
+     }
+    ],
+    [
+     "plano",
+     0.06,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 2.0,
+      "pitch": 0.0,
+      "d": 4.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8b93a6",
+   "floor": "#8b93a6",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "stage": false,
+   "name": "wpbb",
+   "desc": "the bus stops; the hat is in the middle of the road; the guy looks at it from the door and cries, in a street next to a stopped bus",
+   "props": [
+    [
+     "bus_door",
+     0.55,
+     -0.35,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0.36,
+     -0.6,
+     -0.3,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "cry"
+       }
+      ],
+      "y": 0.56
+     }
+    ],
+    [
+     "fly_cap",
+     0,
+     0,
+     0,
+     {
+      "kind": "cowboy",
+      "from": [
+       -0.75,
+       1,
+       0.5
+      ],
+      "to": [
+       -0.5,
+       0.14,
+       0.35
+      ],
+      "at": -3
+     }
+    ],
+    [
+     "plano",
+     -0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.0,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8b93a6",
+   "floor": "#8b93a6",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "stage": false,
+   "name": "wpbc",
+   "desc": "he is on the road and hugs his hat with love; behind him the door of the bus is open, in a street next to a stopped bus",
+   "props": [
+    [
+     "bus_door",
+     0.75,
+     -0.5,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.62,
+     0.25,
+     0.2,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "love"
+       }
+      ],
+      "hat": "cowboy"
+     }
+    ],
+    [
+     "plano",
+     -0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.0,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8b93a6",
+   "floor": "#8b93a6",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "stage": false,
+   "name": "wpbd",
+   "desc": "he is at the door of the bus with his smoking rockets; he waves goodbye and the door closes, in a street next to a stopped bus",
+   "props": [
+    [
+     "bus_door",
+     0.3,
+     -0.5,
+     0,
+     {
+      "shut": "m0+.35"
+     }
+    ],
+    [
+     "actor",
+     0.11,
+     -0.73,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "wave",
+        "mood": "smug"
+       }
+      ],
+      "y": 0.56
+     }
+    ],
+    [
+     "actor",
+     -1.05,
+     0.35,
+     1.0,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ],
+      "hat": "cowboy"
+     }
+    ],
+    [
+     "plano",
+     -0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.0,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpbe",
+   "desc": "inside the bus he sits down in the back row with his paws behind his head; the street goes away behind the window, inside the back of a city bus in motion, a street behind the window",
+   "props": [
+    [
+     "run_world",
+     0,
+     -3,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "front",
+      "v": 6
+     }
+    ],
+    [
+     "rear_window",
+     0,
+     -0.45,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "smug"
+       }
+      ],
+      "seat": false,
+      "y": 0.08
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.96
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpbf",
+   "desc": "close-up: he moves his butt on the seat with a smile, inside the back of a city bus in motion, a street behind the window",
+   "props": [
+    [
+     "run_world",
+     0,
+     -3,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "front",
+      "v": 6
+     }
+    ],
+    [
+     "rear_window",
+     0,
+     -0.45,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     0.3,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "love"
+       }
+      ],
+      "seat": false,
+      "y": 0.08
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 3.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.06
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpbg",
+   "desc": "he turns around on his knees and looks out the back window, inside the back of a city bus in motion, a street behind the window",
+   "props": [
+    [
+     "run_world",
+     0,
+     -3,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "front",
+      "v": 6
+     }
+    ],
+    [
+     "rear_window",
+     0,
+     -0.45,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.35,
+     0.22,
+     3.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.05,
+      "legs": false
+     }
+    ],
+    [
+     "actor",
+     0.35,
+     -4.2,
+     0,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ],
+      "hat": "cowboy"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.0,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpbh",
+   "desc": "through the back window: the guy with the cowboy hat runs after the bus, inside the back of a city bus in motion, a street behind the window",
+   "props": [
+    [
+     "run_world",
+     0,
+     -3,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "front",
+      "v": 6
+     }
+    ],
+    [
+     "rear_window",
+     0,
+     -0.45,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -2.9,
+     0,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ],
+      "hat": "cowboy"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.0,
+      "d": 3.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wpbi",
+   "desc": "the same street as at the beginning: now the guy with the hat runs and Rocco laughs at him from the last window, in a suburban street on a sunny morning",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 5.5
+     }
+    ],
+    [
+     "bus_tail",
+     0.22,
+     0.5,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     1.0,
+     0.2,
+     -0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "laugh",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.34,
+      "legs": false
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.75,
+     0.95,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "cry"
+       }
+      ],
+      "hat": "cowboy"
+     }
+    ],
+    [
+     "plano",
+     0.25,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.0,
+      "d": 6.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqaa",
+   "desc": "he runs down the street with an ironing board under his arm; his mom runs behind him with a pink slipper in her hand, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 6
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.55,
+     0.95,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "angry",
+        "prop": "slipper"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     0.75,
+     0.95,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "board_carry",
+     0.86,
+     1.1,
+     0,
+     {
+      "y": 0.78,
+      "a": 0.1
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.0,
+      "d": 6.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqab",
+   "desc": "close-up of his mom: she runs with the slipper over her head, focus lines, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 6
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.7,
+     0.5,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "angry",
+        "prop": "slipper"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.0,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c8b08a",
+   "floor": "#9aa0ac",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wqac",
+   "desc": "in the garage he looks at the ironing board on the floor and scratches his head, in the garage",
+   "props": [
+    [
+     "iron_car",
+     0,
+     0.15,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.55,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "think",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.12,
+      "pitch": 0.04,
+      "d": 5.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.31
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": true,
+   "dress": false,
+   "wall": "#c8b08a",
+   "floor": "#9aa0ac",
+   "windows": false,
+   "life": false,
+   "stage": false,
+   "name": "wqad",
+   "desc": "close-up: four yellow wheels jump onto the ironing board, in the garage",
+   "props": [
+    [
+     "iron_car",
+     0,
+     0.15,
+     0,
+     {
+      "wheels": [
+       [
+        "m0-.25",
+        0
+       ],
+       [
+        "m0+.1",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.6,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.06,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqae",
+   "desc": "he stands on the board and pushes with one foot like on a skateboard, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 1.6
+     }
+    ],
+    [
+     "iron_car",
+     0,
+     0.8,
+     0,
+     {
+      "wheels": 1
+     }
+    ],
+    [
+     "actor",
+     -0.05,
+     0.72,
+     1.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "happy"
+       }
+      ],
+      "y": 0.29
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqaf",
+   "desc": "an old lady with a cane passes him on the sidewalk, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 1.0
+     }
+    ],
+    [
+     "iron_car",
+     -0.3,
+     0.9,
+     0,
+     {
+      "wheels": 1
+     }
+    ],
+    [
+     "actor",
+     -0.4,
+     0.82,
+     1.0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored"
+       }
+      ],
+      "y": 0.29
+     }
+    ],
+    [
+     "actor",
+     -0.95,
+     -1.0,
+     1.2,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "happy",
+        "to": [
+         1.0,
+         -1.0
+        ],
+        "T": 1.0
+       }
+      ],
+      "prop": "cane"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.31
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqag",
+   "desc": "his mom runs at the camera like a train with the slipper up, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "front",
+      "v": 9
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.5,
+     0,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "angry",
+        "to": [
+         0,
+         0.5
+        ]
+       }
+      ],
+      "prop": "slipper"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.0,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqah",
+   "desc": "the lawn mower's engine falls on the back of the board and starts with smoke; he sits in a laundry basket, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 6
+     }
+    ],
+    [
+     "iron_car",
+     0.5,
+     0.8,
+     0,
+     {
+      "wheels": 1,
+      "basket": 1,
+      "mower": [
+       [
+        "m0-.25",
+        0
+       ],
+       [
+        "m0+.08",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.38,
+     0.8,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock",
+        "y": 0.27
+       },
+       {
+        "t": "m0",
+        "pose": "hands_up",
+        "mood": "happy",
+        "y": 0.09,
+        "T": 0.16
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.27
+     }
+    ],
+    [
+     "plano",
+     0.15,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.0,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqai",
+   "desc": "he goes away at full speed and waves; his mom stays behind in the smoke and coughs, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 9
+     }
+    ],
+    [
+     "iron_car",
+     0.8,
+     0.9,
+     0,
+     {
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1
+     }
+    ],
+    [
+     "actor",
+     0.68,
+     0.9,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy",
+        "y": 0.09
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.09
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.1,
+     0.9,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "angry"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "cough",
+        "mood": "angry",
+        "to": [
+         -0.95,
+         0.1
+        ],
+        "T": 0.9
+       }
+      ],
+      "prop": "slipper"
+     }
+    ],
+    [
+     "plano",
+     0.15,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.0,
+      "d": 6.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqaj",
+   "desc": "a yellow sign with a curve comes at him; he opens his eyes wide, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 8
+     }
+    ],
+    [
+     "iron_car",
+     0,
+     0.8,
+     0,
+     {
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1
+     }
+    ],
+    [
+     "actor",
+     -0.12,
+     0.8,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "y": 0.27
+       },
+       {
+        "t": "m0-.1",
+        "pose": "ears",
+        "mood": "shock",
+        "y": 0.09,
+        "T": 0.16
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.27
+     }
+    ],
+    [
+     "roll_by",
+     0,
+     -1.2,
+     0,
+     {
+      "kind": "corner",
+      "at": "m0+.1",
+      "x": 0.55
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.0,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqak",
+   "desc": "close-up: he tries to turn with his empty hands, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 8
+     }
+    ],
+    [
+     "iron_car",
+     0,
+     0.8,
+     0,
+     {
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1
+     }
+    ],
+    [
+     "actor",
+     -0.12,
+     0.8,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "panic",
+        "mood": "shock",
+        "y": 0.09
+       },
+       {
+        "t": "m0",
+        "pose": "ears",
+        "mood": "scared",
+        "y": 0.09,
+        "T": 0.16
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.02
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.0,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqal",
+   "desc": "he goes through four trash cans; they fly with bananas and cans, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 8
+     }
+    ],
+    [
+     "iron_car",
+     -0.25,
+     0.8,
+     0,
+     {
+      "tilt": 0.05,
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1
+     }
+    ],
+    [
+     "actor",
+     -0.37,
+     0.8,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "shock",
+        "y": 0.09
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.09
+     }
+    ],
+    [
+     "roll_by",
+     0,
+     0.8,
+     0,
+     {
+      "kind": "cans",
+      "at": "m0-.3",
+      "x": 0.6
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.0,
+      "d": 6.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqam",
+   "desc": "he has a real steering wheel in his hands and a proud face, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 7
+     }
+    ],
+    [
+     "iron_car",
+     0,
+     0.8,
+     0,
+     {
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": [
+       [
+        "m0-.25",
+        0
+       ],
+       [
+        "m0+.05",
+        1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.12,
+     0.8,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "smug",
+        "prop": "steering_wheel",
+        "y": 0.27
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.27
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.0,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqan",
+   "desc": "an orange minivan comes from behind; his mom drives with the slipper on the dashboard, very angry, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 7
+     }
+    ],
+    [
+     "mom_van",
+     -0.1,
+     0.3,
+     0,
+     {
+      "x": [
+       [
+        0,
+        -2.6
+       ],
+       [
+        "m0+.1",
+        0
+       ],
+       [
+        9,
+        0.2
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.18,
+     -0.36,
+     0.35,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "angry",
+        "prop": "steering_wheel"
+       }
+      ],
+      "legs": false,
+      "y": 0.3
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.0,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqao",
+   "desc": "a giant chrome engine with eight pipes falls from the sky on the front of the board, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 7
+     }
+    ],
+    [
+     "iron_car",
+     -0.28,
+     0.8,
+     0,
+     {
+      "engine": [
+       [
+        "m0-.3",
+        0
+       ],
+       [
+        "m0+.05",
+        1
+       ]
+      ],
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1
+     }
+    ],
+    [
+     "actor",
+     -0.4,
+     0.8,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock",
+        "prop": "steering_wheel",
+        "y": 0.27
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "evil",
+        "prop": "steering_wheel",
+        "y": 0.27,
+        "T": 0.16
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.27
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.0,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqap",
+   "desc": "close-up from the side: the board bends like a banana with the weight, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 7
+     }
+    ],
+    [
+     "iron_car",
+     -0.1,
+     0.8,
+     0,
+     {
+      "bend": [
+       [
+        "m0-.15",
+        0
+       ],
+       [
+        "m0+.2",
+        1
+       ]
+      ],
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1,
+      "engine": 1
+     }
+    ],
+    [
+     "actor",
+     -0.22,
+     0.8,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock",
+        "prop": "steering_wheel",
+        "y": 0.27
+       },
+       {
+        "t": "m0-.1",
+        "pose": "sit",
+        "mood": "scared",
+        "prop": "steering_wheel",
+        "y": 0.1,
+        "T": 0.3
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.27
+     }
+    ],
+    [
+     "plano",
+     0.02,
+     0.5,
+     0,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.03,
+      "d": 5.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqaq",
+   "desc": "the belly of the board touches the road: a rain of sparks, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 8
+     }
+    ],
+    [
+     "iron_car",
+     -0.1,
+     0.8,
+     0,
+     {
+      "bend": 1,
+      "spark": -1,
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1,
+      "engine": 1
+     }
+    ],
+    [
+     "actor",
+     -0.22,
+     0.8,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "ears",
+        "mood": "scared",
+        "y": -0.08
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": -0.08
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.05,
+      "pitch": 0.0,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqar",
+   "desc": "a red steel frame closes around the board; it goes straight again and the wheels get bigger, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 7
+     }
+    ],
+    [
+     "iron_car",
+     -0.12,
+     0.8,
+     0,
+     {
+      "frame": [
+       [
+        "m0-.2",
+        0
+       ],
+       [
+        "m0+.1",
+        1
+       ]
+      ],
+      "bend": [
+       [
+        "m0-.2",
+        1
+       ],
+       [
+        "m0+.05",
+        0
+       ]
+      ],
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1,
+      "engine": 1
+     }
+    ],
+    [
+     "actor",
+     -0.24,
+     0.8,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "angry",
+        "prop": "steering_wheel",
+        "y": 0.1
+       },
+       {
+        "t": "m0-.2",
+        "pose": "sit",
+        "mood": "happy",
+        "prop": "steering_wheel",
+        "y": 0.425,
+        "T": 0.3
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.1
+     }
+    ],
+    [
+     "plano",
+     0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.1,
+      "pitch": 0.02,
+      "d": 5.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqas",
+   "desc": "a yellow sign says SPEED BUMP and the speed bump is right there, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 4.5
+     }
+    ],
+    [
+     "iron_car",
+     -0.4,
+     0.8,
+     0,
+     {
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1,
+      "engine": 1,
+      "frame": 1
+     }
+    ],
+    [
+     "actor",
+     -0.52,
+     0.8,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock",
+        "prop": "steering_wheel",
+        "y": 0.425
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.425
+     }
+    ],
+    [
+     "roll_by",
+     0,
+     0.8,
+     0,
+     {
+      "kind": "bump",
+      "at": "m0+.2",
+      "x": 0.6
+     }
+    ],
+    [
+     "plano",
+     0.15,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.0,
+      "d": 6.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqat",
+   "desc": "the car flies over the trees with him screaming, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 8
+     }
+    ],
+    [
+     "iron_car",
+     0,
+     0.8,
+     0,
+     {
+      "up": [
+       [
+        0,
+        0.7
+       ],
+       [
+        0.45,
+        1.9
+       ],
+       [
+        2,
+        1.7
+       ]
+      ],
+      "tilt": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.6,
+        0.08
+       ],
+       [
+        2,
+        -0.1
+       ]
+      ],
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1,
+      "engine": 1,
+      "frame": 1
+     }
+    ],
+    [
+     "actor",
+     -0.12,
+     0.8,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "shock",
+        "y": 0.945
+       },
+       {
+        "t": 0.02,
+        "pose": "hands_up",
+        "mood": "shock",
+        "y": 2.145,
+        "T": 0.45
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.945
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 2.55,
+      "pitch": 0.0,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqau",
+   "desc": "close-up: four yellow springs push the car up; it bounces softly, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 7
+     }
+    ],
+    [
+     "iron_car",
+     -0.15,
+     0.8,
+     0,
+     {
+      "springs": [
+       [
+        "m0-.2",
+        0
+       ],
+       [
+        "m0+.1",
+        1
+       ]
+      ],
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1,
+      "engine": 1,
+      "frame": 1
+     }
+    ],
+    [
+     "actor",
+     -0.27,
+     0.8,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "prop": "steering_wheel",
+        "y": 0.425
+       },
+       {
+        "t": "m0-.15",
+        "pose": "sit",
+        "mood": "love",
+        "prop": "steering_wheel",
+        "y": 0.555,
+        "T": 0.28
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.425
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.05,
+      "pitch": 0.03,
+      "d": 5.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqav",
+   "desc": "a grandma with a walker is in the middle of the crosswalk, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 0
+     }
+    ],
+    [
+     "zebra_cross",
+     0,
+     0,
+     0,
+     {
+      "y": 0.03
+     }
+    ],
+    [
+     "actor",
+     0.75,
+     0.35,
+     -0.9,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "walk",
+        "mood": "happy",
+        "to": [
+         0.25,
+         0.35
+        ],
+        "T": 2.6
+       }
+      ],
+      "prop": "cane"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.0,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.8
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqaw",
+   "desc": "close-up of her slippers and the walker: one step, a long pause, another step, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 0
+     }
+    ],
+    [
+     "zebra_cross",
+     0,
+     0,
+     0,
+     {
+      "y": 0.03
+     }
+    ],
+    [
+     "actor",
+     0.05,
+     0.45,
+     -0.35,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy",
+        "prop": "cane"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.0,
+      "d": 3.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqax",
+   "desc": "close-up of him: he looks for the brake everywhere, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 9
+     }
+    ],
+    [
+     "iron_car",
+     0,
+     0.8,
+     0,
+     {
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1,
+      "engine": 1,
+      "frame": 1,
+      "springs": 1
+     }
+    ],
+    [
+     "actor",
+     -0.12,
+     0.8,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "scared",
+        "y": 0.375
+       },
+       {
+        "t": "m0",
+        "pose": "hands_up",
+        "mood": "scared",
+        "y": 0.375,
+        "T": 0.16
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.375
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.6,
+     0,
+     {
+      "focus": true,
+      "y": 1.55,
+      "pitch": 0.0,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8b93a6",
+   "floor": "#8b93a6",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqay",
+   "desc": "extreme close-up of the wheel: a red clamp that says STOP closes on the disc; sparks, in the street, close-up",
+   "props": [
+    [
+     "brake_close",
+     -0.1,
+     0,
+     0,
+     {
+      "y": 1.25,
+      "at": "m0-.15"
+     }
+    ],
+    [
+     "plano",
+     0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.0,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqaz",
+   "desc": "the car stops one inch from the grandma; she gives him a pat on the engine, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 0
+     }
+    ],
+    [
+     "zebra_cross",
+     0.9,
+     0,
+     0,
+     {
+      "y": 0.03
+     }
+    ],
+    [
+     "iron_car",
+     -0.55,
+     0.8,
+     0,
+     {
+      "stop": -0.1,
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1,
+      "engine": 1,
+      "frame": 1,
+      "springs": 1,
+      "brakes": 1
+     }
+    ],
+    [
+     "actor",
+     -0.67,
+     0.8,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "shock",
+        "y": 0.375
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.375
+     }
+    ],
+    [
+     "actor",
+     1.02,
+     0.55,
+     -0.9,
+     {
+      "who": "grandma",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "thumbs_up",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.0,
+      "d": 6.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqba",
+   "desc": "the orange minivan pulls up next to him; his mom looks at him from the window, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 7
+     }
+    ],
+    [
+     "mom_van",
+     -0.98,
+     -0.75,
+     0,
+     {
+      "x": [
+       [
+        0,
+        -1.9
+       ],
+       [
+        "m0+.2",
+        0
+       ],
+       [
+        9,
+        0.15
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.7,
+     -1.41,
+     0.35,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "angry",
+        "prop": "steering_wheel"
+       }
+      ],
+      "legs": false,
+      "y": 0.3
+     }
+    ],
+    [
+     "iron_car",
+     0.5,
+     1.15,
+     0,
+     {
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1,
+      "engine": 1,
+      "frame": 1,
+      "springs": 1,
+      "brakes": 1
+     }
+    ],
+    [
+     "actor",
+     0.38,
+     1.15,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "prop": "steering_wheel",
+        "y": 0.555
+       },
+       {
+        "t": "m0+.1",
+        "pose": "sit",
+        "mood": "shock",
+        "prop": "steering_wheel",
+        "y": 0.555,
+        "T": 0.16
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.555
+     }
+    ],
+    [
+     "plano",
+     0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.0,
+      "d": 7.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqbb",
+   "desc": "the slipper flies out of the window, spinning, straight to his head, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 7
+     }
+    ],
+    [
+     "mom_van",
+     -1.0,
+     -0.75,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.72,
+     -1.41,
+     0.35,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "throw",
+        "mood": "angry"
+       }
+      ],
+      "legs": false,
+      "y": 0.3
+     }
+    ],
+    [
+     "iron_car",
+     0.55,
+     1.15,
+     0,
+     {
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1,
+      "engine": 1,
+      "frame": 1,
+      "springs": 1,
+      "brakes": 1
+     }
+    ],
+    [
+     "actor",
+     0.43,
+     1.15,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared",
+        "prop": "steering_wheel",
+        "y": 0.555
+       },
+       {
+        "t": "m0",
+        "pose": "ears",
+        "mood": "scared",
+        "y": 0.375,
+        "T": 0.16
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.555
+     }
+    ],
+    [
+     "fly_slipper",
+     0,
+     0,
+     0,
+     {
+      "from": [
+       -0.4,
+       1.6,
+       0.1
+      ],
+      "to": [
+       0.45,
+       1.95,
+       1.15
+      ],
+      "at": "m0-.15",
+      "T": 0.75
+     }
+    ],
+    [
+     "plano",
+     0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.0,
+      "d": 6.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqbc",
+   "desc": "red metal sheets jump on the car: a door, a hood with the number 1, and a roof that falls on top, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 7
+     }
+    ],
+    [
+     "iron_car",
+     0,
+     0.8,
+     0,
+     {
+      "body": [
+       [
+        "m0-.55",
+        0
+       ],
+       [
+        "m0-.2",
+        1
+       ]
+      ],
+      "roof": [
+       [
+        "m0-.2",
+        0
+       ],
+       [
+        "m0+.1",
+        1
+       ]
+      ],
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1,
+      "engine": 1,
+      "frame": 1,
+      "springs": 1,
+      "brakes": 1
+     }
+    ],
+    [
+     "actor",
+     -0.12,
+     0.8,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "smug",
+        "y": 0.555
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.555
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.0,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqbd",
+   "desc": "the slipper hits the roof and bounces away with stars, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 7
+     }
+    ],
+    [
+     "iron_car",
+     0,
+     0.8,
+     0,
+     {
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1,
+      "engine": 1,
+      "frame": 1,
+      "springs": 1,
+      "brakes": 1,
+      "body": 1,
+      "roof": 1
+     }
+    ],
+    [
+     "actor",
+     -0.12,
+     0.8,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "y": 0.555
+       },
+       {
+        "t": "m0",
+        "pose": "laugh",
+        "mood": "happy",
+        "y": 0.375,
+        "T": 0.16
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.555
+     }
+    ],
+    [
+     "fly_slipper",
+     0,
+     0,
+     0,
+     {
+      "from": [
+       -1.5,
+       2.2,
+       0.3
+      ],
+      "to": [
+       -0.1,
+       2.12,
+       0.8
+      ],
+      "then": [
+       1.7,
+       2.9,
+       0.9
+      ],
+      "at": "m0-.5",
+      "T": 0.5,
+      "T2": 0.7
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.0,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqbe",
+   "desc": "the car is so heavy that it goes very slow with its nose up; he rows with a broom, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 1.6
+     }
+    ],
+    [
+     "iron_car",
+     0.05,
+     0.8,
+     0,
+     {
+      "tilt": 0.07,
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1,
+      "engine": 1,
+      "frame": 1,
+      "springs": 1,
+      "brakes": 1,
+      "body": 1,
+      "roof": 1
+     }
+    ],
+    [
+     "actor",
+     -0.07,
+     0.8,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "bored",
+        "y": 0.555
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.555
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.0,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqbf",
+   "desc": "the orange minivan passes him; his mom waves with the slipper in her hand, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 3.5
+     }
+    ],
+    [
+     "mom_van",
+     0.2,
+     -0.75,
+     0,
+     {
+      "x": [
+       [
+        0,
+        -1.5
+       ],
+       [
+        1.6,
+        0.75
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.02,
+     -1.41,
+     0.35,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "smug",
+        "to": [
+         1.23,
+         -1.41
+        ],
+        "T": 1.6,
+        "y": 0.3
+       }
+      ],
+      "legs": false,
+      "y": 0.3,
+      "prop": "slipper"
+     }
+    ],
+    [
+     "iron_car",
+     -0.45,
+     1.15,
+     0,
+     {
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1,
+      "engine": 1,
+      "frame": 1,
+      "springs": 1,
+      "brakes": 1,
+      "body": 1,
+      "roof": 1
+     }
+    ],
+    [
+     "actor",
+     -0.57,
+     1.15,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock",
+        "y": 0.555
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.555
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.0,
+      "d": 7.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqbg",
+   "desc": "a big turbine on the back lights up with fire and the car shoots off, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 11
+     }
+    ],
+    [
+     "iron_car",
+     0.55,
+     0.8,
+     0,
+     {
+      "turbo": [
+       [
+        "m0-.25",
+        0
+       ],
+       [
+        "m0+.05",
+        1
+       ]
+      ],
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1,
+      "engine": 1,
+      "frame": 1,
+      "springs": 1,
+      "brakes": 1,
+      "body": 1,
+      "roof": 1
+     }
+    ],
+    [
+     "actor",
+     0.43,
+     0.8,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "evil",
+        "y": 0.555
+       },
+       {
+        "t": "m0",
+        "pose": "hands_up",
+        "mood": "happy",
+        "y": 0.375,
+        "T": 0.16
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.555
+     }
+    ],
+    [
+     "plano",
+     0.0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.0,
+      "d": 6.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqbh",
+   "desc": "a traffic light turns red; the car stops in front of it, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 0
+     }
+    ],
+    [
+     "stop_light",
+     1.05,
+     -1.0,
+     0,
+     {
+      "red": "m0-.2",
+      "arm": -0.55
+     }
+    ],
+    [
+     "iron_car",
+     -0.25,
+     0.8,
+     0,
+     {
+      "stop": "m0-.1",
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1,
+      "engine": 1,
+      "frame": 1,
+      "springs": 1,
+      "brakes": 1,
+      "body": 1,
+      "roof": 1,
+      "turbo": 1
+     }
+    ],
+    [
+     "actor",
+     -0.37,
+     0.8,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "y": 0.555
+       },
+       {
+        "t": "m0",
+        "pose": "sit",
+        "mood": "bored",
+        "y": 0.555,
+        "T": 0.16
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.555
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.0,
+      "d": 6.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqbi",
+   "desc": "close-up inside the car: he looks straight ahead and sweats; a furry hand knocks on his window: knock, knock, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 0
+     }
+    ],
+    [
+     "iron_car",
+     0.1,
+     0.5,
+     0,
+     {
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1,
+      "engine": 1,
+      "frame": 1,
+      "springs": 1,
+      "brakes": 1,
+      "body": 1,
+      "roof": 1,
+      "turbo": 1
+     }
+    ],
+    [
+     "actor",
+     -0.02,
+     0.5,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "scared",
+        "y": 0.555
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.555
+     }
+    ],
+    [
+     "actor",
+     -0.56,
+     1.2,
+     0.9,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "raise_hand",
+        "mood": "neutral"
+       },
+       {
+        "t": "m0-.1",
+        "pose": "hammer",
+        "mood": "neutral"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     -0.02,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.0,
+      "d": 5.3,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqbj",
+   "desc": "close-up of his mom next to the car with the sweetest smile in the world, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 0
+     }
+    ],
+    [
+     "iron_car",
+     1.0,
+     -0.1,
+     0,
+     {
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1,
+      "engine": 1,
+      "frame": 1,
+      "springs": 1,
+      "brakes": 1,
+      "body": 1,
+      "roof": 1,
+      "turbo": 1
+     }
+    ],
+    [
+     "actor",
+     -0.05,
+     0.6,
+     0.15,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.0,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqbk",
+   "desc": "she holds up his jacket, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 0
+     }
+    ],
+    [
+     "iron_car",
+     1.05,
+     -0.1,
+     0,
+     {
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1,
+      "engine": 1,
+      "frame": 1,
+      "springs": 1,
+      "brakes": 1,
+      "body": 1,
+      "roof": 1,
+      "turbo": 1
+     }
+    ],
+    [
+     "actor",
+     0.93,
+     -0.1,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "shock",
+        "y": 0.555
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.555
+     }
+    ],
+    [
+     "actor",
+     -0.3,
+     0.6,
+     0.2,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "happy",
+        "prop": "jacket",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.1,
+     0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.0,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqbl",
+   "desc": "close-up: a lunch bag with his name and a heart, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 0
+     }
+    ],
+    [
+     "iron_car",
+     1.05,
+     -0.1,
+     0,
+     {
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1,
+      "engine": 1,
+      "frame": 1,
+      "springs": 1,
+      "brakes": 1,
+      "body": 1,
+      "roof": 1,
+      "turbo": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.6,
+     0.1,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "love",
+        "prop": "lunch_rocco"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.0,
+      "d": 3.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqbm",
+   "desc": "he has his jacket on his lap and his lunch in his hands; he almost cries, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 0
+     }
+    ],
+    [
+     "iron_car",
+     0.1,
+     0.6,
+     0,
+     {
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1,
+      "engine": 1,
+      "frame": 1,
+      "springs": 1,
+      "brakes": 1,
+      "body": 1,
+      "roof": 1,
+      "turbo": 1
+     }
+    ],
+    [
+     "actor",
+     -0.02,
+     0.6,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hug",
+        "mood": "love",
+        "y": 0.375
+       },
+       {
+        "t": "m0",
+        "pose": "nod",
+        "mood": "love",
+        "y": 0.375,
+        "T": 0.16
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.375
+     }
+    ],
+    [
+     "plano",
+     0.05,
+     0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.0,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.0
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqbn",
+   "desc": "the red metal of the car falls off at once; under it, blue with white dots, there is an ironing board; his mom looks at it, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 0
+     }
+    ],
+    [
+     "iron_car",
+     0.1,
+     0.6,
+     0,
+     {
+      "body": [
+       [
+        "m0-.3",
+        1
+       ],
+       [
+        "m0",
+        0
+       ]
+      ],
+      "roof": [
+       [
+        "m0-.3",
+        1
+       ],
+       [
+        "m0-.05",
+        0
+       ]
+      ],
+      "wheels": 1,
+      "basket": 1,
+      "mower": 1,
+      "steer": 1,
+      "engine": 1,
+      "frame": 1,
+      "springs": 1,
+      "brakes": 1,
+      "turbo": 1
+     }
+    ],
+    [
+     "actor",
+     -0.02,
+     0.6,
+     0.55,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sit",
+        "mood": "happy",
+        "y": 0.555
+       },
+       {
+        "t": "m0-.1",
+        "pose": "sit",
+        "mood": "scared",
+        "y": 0.555,
+        "T": 0.16
+       }
+      ],
+      "legs": false,
+      "boxed": 1,
+      "y": 0.555
+     }
+    ],
+    [
+     "actor",
+     -0.85,
+     -0.35,
+     0.5,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       },
+       {
+        "t": "m0-.05",
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "land_dust",
+     0.1,
+     1.0,
+     0,
+     {
+      "at": "m0-.05"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.2,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.03,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqbo",
+   "desc": "extreme close-up of his mom: her smile is gone; she takes off her slipper, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 0
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.5,
+     0.1,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "angry",
+        "talk": true,
+        "prop": "slipper"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.4,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.0,
+      "d": 3.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#7cc452",
+   "floor": "#7cc452",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wqbp",
+   "desc": "exactly like at the beginning: he runs with the ironing board under his arm and his mom is behind him with the slipper, in a suburban street on a sunny afternoon",
+   "props": [
+    [
+     "run_world",
+     0,
+     0,
+     0,
+     {
+      "kind": "suburb",
+      "dir": "side",
+      "v": 6
+     }
+    ],
+    [
+     "actor",
+     -0.62,
+     0.55,
+     0.95,
+     {
+      "who": "mom",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "angry",
+        "prop": "slipper"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.5,
+     0.75,
+     0.95,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "run",
+        "mood": "scared"
+       }
+      ]
+     }
+    ],
+    [
+     "board_carry",
+     0.86,
+     1.1,
+     0,
+     {
+      "y": 0.78,
+      "a": 0.1
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.0,
+      "d": 5.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.2
         }
        ]
       ]
