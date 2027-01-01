@@ -3275,7 +3275,7 @@
           "tiktok": "sent",
           "youtube": "scheduled"
         },
-        "confirm_tries": 2,
+        "confirm_tries": 3,
         "links": {
           "instagram": "https://www.instagram.com/reel/DhorzdNPuqv/",
           "tiktok": "https://tiktok.com/@mayday.atlas/video/7725653887402757409"
@@ -3311,7 +3311,7 @@
           "tiktok": "scheduled",
           "youtube": "direct"
         },
-        "confirm_tries": 2,
+        "confirm_tries": 3,
         "links": {
           "youtube": "https://youtube.com/shorts/wx8CRZ45omE"
         }
@@ -3346,7 +3346,7 @@
           "tiktok": "scheduled",
           "youtube": "direct"
         },
-        "confirm_tries": 1,
+        "confirm_tries": 2,
         "links": {
           "youtube": "https://youtube.com/shorts/D38wr961wdI"
         }
@@ -3611,7 +3611,7 @@
         "status_check": {
           "instagram": "scheduled"
         },
-        "confirm_tries": 2
+        "confirm_tries": 3
       },
       "note": "Producción automática (GitHub) 18:00. QA superado (53.23 s, -14.2 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
@@ -3645,7 +3645,7 @@
           "tiktok": "scheduled",
           "youtube": "direct"
         },
-        "confirm_tries": 2,
+        "confirm_tries": 3,
         "links": {
           "youtube": "https://youtube.com/shorts/luxA104RbP0"
         }
@@ -3968,6 +3968,84 @@
         }
       },
       "note": "Producción automática (GitHub) 00:00. QA superado (54.2 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+    },
+    {
+      "id": "2027-01-03-got-the-ring-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 53112243250,
+      "render": {
+        "qa": "passed",
+        "duration_s": 71.9,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 83.3
+      },
+      "scheduled_at": "2027-01-03T19:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2027-01-03T17:57:35.000Z",
+        "publish_run": 53112243250
+      },
+      "note": "Producción automática (GitHub) 19:00. QA superado (71.9 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2027-01-03-wrong-house-dad-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 53112255642,
+      "render": {
+        "qa": "passed",
+        "duration_s": 88.37,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 84.6
+      },
+      "scheduled_at": "2027-01-03T21:30+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2027-01-03T20:27:21.000Z",
+        "publish_run": 53112255642
+      },
+      "note": "Producción automática (GitHub) 21:30. QA superado (88.37 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+    },
+    {
+      "id": "2027-01-03-guy-following-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 53112267658,
+      "render": {
+        "qa": "passed",
+        "duration_s": 80.77,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 76.9
+      },
+      "scheduled_at": "2027-01-04T00:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2027-01-03T22:57:44.000Z",
+        "publish_run": 53112267658
+      },
+      "note": "Producción automática (GitHub) 00:00. QA superado (80.77 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     }
   ],
   "series_pending": []

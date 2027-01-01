@@ -655,3 +655,12 @@ vídeo por bueno, repasar la lista entera.
 | 1-1 | En el remate, la coleta de la niña tapaba el 3 de «MORTGAGE · 30 YEARS» | El ensayo avisa: `LETREROS TAPADOS`; `test_the_rehearsal_tells_when_somebody_stands_in_front_of_a_sign` |
 | 1-1 | El mismo cuadro del barquito en 105 salones | `WallHand.stock` y ocho cuadros nuevos; `test_every_house_has_its_own_picture_on_the_wall` |
 | 1-1 | Un fleco negro en la pared del juzgado: once banderines en un hueco alto y estrecho | `WALL.flags` según el ancho; `test_a_bunting_in_a_narrow_gap_is_still_a_bunting` |
+| 1-1 | «GAME NIGHT», «YOU LOOK THIN», «TACO TUESDAY»… cortados por el borde de arriba: 37 de 60 planos con cartel | `Words.ts` corre o encoge también los carteles pintados; `test_a_poster_on_the_wall_is_seen_whole` |
+| 1-1 | «LAUNDRY» y «19TH ST», partidos por el borde en la calle de detrás | Enteros o fuera; `test_letters_of_the_street_behind_are_whole_or_gone` |
+| 1-1 | Una caja con la pegatina blanca, sin «FRAGILE» pero con su código de barras | La etiqueta se va entera; `test_a_sticker_goes_away_with_everything_printed_on_it` |
+| 1-1 | En el camión de tacos despachaba una bola marrón con dos ojos, pegada por fuera a la chapa | Cocina de verdad y cocinero del reparto; `test_the_food_truck_has_a_kitchen_and_a_real_cook` |
+| 1-1 | La nube de aliento le salía al padre de un ojo y a Earl le tapaba media cara | `KitSets.atMouths`; `test_breath_comes_out_of_the_mouth_and_never_covers_the_eyes` |
+| 1-1 | Metro y medio de pared lisa por encima de las ventanas de las casas | Ventanas altas; `test_windows_reach_up_where_the_wall_was_bare`, `test_the_windows_of_a_room_are_the_same_in_every_shot` |
+| 1-1 | «RICO'S», «LE CAKE» y el cartel de «FREE CAKE», cortados por el borde en doce planos de un vídeo: lo escrito con `drawn` no eran letras para nadie | `Words.signsFor`; `test_a_drawn_sign_is_moved_in_one_piece` y el aviso `cartel cortado` del ensayo |
+| 1-1 | «The back seat»: un sofá delante de la pared lisa de una habitación, con su lámpara en el techo | `Cabin.ts`; `test_sitting_in_a_car_looks_like_the_inside_of_a_car` |
+| 1-1 | La mesa de la vela rehecha pisaba a quien se sienta en «datebistro», y se descubrió ya en `main`: la norma de los escenarios paraba en la primera mitad que fallaba | La mesa, a 42 cm; `test_world_rules` junta las dos mitades antes de quejarse |
