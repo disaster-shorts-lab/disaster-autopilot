@@ -5,19 +5,19 @@
   {
    "episode": "episodes/2027-01-03-suntower-01-en.json",
    "slot": "14:00",
-   "sha": "58f4841726809ffda90a9605e81b70deb3f36806",
+   "sha": "5dcc5c62a00bfd4a3577a7b605fe558773e83259",
    "key": "pruebas"
   },
   {
    "episode": "episodes/2027-01-03-funeral-01-en.json",
    "slot": "16:00",
-   "sha": "58f4841726809ffda90a9605e81b70deb3f36806",
+   "sha": "5dcc5c62a00bfd4a3577a7b605fe558773e83259",
    "key": "pruebas"
   },
   {
    "episode": "episodes/2027-01-03-dadheard-01-en.json",
    "slot": "18:00",
-   "sha": "58f4841726809ffda90a9605e81b70deb3f36806",
+   "sha": "5dcc5c62a00bfd4a3577a7b605fe558773e83259",
    "key": "pruebas"
   }
  ]
