@@ -1,0 +1,91 @@
+{
+ "camera": {
+  "frames": 1866,
+  "still_pct": 6.2,
+  "longest_still_s": 0.83,
+  "longest_still_at": 922,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.67
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [
+  [
+   129,
+   2,
+   "hero",
+   "derecho",
+   "mesa",
+   8.6
+  ],
+  [
+   132,
+   2,
+   "gary",
+   "derecho",
+   "tronco",
+   7.3
+  ],
+  [
+   132,
+   2,
+   "hero",
+   "derecho",
+   "tronco",
+   7.1
+  ],
+  [
+   45,
+   1,
+   "gary",
+   "derecho",
+   "mesa",
+   2.9
+  ],
+  [
+   1674,
+   1,
+   "gary",
+   "derecho",
+   "piernas",
+   2.6
+  ]
+ ],
+ "held": [
+  [
+   768,
+   1,
+   "gary",
+   "coffee",
+   "la mesa",
+   12.0
+  ],
+  [
+   210,
+   1,
+   "hero",
+   "sandwich",
+   "su cabeza",
+   7.0
+  ]
+ ],
+ "sunk": [],
+ "waists": [],
+ "masked": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": []
+ },
+ "warnings": [
+  "ensayo: a hero se le mete el brazo derecho en la mesa (9 cm) en 4.3 s «You and»",
+  "ensayo: a gary se le mete el brazo derecho en el cuerpo (7 cm) en 4.4 s «You and»",
+  "ensayo: a hero se le mete el brazo derecho en el cuerpo (7 cm) en 4.4 s «You and»"
+ ]
+}
