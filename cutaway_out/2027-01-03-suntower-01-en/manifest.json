@@ -106,18 +106,15 @@
       "color: quemado % 49 (bien: 0–24) de 59.5 a 62.0 s",
       "color: color 11 (bien: 12–99) de 20.0 a 22.0 s",
       "color: sombras grises de 11.0 a 12.0 s",
-      "color: sombras grises de 52.0 a 55.0 s",
-      "ensayo: a hero se le mete el brazo derecho en la mesa (9 cm) en 4.3 s «You and»",
-      "ensayo: a gary se le mete el brazo derecho en el cuerpo (7 cm) en 4.4 s «You and»",
-      "ensayo: a hero se le mete el brazo derecho en el cuerpo (7 cm) en 4.4 s «You and»"
+      "color: sombras grises de 52.0 a 55.0 s"
     ],
     "motion": {
       "any_moving_pct": 92.2,
-      "local_moving_pct": 90.0,
+      "local_moving_pct": 89.9,
       "dead_pct": 7.8,
       "longest_dead_s": 0.7,
       "moving_area_pct": 15.9,
-      "composition_change_s": 2.14,
+      "composition_change_s": 2.22,
       "hard_cuts": 21
     },
     "color": {
@@ -130,16 +127,16 @@
     },
     "duration_s": 62.2,
     "lufs": -14.2,
-    "size_mb": 49.3,
+    "size_mb": 49.4,
     "flashes": [],
     "redrawn": []
   },
   "takes": {
     "pieces": 66,
-    "draw_s": 62.2,
-    "keep_s": 0.0
+    "draw_s": 9.2,
+    "keep_s": 53.0
   },
-  "commit": "5dcc5c62a00bfd4a3577a7b605fe558773e83259",
+  "commit": "3e4cc01a13e3d289ce8a44affa11f330f2355620",
   "audio_sync": {
     "cuts": 15,
     "on_beat_pct": 86.7,
