@@ -4225,6 +4225,33 @@
       "note": "Producción automática (GitHub) 16:00. QA superado (69.17 s, -14.2 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2027-01-04-ex-porch-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 53213497894,
+      "render": {
+        "qa": "passed",
+        "duration_s": 58.2,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 80.0
+      },
+      "scheduled_at": "2027-01-04T18:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2027-01-04T16:57:42.000Z",
+        "publish_run": 53213497894
+      },
+      "note": "Producción automática (GitHub) 18:00. QA superado (58.2 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ],
   "series_pending": []
