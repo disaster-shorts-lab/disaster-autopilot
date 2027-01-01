@@ -609,3 +609,23 @@ vídeo por bueno, repasar la lista entera.
 | 31-12 | El astronauta con la radio, de pie dentro del asiento con las piernas atravesando el cojín | `SitFit.SEAT_IN`; `test_who_is_inside_a_seat_sits_whatever_he_does` |
 | 31-12 | 306 salas oscuras puestas a mano, con el techo crema: lo más brillante de todo el plano | El techo lo decide la sala si no se dice (`KitSets`); `test_a_dark_room_has_a_dark_ceiling` |
 | 31-12 | El cohete despegaba con humo y fuego de bolas, y por dentro los mandos eran bolas de colores sueltas por la pared | `Pieces36` (`rocketUp`, `rocketSeat`, `portHole`); `test_smoke_is_never_made_of_balls` |
+| 31-12 | El taxi y la furgoneta: medios cuerpos clavados encima del asiento, la sombra suelta en el suelo y la falda asomando por debajo (once sitios) | `Footing.onBenches`, `SitFit.SEAT_IN`, sin óvalo para quien no lleva piernas; `test_who_is_on_a_bench_sits_on_it` |
+| 31-12 | Earl de espaldas, un busto en medio de la alfombra (la tele que pregunta) y otro en la calle (el cartel de no aparcar) | De pie o sentado en el suelo; `test_nobody_is_a_bust_stuck_in_the_floor` |
+| 31-12 | La cuenta atrás nueva dejó la pared sin ventana, sin reloj y sin chimenea: su resplandor contaba como cuerpo | `Stage.bulk`; `test_a_glow_takes_no_room` |
+| 31-12 | En las mesas de fiesta asomaban campanas de tela: dos manteles, uno dentro de otro | `Footing.oneCloth`; `test_one_table_one_cloth` |
+| 31-12 | Por la ventana de la cocina inundada y de otras cuatro piezas, cielo liso, una franja verde y un círculo | `Panes.pane`; `test_the_windows_inside_a_piece_show_a_place` |
+| 31-12 | Marea, piscina, lago y casa inundada con palos blancos rectos por olas; quien cae al agua levantaba dieciséis huevos azules | `Water.ripples`, `Panes.waterCrown`; `test_water_has_crests_not_bars` |
+| 31-12 | La mano del botón de la radio y la de la jarra, cuatro salchichas y una bola | `BigHand`; `test_a_hand_in_close_up_is_a_big_hand` |
+| 31-12 | El poste de una calle delante de la mesa que cuelga del helicóptero | `Stage` no viste el cielo; `test_nothing_of_the_street_floats_in_the_sky` |
+| 31-12 | «Us Mail» y «Wod»: las siglas, en minúscula al pasar a cursiva | `Letters.lowered`; `test_acronyms_keep_their_capitals` |
+| 1-1 | En 47 planos puestos a mano, quien abrazaba, besaba o cuchicheaba no sabía dónde estaba el otro: abrazaba el aire a un palmo | `Footing.pairUp`; `test_two_that_touch_know_where_the_other_is` |
+| 1-1 | En los abrazos, los dos brazos por delante del otro, como un sonámbulo: el de la espalda salía por el pecho y, además, se pintaba en la hoja de delante | `Clear.rearOf`, `Layers.rearArms`; `test_a_hug_goes_round_the_other`, `test_the_arm_behind_stays_behind_on_its_sheet` |
+| 1-1 | Al darse la mano chocaban los nudillos, y en los planos normales los dos ponían la otra mano encima: cuatro puños | `DUO.handshake`: la derecha de cada uno, palma con palma; `test_a_handshake_is_not_two_fists_bumping` |
+| 1-1 | La veta de la mesa de madera, pegada al tablero, parpadeaba | `Fronts.plankTop`: a 3,5 mm; `check_sets` («dos suelos a la misma altura») |
+| 1-1 | «pwxhome»: su madre abrazaba hacia el lado donde no había nadie | `pair` corregido; `test_nobody_hugs_the_empty_side` |
+| 1-1 | El cuerpo de quien miraba a cámara, un centímetro más allá según en qué trozo del vídeo empezara la máquina | `plano.userData.place`; `test_the_memory_of_the_arms_depends_on_the_shot_and_not_on_the_machine` |
+| 1-1 | El móvil que Earl le enseñaba a la doctora, de canto y apuntándole | `SHOWN`; `test_the_phone_you_show_faces_the_viewer` |
+| 1-1 | En coches y autobuses, 60 de los 75 que salen eran una cabeza redonda posada en el salpicadero o en la ventanilla | `Footing.shoulders`; `test_who_rides_shows_his_shoulders` |
+| 1-1 | Al que se encogía bajo el techo se le encogía también lo que saltaba con el autobús, y la altura se la borraba su actuación | el tamaño, en su grupo; la altura, en uno intermedio (`Footing.resize`) |
+| 1-1 | Sentados en el sofá o en el banco de la furgoneta con las piernas tiesas y las suelas en la cámara: tomaban el propio cojín por un reposapiés | `SitFit.sitOn` (`rim`); `test_who_sits_far_back_comes_to_the_edge` |
+| 1-1 | La manta de las piernas, una cúpula con dos óvalos negros, y contaba como asiento | `blanket` sobre alguien es `lapBlanket` y lleva `lap`; `test_a_blanket_on_the_lap_is_not_the_seat` |

@@ -1294,3 +1294,24 @@ Salido de mirar cuatro vídeos plano a plano: en uno de cada cuatro había un r�
 - **Techo oscuro en sala oscura**: en un sitio puesto a mano, sin `ceil`, lo pone la sala según su pared. Solo se escribe `ceil` cuando se quiere otro.
 - **Humo, vapor y polvo, con `puff`; el fuego, con `flameGeo`** (`FxShapes.ts`). Ninguna bola suelta.
 - **Una sala de mandos lleva cada cosa en su sitio** (`Pieces36.rocketSeat` de ejemplo): plancha con remaches, pantalla con algo dentro, reloj de aguja, botones en fila y palancas. Bolas de colores repartidas por la pared no son mandos.
+
+## 60. Repaso de las piezas que más salen: asientos, ventanas, agua y manos (31-12-2026, mirados 223 sitios que cubren 358 piezas, los 114 con alguien sin piernas y 84 de los principales; automático en los dos canales)
+- **En un banco, sentado en el banco** (`Footing.onBenches`): a quien está encima de un `van_bench` se le devuelven las piernas y se le sienta, aunque el sitio diga `"legs": false`. `"legs": false` es solo para quien va detrás o dentro de algo que lo tapa (mostrador, cama, coche); no deja óvalo de sombra en el suelo. De espaldas a la cámara, nunca sin piernas y hundido: de pie, de rodillas o sentado en el suelo (`pose: "sit"`, `y: -0.32`).
+- **Una mesa, un mantel** (`Footing.oneCloth`): `food_spread` encima de una `dine_table` pone solo la comida.
+- **Las ventanas que lleva una pieza enseñan un sitio de verdad** (`Panes.pane`): hora, sitio y reparto. Una ventana de la calle, vista desde fuera, con sus cortinas y algo dentro (`Panes.housePane`). Nunca un rectángulo de un color.
+- **El agua lleva crestas** (`Water.ripples`), no palos blancos; quien cae, corona de gotas (`Panes.waterCrown`); una cascada, una sola lámina con sus hilos.
+- **La mano de primer plano es `BigHand`** en cualquier pieza (`grip`, `back`, `press`, `open`): nunca cápsulas y bolas.
+- **El resplandor no ocupa sitio** (`userData.halo`, `Stage.bulk`): el decorado de detrás se coloca contra el cuerpo de la pieza.
+- **En el cielo no hay farolas**: con `city_under` o `cloud_run`, el decorado de calle no pone nada.
+- **Las siglas, enteras** (`Letters.lowered`): «US MAIL», «TV», «ATM», «WOD». Una sigla nueva que vaya en cursiva se añade ahí.
+- **Una puerta de luz** se hace con `Panes.doorLight`: rayos hasta el marco, resplandor y luz en el suelo.
+
+## 61. Entre dos, tocándose de verdad (1-1-2027; automático en los dos canales)
+- **Quien abraza, besa, cuchichea, da la mano, choca los cinco, sacude, empuja o da una palmada sabe dónde está el otro** (`Footing.pairUp`): en un plano puesto a mano se le busca solo a quien tiene delante, hacia donde mira y a su alcance (`REACH`). No hace falta escribir `pair` ni `gap`; si se escriben, mandan (`pair`: 1 = lo tiene a la derecha, -1 a la izquierda).
+- **El abrazo rodea**: un brazo por delante y el otro por la espalda, y las dos caras al público. El brazo de la espalda sale siempre por detrás del otro (`torso.userData.rear`, `Clear.rearOf`) y no se adelanta con la hoja de su dueño (`Layers.rearArms`).
+- **Darse la mano es cogerse**: la derecha de cada uno, palma con palma y el pulgar por encima; ni los nudillos chocando ni cuatro manos en medio (`Gestures.DUO.handshake`).
+- **El móvil o la tarjeta que se le enseña a otro van de cara al público** (`SHOWN`).
+- **La cámara puesta a mano se mira en su instante** (`userData.place`): lo que dependa de ella no puede depender de por qué fotograma empezó la máquina.
+- **En un coche, con hombros** (`Footing.shoulders`): a quien va en un vehículo se le ve el cuello de la camisa; sube solo y, si no cabe bajo el techo, encogen algo todos los de dentro (hasta 0,84). Nunca una cabeza posada en el salpicadero.
+- **Sentado al borde** (`SitFit`): quien está muy atrás en un sofá o un banco se echa hasta el canto y dobla las piernas, con los pies en el suelo. Las piernas estiradas son solo para el suelo, un reposapiés de verdad, un sillón con reposapiés o un asiento muy hondo, y nunca atraviesan lo que tienen delante.
+- **Una manta en las piernas** (`blanket` o `lap_blanket` junto a alguien sentado) cae con sus pliegues y sus flecos, y deja ver los pies.

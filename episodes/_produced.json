@@ -3269,7 +3269,13 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-31T20:30:00.000Z",
-        "publish_run": 52548824462
+        "publish_run": 52548824462,
+        "status_check": {
+          "instagram": "scheduled",
+          "tiktok": "scheduled",
+          "youtube": "scheduled"
+        },
+        "confirm_tries": 1
       },
       "note": "Producción automática (GitHub) 21:30. QA superado (48.0 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     },
@@ -3295,7 +3301,16 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-31T17:58:18.000Z",
-        "publish_run": 52556659578
+        "publish_run": 52556659578,
+        "status_check": {
+          "instagram": "scheduled",
+          "tiktok": "scheduled",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "youtube": "https://youtube.com/shorts/wx8CRZ45omE"
+        }
       },
       "note": "Producción automática (GitHub) 19:00. QA superado (66.43 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     },
@@ -3523,7 +3538,7 @@
           "instagram": "scheduled",
           "tiktok": "scheduled"
         },
-        "confirm_tries": 1
+        "confirm_tries": 2
       },
       "note": "Producción automática (GitHub) 14:00. QA superado (56.9 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
@@ -3553,7 +3568,7 @@
         "status_check": {
           "instagram": "scheduled"
         },
-        "confirm_tries": 1
+        "confirm_tries": 2
       },
       "note": "Producción automática (GitHub) 16:00. QA superado (48.9 s, -14.1 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
@@ -3579,7 +3594,11 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-31T16:57:21.000Z",
-        "publish_run": 52729742218
+        "publish_run": 52729742218,
+        "status_check": {
+          "instagram": "scheduled"
+        },
+        "confirm_tries": 1
       },
       "note": "Producción automática (GitHub) 18:00. QA superado (53.23 s, -14.2 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
@@ -3607,7 +3626,16 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-31T20:27:49.000Z",
-        "publish_run": 52731013760
+        "publish_run": 52731013760,
+        "status_check": {
+          "instagram": "scheduled",
+          "tiktok": "scheduled",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "youtube": "https://youtube.com/shorts/luxA104RbP0"
+        }
       },
       "note": "Producción automática (GitHub) 21:30. QA superado (56.83 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     },
@@ -3719,7 +3747,7 @@
       "id": "2026-12-31-ride-home-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52908710076,
       "render": {
         "qa": "passed",
@@ -3735,7 +3763,14 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-31T16:58:00.000Z",
-        "publish_run": 52908710076
+        "publish_run": 52908710076,
+        "status_check": {
+          "instagram": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhnY1vrg1lU/"
+        }
       },
       "note": "Producción automática (GitHub) 18:00. QA superado (53.47 s, -14.0 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
@@ -3814,7 +3849,7 @@
       "id": "2026-12-31-worst-moments-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52928738238,
       "render": {
         "qa": "passed",
@@ -3832,7 +3867,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-31T17:57:44.000Z",
-        "publish_run": 52928738238
+        "publish_run": 52928738238,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dhnfq8jy1WU/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7725528978559159585",
+          "youtube": "https://youtube.com/shorts/Kjoh8LPhoiI"
+        }
       },
       "note": "Producción automática (GitHub) 19:00. QA superado (66.17 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     },
@@ -3840,7 +3886,7 @@
       "id": "2026-12-31-twelve-grapes-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 52929826188,
       "render": {
         "qa": "passed",
@@ -3858,7 +3904,18 @@
         ],
         "youtube_via": "direct",
         "due_at": "2026-12-31T20:27:25.000Z",
-        "publish_run": 52929826188
+        "publish_run": 52929826188,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "direct"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhnxWephRWc/",
+          "tiktok": "https://tiktok.com/@mayday.atlas/video/7725567562615967009",
+          "youtube": "https://youtube.com/shorts/ZT-RHCYbnBY"
+        }
       },
       "note": "Producción automática (GitHub) 21:30. QA superado (64.33 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     },
