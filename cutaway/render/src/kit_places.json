@@ -312821,6 +312821,3898 @@
      }
     ]
    ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6a34",
+   "floor": "#2f6a34",
+   "sky": [
+    "#10173e",
+    "#34407a"
+   ],
+   "horizon": "#34407a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzaa",
+   "desc": "at night Gary pulls the white fence across the yard on tiptoe; Earl waves at the camera in his pajamas and sees nothing, in the back yard of a house in the suburbs at night, crickets",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": [
+       [
+        0,
+        -0.75
+       ],
+       [
+        0.5,
+        -0.55
+       ],
+       [
+        1.0,
+        -0.35
+       ],
+       [
+        1.6,
+        -0.15
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.15,
+     0.15,
+     0.6,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "pull",
+        "mood": "smug"
+       },
+       {
+        "t": 0.02,
+        "pose": "pull",
+        "mood": "smug",
+        "to": [
+         -0.62,
+         0.15
+        ],
+        "T": 1.6
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.72,
+     0.55,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy"
+       }
+      ],
+      "pj": "#7fa0d8",
+      "hat": "nightcap"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 5.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.04
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6a34",
+   "floor": "#2f6a34",
+   "sky": [
+    "#10173e",
+    "#34407a"
+   ],
+   "horizon": "#34407a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzab",
+   "desc": "close-up: the foot of the fence post jumps along a yellow ruler from zero to six, in the back yard of a house in the suburbs at night, crickets",
+   "props": [
+    [
+     "inch_shift",
+     0,
+     0,
+     0,
+     {
+      "at": "m0-.1"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 0.75,
+      "pitch": 0.1,
+      "d": 3.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6a34",
+   "floor": "#2f6a34",
+   "sky": [
+    "#10173e",
+    "#34407a"
+   ],
+   "horizon": "#34407a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzac",
+   "desc": "the whole fence takes one more step into Earl's side; Gary looks at the camera and smiles, in the back yard of a house in the suburbs at night, crickets",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": [
+       [
+        "m0-.3",
+        -0.2
+       ],
+       [
+        "m0+.1",
+        0.25
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     0.25,
+     0.3,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "shove",
+        "mood": "smug"
+       },
+       {
+        "t": "m0+.15",
+        "pose": "thumbs_up",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzad",
+   "desc": "in the morning Earl drinks coffee; the fence touches his elbow and he doesn't look, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": 0.12
+     }
+    ],
+    [
+     "actor",
+     0.72,
+     0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "drink",
+        "mood": "happy",
+        "prop": "coffee"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.14
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzae",
+   "desc": "he sees it: his garden gnome is on the other side of the fence, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": 0.3
+     }
+    ],
+    [
+     "gnome",
+     -0.6,
+     0.45,
+     0,
+     {
+      "s": 1.0
+     }
+    ],
+    [
+     "actor",
+     1.0,
+     0.0,
+     -0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "confused"
+       },
+       {
+        "t": "m0",
+        "pose": "point",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzaf",
+   "desc": "close-up: Gary leans on the fence with a perfect smile, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": 0.55
+     }
+    ],
+    [
+     "actor",
+     -0.05,
+     -0.1,
+     0.15,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.9,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.51
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzag",
+   "desc": "the fence jumps past the bird bath; the blue bird looks at Earl, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": [
+       [
+        "m0-.35",
+        0.2
+       ],
+       [
+        "m0+.05",
+        0.75
+       ]
+      ],
+      "bath": [
+       0.35,
+       -0.35
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.25,
+     0.2,
+     -0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 5.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.68
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzah",
+   "desc": "the fence jumps past the apple tree too, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": [
+       [
+        "m0-.35",
+        0.2
+       ],
+       [
+        "m0+.05",
+        1.0
+       ]
+      ],
+      "tree": [
+       0.15,
+       -1.5
+      ]
+     }
+    ],
+    [
+     "actor",
+     1.45,
+     0.3,
+     -0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cover",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.7,
+      "pitch": 0.04,
+      "d": 6.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.58
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzai",
+   "desc": "Gary under the apple tree: he waves with an apple in his hand, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": 1.3,
+      "tree": [
+       -0.6,
+       -2.0
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "wave",
+        "mood": "happy",
+        "prop": "apple"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.14
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzaj",
+   "desc": "close-up: Gary takes a big bite of the apple and looks at the camera, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": 1.3
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "smug",
+        "prop": "apple"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.45,
+      "pitch": 0.04,
+      "d": 3.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.33
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6a34",
+   "floor": "#2f6a34",
+   "sky": [
+    "#10173e",
+    "#34407a"
+   ],
+   "horizon": "#34407a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzak",
+   "desc": "the moon; Earl goes out on tiptoe in his pajamas with a flashlight, in the back yard of a house in the suburbs at night, crickets",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": 0.9
+     }
+    ],
+    [
+     "actor",
+     -0.65,
+     -0.1,
+     0.8,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "sneak",
+        "mood": "angry",
+        "prop": "flashlight"
+       },
+       {
+        "t": 0.02,
+        "pose": "sneak",
+        "mood": "angry",
+        "prop": "flashlight",
+        "to": [
+         0.25,
+         -0.1
+        ],
+        "T": 1.8
+       }
+      ],
+      "prop": "flashlight",
+      "pj": "#7fa0d8",
+      "hat": "nightcap"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6a34",
+   "floor": "#2f6a34",
+   "sky": [
+    "#10173e",
+    "#34407a"
+   ],
+   "horizon": "#34407a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzal",
+   "desc": "he hugs the first post and pulls it out of the ground with both hands, in the back yard of a house in the suburbs at night, crickets",
+   "props": [
+    [
+     "post_pull",
+     0.15,
+     0,
+     0,
+     {
+      "up": [
+       [
+        "m0-.3",
+        0
+       ],
+       [
+        "m0+.2",
+        0.55
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.5,
+     0.1,
+     0.7,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "pull",
+        "mood": "angry"
+       }
+      ],
+      "pj": "#7fa0d8",
+      "hat": "nightcap"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.14
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6a34",
+   "floor": "#2f6a34",
+   "sky": [
+    "#10173e",
+    "#34407a"
+   ],
+   "horizon": "#34407a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzam",
+   "desc": "close-up of the black hole in the ground; it shakes: GRRRRR, in the back yard of a house in the suburbs at night, crickets",
+   "props": [
+    [
+     "growl_hole",
+     0,
+     0,
+     0,
+     {
+      "growl": [
+       "m0-.1"
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 0.7,
+      "pitch": 0.12,
+      "d": 3.7,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6a34",
+   "floor": "#2f6a34",
+   "sky": [
+    "#10173e",
+    "#34407a"
+   ],
+   "horizon": "#34407a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzan",
+   "desc": "Earl bends over the hole with his flashlight, in the back yard of a house in the suburbs at night, crickets",
+   "props": [
+    [
+     "growl_hole",
+     0.35,
+     0.2,
+     0,
+     {
+      "s": 0.8
+     }
+    ],
+    [
+     "actor",
+     -0.35,
+     -0.1,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "inspect",
+        "mood": "scared"
+       }
+      ],
+      "pj": "#7fa0d8",
+      "hat": "nightcap"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.78
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6a34",
+   "floor": "#2f6a34",
+   "sky": [
+    "#10173e",
+    "#34407a"
+   ],
+   "horizon": "#34407a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzao",
+   "desc": "the hole burps a green cloud right in his face, in the back yard of a house in the suburbs at night, crickets",
+   "props": [
+    [
+     "growl_hole",
+     0.35,
+     0.2,
+     0,
+     {
+      "s": 0.8,
+      "burp": "m0-.1"
+     }
+    ],
+    [
+     "actor",
+     -0.4,
+     -0.15,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "inspect",
+        "mood": "scared"
+       },
+       {
+        "t": "m0",
+        "pose": "recoil",
+        "mood": "disgust"
+       }
+      ],
+      "pj": "#7fa0d8",
+      "hat": "nightcap"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.04,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.96
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6a34",
+   "floor": "#2f6a34",
+   "sky": [
+    "#10173e",
+    "#34407a"
+   ],
+   "horizon": "#34407a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzap",
+   "desc": "he puts the gnome on top of the hole, very carefully, in the back yard of a house in the suburbs at night, crickets",
+   "props": [
+    [
+     "growl_hole",
+     0.3,
+     0.2,
+     0,
+     {
+      "s": 0.7
+     }
+    ],
+    [
+     "gnome",
+     0.3,
+     0.24,
+     0,
+     {
+      "y": 0.1,
+      "s": 1.15
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     0.0,
+     0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "pat",
+        "mood": "scared"
+       }
+      ],
+      "pj": "#7fa0d8",
+      "hat": "nightcap"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 4.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.78
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6a34",
+   "floor": "#2f6a34",
+   "sky": [
+    "#10173e",
+    "#34407a"
+   ],
+   "horizon": "#34407a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzaq",
+   "desc": "he walks backwards with his hands up; the gnome trembles, in the back yard of a house in the suburbs at night, crickets",
+   "props": [
+    [
+     "growl_hole",
+     0.55,
+     0.3,
+     0,
+     {
+      "s": 0.7
+     }
+    ],
+    [
+     "gnome",
+     0.55,
+     0.34,
+     0,
+     {
+      "y": 0.1,
+      "s": 1.15
+     }
+    ],
+    [
+     "actor",
+     -0.15,
+     -0.3,
+     0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "scared"
+       },
+       {
+        "t": 0.02,
+        "pose": "sneak",
+        "mood": "scared",
+        "to": [
+         -0.85,
+         -0.9
+        ],
+        "T": 2.0
+       }
+      ],
+      "pj": "#7fa0d8",
+      "hat": "nightcap"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.3,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzar",
+   "desc": "in the sun Earl opens his arms, very generous; Gary looks at him with one eyebrow up, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": 0.0
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     -0.1,
+     0.4,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.7,
+     0.05,
+     -0.35,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "happy",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.32
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzas",
+   "desc": "the whole fence flies to the other end of the yard; Gary jumps for joy, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": [
+       [
+        "m0-.2",
+        0.0
+       ],
+       [
+        "m0+.3",
+        2.6
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.45,
+     -0.1,
+     0.3,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "shock"
+       },
+       {
+        "t": "m0",
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.65,
+     0.1,
+     -0.3,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "nod",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.86
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzat",
+   "desc": "close-up of a contract: THE WHOLE YARD IS GARY'S; the signature writes itself, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "yard_paper",
+     0,
+     0,
+     0,
+     {
+      "sign": "m0-.1"
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.0,
+      "d": 3.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.1
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8a6a4a",
+   "floor": "#8a6a4a",
+   "sky": [
+    "#10173e",
+    "#34407a"
+   ],
+   "horizon": "#34407a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzau",
+   "desc": "Earl sits in his bed by the window; outside his gnome goes up on a jet of water, in a bedroom at night, quiet",
+   "props": [
+    [
+     "yard_window",
+     0,
+     -0.3,
+     0,
+     {}
+    ],
+    [
+     "gnome",
+     0,
+     -2.2,
+     0,
+     {
+      "y": -0.4,
+      "s": 1.25,
+      "jet": [
+       [
+        "m0-.1",
+        0.1
+       ],
+       [
+        "m0+.9",
+        2.4
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.15,
+     0.35,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "bored"
+       },
+       {
+        "t": "m0+.25",
+        "pose": "look",
+        "mood": "shock"
+       }
+      ],
+      "pj": "#7fa0d8",
+      "hat": "nightcap"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.6,
+      "pitch": 0.04,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.32
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#8a6a4a",
+   "floor": "#8a6a4a",
+   "sky": [
+    "#10173e",
+    "#34407a"
+   ],
+   "horizon": "#34407a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzav",
+   "desc": "close-up of the window: the gnome goes up and up with water under it, in a bedroom at night, quiet",
+   "props": [
+    [
+     "yard_window",
+     0,
+     -0.3,
+     0,
+     {}
+    ],
+    [
+     "gnome",
+     0,
+     -2.0,
+     0,
+     {
+      "y": -0.4,
+      "s": 1.5,
+      "jet": [
+       [
+        0,
+        0.9
+       ],
+       [
+        1.1,
+        2.6
+       ]
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.3,
+     0,
+     {
+      "focus": true,
+      "y": 1.75,
+      "pitch": 0.0,
+      "d": 3.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzaw",
+   "desc": "Gary drops a folding chair on the hole and wipes his hands, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": 2.8
+     }
+    ],
+    [
+     "jet_lift",
+     0.2,
+     0.1,
+     0,
+     {
+      "of": "chair",
+      "jet": 0,
+      "shake": 1
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     0,
+     0.5,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.32
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzax",
+   "desc": "the chair flies away on a jet of water, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": 2.8
+     }
+    ],
+    [
+     "jet_lift",
+     0.2,
+     0.1,
+     0,
+     {
+      "of": "chair",
+      "jet": [
+       [
+        "m0-.35",
+        0
+       ],
+       [
+        "m0+.25",
+        2.5
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.8,
+     0,
+     0.5,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "shock"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.9,
+      "pitch": 0.04,
+      "d": 6.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.76
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzay",
+   "desc": "now he puts his big red grill on it, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": 2.8
+     }
+    ],
+    [
+     "jet_lift",
+     0.2,
+     0.1,
+     0,
+     {
+      "of": "grill",
+      "jet": 0,
+      "shake": 1
+     }
+    ],
+    [
+     "actor",
+     -0.75,
+     0,
+     0.5,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "thumbs_up",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.35,
+      "pitch": 0.04,
+      "d": 4.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.32
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzaz",
+   "desc": "the grill flies away too, spinning, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": 2.8
+     }
+    ],
+    [
+     "jet_lift",
+     0.2,
+     0.1,
+     0,
+     {
+      "of": "grill",
+      "jet": [
+       [
+        "m0-.35",
+        0
+       ],
+       [
+        "m0+.25",
+        2.6
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.8,
+     0,
+     0.5,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "facepalm",
+        "mood": "angry"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.9,
+      "pitch": 0.04,
+      "d": 6.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.76
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzba",
+   "desc": "a big wooden hot tub falls on the hole with a thud, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": 2.8
+     }
+    ],
+    [
+     "wood_tub",
+     0.1,
+     -0.1,
+     0,
+     {
+      "jet": 0,
+      "go": [
+       0,
+       -3.4,
+       0,
+       0.3,
+       "m0-.35"
+      ],
+      "y": 3.4
+     }
+    ],
+    [
+     "land_dust",
+     0.1,
+     0.3,
+     0,
+     {
+      "at": "m0"
+     }
+    ],
+    [
+     "actor",
+     -1.05,
+     0.2,
+     0.5,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cross_arms",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 5.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.86
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzbb",
+   "desc": "close-up: Gary slaps the side of the tub, very sure, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": 2.8
+     }
+    ],
+    [
+     "wood_tub",
+     0.35,
+     -0.25,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     -0.65,
+     0.15,
+     0.5,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "pat",
+        "mood": "smug"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.96
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzbc",
+   "desc": "Gary sits in the bubbles with sunglasses and a drink, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": 2.8
+     }
+    ],
+    [
+     "wood_tub",
+     0,
+     -0.1,
+     0,
+     {}
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "drink",
+        "mood": "smug",
+        "prop": "cocktail"
+       }
+      ],
+      "y": 0.14,
+      "legs": false,
+      "boxed": 1,
+      "hat": "sunglasses"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.04,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.96
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzbd",
+   "desc": "the water under the tub starts to bubble; he looks down, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": 2.8
+     }
+    ],
+    [
+     "wood_tub",
+     0,
+     -0.1,
+     0,
+     {
+      "jet": [
+       [
+        0,
+        0
+       ],
+       [
+        "m0",
+        0.12
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0,
+     -0.1,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "look",
+        "mood": "confused",
+        "glance": "down"
+       }
+      ],
+      "y": 0.18,
+      "legs": false,
+      "boxed": 1,
+      "hat": "sunglasses"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.15,
+      "pitch": 0.04,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.6
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzbe",
+   "desc": "the tub goes up into the sky on a huge jet of water with Gary in it; Earl watches with popcorn, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": 2.8
+     }
+    ],
+    [
+     "wood_tub",
+     -0.25,
+     -0.4,
+     0,
+     {
+      "jet": [
+       [
+        "m0-.4",
+        0
+       ],
+       [
+        "m0+.45",
+        3.1
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.25,
+     -0.4,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "confused",
+        "y": 0.14
+       },
+       {
+        "t": "m0-.4",
+        "pose": "hands_up",
+        "mood": "shock",
+        "y": 3.24,
+        "T": 0.85
+       }
+      ],
+      "y": 0.14,
+      "legs": false,
+      "boxed": 1
+     }
+    ],
+    [
+     "actor",
+     1.05,
+     0.5,
+     -0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "eat",
+        "mood": "happy",
+        "prop": "popcorn"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 2.4,
+      "pitch": 0.04,
+      "d": 8.2,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 7.38
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6cc04a",
+   "floor": "#6cc04a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzbf",
+   "desc": "high in the sky: the tub on top of the water; the whole neighborhood is tiny below, two hundred feet up in the sky, wind",
+   "props": [
+    [
+     "town_below",
+     0,
+     0,
+     0,
+     {
+      "d": 9.5,
+      "z": -6.1
+     }
+    ],
+    [
+     "cloud_run",
+     0,
+     -4,
+     0,
+     {
+      "y": 3.2,
+      "v": 0.6,
+      "lines": false
+     }
+    ],
+    [
+     "wood_tub",
+     0,
+     0,
+     0,
+     {
+      "float": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "scared"
+       }
+      ],
+      "y": 0.14,
+      "legs": false,
+      "boxed": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.0,
+      "pitch": 0.18,
+      "d": 7.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.4
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#6cc04a",
+   "floor": "#6cc04a",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzbg",
+   "desc": "close-up of Gary in the tub: he screams down with his hands around his mouth, two hundred feet up in the sky, wind",
+   "props": [
+    [
+     "town_below",
+     0,
+     0,
+     0,
+     {
+      "d": 9.5,
+      "z": -6.1
+     }
+    ],
+    [
+     "wood_tub",
+     0,
+     0,
+     0,
+     {
+      "float": 1
+     }
+    ],
+    [
+     "actor",
+     0,
+     0,
+     0,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "scream",
+        "mood": "scared",
+        "talk": true
+       }
+      ],
+      "y": 0.14,
+      "legs": false,
+      "boxed": 1
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.25,
+      "pitch": 0.06,
+      "d": 4.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.7
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzbh",
+   "desc": "Earl from above: tiny on the lawn with a megaphone, very happy, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": 2.8
+     }
+    ],
+    [
+     "actor",
+     0,
+     0.1,
+     0,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hold_up",
+        "mood": "smug",
+        "prop": "megaphone",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 4.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.96
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzbi",
+   "desc": "a long line of neighbors with towels and duck floats, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_sign",
+     1.15,
+     0.25,
+     -0.1,
+     {
+      "text": [
+       "$10",
+       "A RIDE"
+      ],
+      "w": 0.9
+     }
+    ],
+    [
+     "actor",
+     0.35,
+     0.05,
+     0.5,
+     {
+      "who": "folk:3",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.4,
+     -0.05,
+     0.5,
+     {
+      "who": "folk:8",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "clap",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -1.15,
+     0,
+     0.5,
+     {
+      "who": "folk:14",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "raise_hand",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.05,
+     -1.2,
+     0.5,
+     {
+      "who": "folk:6",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.85,
+     -1.25,
+     0.5,
+     {
+      "who": "folk:5",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "cheer",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.5,
+      "pitch": 0.04,
+      "d": 5.8,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 5.22
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzbj",
+   "desc": "Gary counts cash next to the jet of water; a neighbor goes up in the tub and screams for joy, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "wood_tub",
+     0.75,
+     -1.5,
+     0,
+     {
+      "jet": [
+       [
+        0,
+        1.2
+       ],
+       [
+        "m0+.3",
+        2.7
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.75,
+     -1.5,
+     0,
+     {
+      "who": "folk:9",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "hands_up",
+        "mood": "happy",
+        "y": 1.34
+       },
+       {
+        "t": 0.01,
+        "pose": "hands_up",
+        "mood": "happy",
+        "y": 2.84,
+        "T": 1.1
+       }
+      ],
+      "y": 1.34,
+      "legs": false,
+      "boxed": 1
+     }
+    ],
+    [
+     "actor",
+     -0.55,
+     0.15,
+     0.2,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "give",
+        "mood": "smug",
+        "prop": "cash"
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.9,
+      "pitch": 0.04,
+      "d": 7.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 6.3
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzbk",
+   "desc": "Earl asks Gary with a sweet smile; Gary counts his money and doesn't look, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": 2.8
+     }
+    ],
+    [
+     "actor",
+     0.6,
+     -0.1,
+     -0.2,
+     {
+      "who": "gary",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "stand",
+        "mood": "smug",
+        "prop": "cash"
+       }
+      ]
+     }
+    ],
+    [
+     "actor",
+     -0.6,
+     0.05,
+     0.5,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "plead",
+        "mood": "happy",
+        "talk": true
+       }
+      ]
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 4.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.14
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#66c23e",
+   "floor": "#66c23e",
+   "sky": [
+    "#4fa8ee",
+    "#d8f0ff"
+   ],
+   "horizon": "#d8f0ff",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzbl",
+   "desc": "the contract again: THE WHOLE YARD IS GARY'S, signed, in the back yard of a house in the suburbs on a sunny day",
+   "props": [
+    [
+     "yard_paper",
+     0,
+     0,
+     0,
+     {
+      "sign": -9
+     }
+    ],
+    [
+     "plano",
+     0,
+     0,
+     0,
+     {
+      "focus": true,
+      "y": 1.2,
+      "pitch": 0.0,
+      "d": 3.4,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 2.9
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6a34",
+   "floor": "#2f6a34",
+   "sky": [
+    "#10173e",
+    "#34407a"
+   ],
+   "horizon": "#34407a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzbm",
+   "desc": "at night Earl pulls the white fence back on tiptoe in his pajamas, in the back yard of a house in the suburbs at night, crickets",
+   "props": [
+    [
+     "porch_house",
+     -3.6,
+     -9.5,
+     0,
+     {
+      "c": "#8fc0d8",
+      "roof": "#3a5a7a",
+      "door": "#ffffff",
+      "number": 10
+     }
+    ],
+    [
+     "porch_house",
+     3.6,
+     -9.5,
+     0,
+     {
+      "c": "#f2d8a8",
+      "roof": "#8a4a3a",
+      "door": "#3a8a5a",
+      "number": 12
+     }
+    ],
+    [
+     "yard_line",
+     0,
+     0,
+     0,
+     {
+      "fx": [
+       [
+        0,
+        0.9
+       ],
+       [
+        0.5,
+        0.72
+       ],
+       [
+        1.0,
+        0.55
+       ],
+       [
+        1.5,
+        0.4
+       ]
+      ]
+     }
+    ],
+    [
+     "actor",
+     0.25,
+     0.15,
+     -0.6,
+     {
+      "who": "hero",
+      "keep": true,
+      "lead": 0.4,
+      "seq": [
+       {
+        "t": 0,
+        "pose": "pull",
+        "mood": "evil"
+       },
+       {
+        "t": 0.02,
+        "pose": "pull",
+        "mood": "evil",
+        "to": [
+         -0.3,
+         0.15
+        ],
+        "T": 1.5
+       }
+      ],
+      "pj": "#7fa0d8",
+      "hat": "nightcap"
+     }
+    ],
+    [
+     "plano",
+     0,
+     -0.1,
+     0,
+     {
+      "focus": true,
+      "y": 1.4,
+      "pitch": 0.04,
+      "d": 5.0,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 4.5
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "indoor": false,
+   "dress": false,
+   "life": false,
+   "ground": "#2f6a34",
+   "floor": "#2f6a34",
+   "sky": [
+    "#10173e",
+    "#34407a"
+   ],
+   "horizon": "#34407a",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
+   "name": "wzbn",
+   "desc": "close-up: the post jumps along the ruler the other way: six inches, in the back yard of a house in the suburbs at night, crickets",
+   "props": [
+    [
+     "inch_shift",
+     0,
+     0,
+     0,
+     {
+      "at": "m0-.1",
+      "dir": -1
+     }
+    ],
+    [
+     "plano",
+     0,
+     0.1,
+     0,
+     {
+      "focus": true,
+      "y": 0.75,
+      "pitch": 0.1,
+      "d": 3.6,
+      "depth": 90,
+      "via": [
+       [
+        "m0",
+        {
+         "d": 3.2
+        }
+       ]
+      ]
+     }
+    ]
+   ]
   }
  ]
 }

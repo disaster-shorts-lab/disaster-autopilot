@@ -79,6 +79,7 @@ import * as PM38 from "./Pieces38";
 import * as PM39 from "./Pieces39";
 import * as PM42 from "./Pieces42";
 import * as PM43 from "./Pieces43";
+import * as PM44 from "./Pieces44";
 import * as PM41 from "./Pieces41";
 import * as PM40 from "./Pieces40";
 import { buildSeat } from "./Seats";
@@ -2615,6 +2616,20 @@ export const PROPS: Record<string, PropFn> = {
   little_stick(A, k, x, z, ry, o) { PM43.littleStick(k, own(k, x, z, ry, o), o); void A; },
   bike_bell(A, k, x, z, ry, o) { PM43.bikeBell(k, own(k, x, z, ry, o), o); void A; },
   grawlix(A, k, x, z, ry, o) { PM43.grawlix(k, own(k, x, z, ry, o), o); void A; },
+  yard_line(A, k, x, z, ry, o) { PM44.yardLine(k, own(k, x, z, ry, o), o); void A; },
+  inch_shift(A, k, x, z, ry, o) { PM44.inchShift(k, own(k, x, z, ry, o), o); void A; },
+  post_pull(A, k, x, z, ry, o) { PM44.postPull(k, own(k, x, z, ry, o), o); void A; },
+  growl_hole(A, k, x, z, ry, o) { PM44.growlHole(k, own(k, x, z, ry, o), o); void A; },
+  yard_paper(A, k, x, z, ry, o) { PM44.yardPaper(k, own(k, x, z, ry, o), o); void A; },
+  yard_window(A, k, x, z, ry, o) { PM44.yardWindow(k, own(k, x, z, ry, o), o); void A; },
+  jet_lift(A, k, x, z, ry, o) { PM44.jetLift(k, own(k, x, z, ry, o), o); void A; },
+  town_below(A, k, x, z, ry, o) { PM44.townBelow(k, own(k, x, z, ry, o), o); void A; },
+  pie_app(A, k, x, z, ry, o) { PM44.pieApp(k, own(k, x, z, ry, o), o); void A; },
+  star_row(A, k, x, z, ry, o) { PM44.starRow(k, own(k, x, z, ry, o), o); void A; },
+  grave_garden(A, k, x, z, ry, o) { PM44.graveGarden(k, own(k, x, z, ry, o), o); void A; },
+  pie_splat(A, k, x, z, ry, o) { PM44.pieSplat(k, own(k, x, z, ry, o), o); void A; },
+  lasagna_dish(A, k, x, z, ry, o) { PM44.lasagnaDish(k, own(k, x, z, ry, o), o); void A; },
+  big_pie(A, k, x, z, ry, o) { PM44.bigPie(k, own(k, x, z, ry, o), o); void A; },
   hoodie_hall(A, k, x, z, ry, o) { PM35.hoodieHall(k, own(k, x, z, ry, o), o); void A; },
   one_hoodie(A, k, x, z, ry, o) { PM35.oneHoodie(k, own(k, x, z, ry, o), o); void A; },
   peep_hole(A, k, x, z, ry, o) { PM35.peepHole(k, own(k, x, z, ry, o), o); void A; },
