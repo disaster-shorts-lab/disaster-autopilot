@@ -1,0 +1,71 @@
+{
+ "date": "2027-01-01",
+ "trends": [
+  "notre dame football roster",
+  "youtubetv",
+  "truck explosion",
+  "iowa football coach",
+  "sugar bowl",
+  "jesse palmer",
+  "notre dame football coach",
+  "tbs"
+ ],
+ "ideas": [
+  {
+   "title": "What if canceling YouTube TV turned you into a broadcast pirate?",
+   "premise": "Earl tries to cut his $90 streaming bill and accidentally starts running an illegal radio network from his attic.",
+   "cold_open": "Ninety bucks a month?! Absolutely not!",
+   "beats": [
+    "Earl cancels YouTube TV and builds a makeshift antenna out of coat hangers and aluminum foil.",
+    "He accidentally intercepts top-secret government signals and broadcasts local HOA gossip over them.",
+    "Neighborhood boomers start paying Earl in homemade pies to stream 90s sitcom reruns.",
+    "Earl hires three stray cats as TV executives to manage his prime-time broadcast schedule.",
+    "Earl gets raided by the FBI for operating an unlicensed underground disco roller rink."
+   ],
+   "trend": "youtubetv",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "POV: Reality TV rules take over choosing a movie",
+   "premise": "Earl treats picking a movie on the couch like a dramatic television elimination ceremony.",
+   "cold_open": "Gentlemen, this is the final rose...",
+   "beats": [
+    "Earl hands out red roses to streaming apps based on their loading speeds and comedy categories.",
+    "He pulls a bag of microwave popcorn aside for a dramatic private one-on-one conversation about its butter content.",
+    "Uncontrollable rain machine effects start pouring inside the living room as Earl rejects the action genre.",
+    "A handsome, overly white-toothed host archetype appears from the closet to deliver a shocking twist ending.",
+    "Earl ends up competing in the Olympic figure skating finals wearing a Hefty trash bag."
+   ],
+   "trend": "jesse palmer",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "What if your daily routine was run like a college bowl game?",
+   "premise": "Earl's everyday schedule gets taken over by corporate sponsors who constantly reschedule his basic tasks.",
+   "cold_open": "Welcome to the Allstate Tuesday Lunch!",
+   "beats": [
+    "Earl's 12 PM lunch break gets pushed to Thursday at 3 AM by corporate sponsors.",
+    "Taking a bite of his sandwich requires a official referee booth review and a four-quarter clock.",
+    "A oversized corporate mascot tackles Earl whenever he sips iced tea without reciting a brand slogan.",
+    "Earl gets traded to a rival neighbor's dinner table for two future dessert draft picks.",
+    "Earl wins a gold medal in competitive lawn mowing in the middle of Antarctica."
+   ],
+   "trend": "sugar bowl",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "What if fast food workers quit like college football coaches?",
+   "premise": "Earl handles standard low-wage job changes with the explosive drama of a high-stakes college coach switching teams.",
+   "cold_open": "I am fully committed to Wendy's!",
+   "beats": [
+    "Earl holds a 2 AM press conference to announce he is leaving his burger job for the rival sandwich shop down the street.",
+    "He accuses his former fry-cook crew of lacking 'championship grit' in a tearful viral interview.",
+    "Earl poaches three cashier trainees by offering them illegal booster deals paid out in fast-food coupons.",
+    "He gets fired after one shift and accepts an offensive coordinator role at a neighborhood daycare.",
+    "Earl accidentally invents a self-driving unicycle that takes over Silicon Valley."
+   ],
+   "trend": "notre dame football coach",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  }
+ ]
+}
