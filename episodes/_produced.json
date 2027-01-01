@@ -4046,6 +4046,32 @@
         "publish_run": 53112267658
       },
       "note": "Producción automática (GitHub) 00:00. QA superado (80.77 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+    },
+    {
+      "id": "2027-01-03-suntower-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 53189529065,
+      "render": {
+        "qa": "passed",
+        "duration_s": 62.2,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 86.7
+      },
+      "scheduled_at": "2027-01-03T14:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram"
+        ],
+        "youtube_via": null,
+        "due_at": "2027-01-03T12:58:35.000Z",
+        "publish_run": 53189529065
+      },
+      "note": "Producción automática (GitHub) 14:00. QA superado (62.2 s, -14.2 LUFS); redes: instagram ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ],
   "series_pending": []
