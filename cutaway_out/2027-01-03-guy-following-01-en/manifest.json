@@ -1,0 +1,130 @@
+{
+  "episode_id": "2027-01-03-guy-following-01-en",
+  "title": "What If Some Guy Followed You Home Every Single Night?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.983,
+  "duration_s": 80.77,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 7.67
+    },
+    {
+      "id": "s2",
+      "start_s": 7.67,
+      "seconds": 5.63
+    },
+    {
+      "id": "s3",
+      "start_s": 13.3,
+      "seconds": 5.4
+    },
+    {
+      "id": "s4",
+      "start_s": 18.7,
+      "seconds": 7.33
+    },
+    {
+      "id": "s5",
+      "start_s": 26.03,
+      "seconds": 6.07
+    },
+    {
+      "id": "s6",
+      "start_s": 32.1,
+      "seconds": 6.3
+    },
+    {
+      "id": "s7",
+      "start_s": 38.4,
+      "seconds": 7.1
+    },
+    {
+      "id": "s8",
+      "start_s": 45.5,
+      "seconds": 5.1
+    },
+    {
+      "id": "s9",
+      "start_s": 50.6,
+      "seconds": 7.4
+    },
+    {
+      "id": "s10",
+      "start_s": 58.0,
+      "seconds": 2.7
+    },
+    {
+      "id": "s11",
+      "start_s": 60.7,
+      "seconds": 6.37
+    },
+    {
+      "id": "s12",
+      "start_s": 67.07,
+      "seconds": 2.2
+    },
+    {
+      "id": "s13",
+      "start_s": 69.27,
+      "seconds": 6.47
+    },
+    {
+      "id": "s14",
+      "start_s": 75.73,
+      "seconds": 5.03
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 0.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 17 (objetivo <= 12)",
+      "color: negro % 35 (bien: 0–34) de 33.0 a 34.5 s",
+      "color: negro % 35 (bien: 0–34) de 35.0 a 36.0 s",
+      "color: sombras grises de 27.5 a 30.0 s"
+    ],
+    "motion": {
+      "any_moving_pct": 92.4,
+      "local_moving_pct": 91.5,
+      "dead_pct": 7.6,
+      "longest_dead_s": 0.43,
+      "moving_area_pct": 20.0,
+      "composition_change_s": 2.99,
+      "hard_cuts": 17
+    },
+    "color": {
+      "claridad": 44.2,
+      "contraste": 20.6,
+      "negro %": 3.5,
+      "quemado %": 0.9,
+      "color": 30.4,
+      "sombra": 20.1
+    },
+    "duration_s": 80.77,
+    "lufs": -14.0,
+    "size_mb": 59.2,
+    "flashes": [],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 79,
+    "draw_s": 80.8,
+    "keep_s": 0.0
+  },
+  "commit": "0cbd0f763db874c97afb702f794eef0e3fbdbe3d",
+  "audio_sync": {
+    "cuts": 13,
+    "on_beat_pct": 76.9,
+    "median_offset_ms": 67
+  }
+}
