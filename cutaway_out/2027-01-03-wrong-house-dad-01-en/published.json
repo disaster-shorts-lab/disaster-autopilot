@@ -1,0 +1,27 @@
+{
+  "episode_id": "2027-01-03-wrong-house-dad-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b376fd9392b2fb2d39b2e4e",
+      "cover_s": 4.77
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b376fd985d68a419c1d56a5",
+      "cover_s": 4.77
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "ZBnc_ergxh0",
+      "url": "https://youtube.com/shorts/ZBnc_ergxh0",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2027-01-03T20:27:21.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798795222/mayday/episodes/2027-01-03-wrong-house-dad-01-en/8ebc30a4f74dd7811aae.mp4"
+}
