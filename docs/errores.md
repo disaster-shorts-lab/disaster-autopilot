@@ -629,3 +629,29 @@ vídeo por bueno, repasar la lista entera.
 | 1-1 | Al que se encogía bajo el techo se le encogía también lo que saltaba con el autobús, y la altura se la borraba su actuación | el tamaño, en su grupo; la altura, en uno intermedio (`Footing.resize`) |
 | 1-1 | Sentados en el sofá o en el banco de la furgoneta con las piernas tiesas y las suelas en la cámara: tomaban el propio cojín por un reposapiés | `SitFit.sitOn` (`rim`); `test_who_sits_far_back_comes_to_the_edge` |
 | 1-1 | La manta de las piernas, una cúpula con dos óvalos negros, y contaba como asiento | `blanket` sobre alguien es `lapBlanket` y lleva `lap`; `test_a_blanket_on_the_lap_is_not_the_seat` |
+| 1-1 | En los planos puestos a mano, los tumbados eran dos suelas, una nariz y la visera | `Lying.layDown`: atravesados y de cara al público; `test_whoever_lies_down_faces_the_audience` |
+| 1-1 | Quien se caía se ponía de pie y volvía a caer, tieso, al pasar de `fall` a `lie` | Sigue donde cayó (`Spills.spillRest`) y las dos figuras se funden; `test_whoever_falls_stays_on_the_floor` |
+| 1-1 | Lo medido al montar el sitio, antes de colocar a nadie, se reutilizaba al dibujar: un salto de 60 cm | La clave de `play` dice si ya estaba colocado (`userData.lay`); mismo control |
+| 1-1 | Al caerse atravesaba una mesa o le pasaba por la cara a otro | `layDown` elige el lado y se adelanta; `test_he_falls_in_front_of_the_table_not_through_it`, `test_the_fall_does_not_cross_the_face_of_the_other` |
+| 1-1 | El óvalo de sombra se quedaba en los pies de quien estaba tendido: parecía flotar | `Tidy.longShade`; `test_the_shadow_of_whoever_lies_down_is_long` |
+| 1-1 | Tiraba del aire a medio metro del brazo o de los pies del otro | `Tugs.ts` y `Lying.hauled`; `test_pulling_his_arm_holds_his_arm`, `test_pulling_him_by_the_feet_holds_his_ankles` |
+| 1-1 | La correa iba donde estaba la mano en el último fotograma dibujado (y cada pestaña dibuja uno de cada tantos) | Lo que lleva `hold` o `collar` se mueve al final; `test_the_leash_is_where_his_hand_is_now` |
+| 1-1 | Volando detrás de la correa solo se le veía la copa de la gorra | `Framing.chinUp` con el cuerpo inclinado; `test_flying_behind_the_leash_his_face_is_seen` |
+| 1-1 | Al quitar el cartel del parque quedaban dos palos grises en medio | El cartel se funde con sus postes (`placeSign` en `pieceOf`) |
+| 1-1 | Nueve segundos por plano decidiendo el encuadre en una calle de casas | `Rays.ts`: los rayos miran las mallas grandes por bloques |
+| 1-1 | La tele del salón echaba manchas de colores sin línea: el presentador era un «smiley» y el partido, cuatro óvalos | `ShowToons.ts`; `test_every_programme_on_tv_is_drawn_with_its_ink_line` |
+| 1-1 | «REC · CAM 04» de una pantalla encima del «SNEAKS» de la tienda de detrás; el número de la casa asomaba entre las dos líneas del titular | `Words.reads` con `over`; `test_letters_on_letters_cannot_be_read` |
+| 1-1 | «CONFIRM» pegado al canto de abajo de su botón para huir del subtítulo | `Item.high` en `Words.fitWords`; `test_the_word_on_a_button_stays_in_the_middle` |
+| 1-1 | Gary traía la tarta a la altura de los ojos: de él se veía un gorro | `Clutch.faceFree`; `test_what_somebody_carries_never_covers_the_face` |
+| 1-1 | Al ladearse la cámara, las sudaderas de un lado tapaban la H de «HOODIES A-M» | `Stage.turnCamera` mira también los letreros y el cartel va delante de las filas; `test_the_camera_does_not_hide_a_sign_to_get_a_better_angle` |
+| 1-1 | Piezas de bolas y cajas: perezoso, bala de heno (de lado, un rectángulo amarillo), montón y misil de nieve, mesa con vela, recreativa, paquete, atril con el micro en la boca, foco que tapaba lo de detrás | `Pieces37.ts`, `Pieces27.sloth`, `Pieces6.podium`: rehechas |
+| 1-1 | La raya del parabrisas, encima de la cabeza del copiloto: parecía un casco de astronauta | `Sight.glareOn`, con `userData.brillo`; `test_the_windscreen_never_puts_a_helmet_on_anybody` |
+| 1-1 | En un desfile y al saltar de un camión, los pies hundidos en la plataforma: la altura estaba escrita a ojo | `Footing.standOn` con `alto`; `test_whoever_is_up_on_something_stands_on_it` |
+| 1-1 | La palma con que el padre pide el móvil, sobre la boca de Earl; el puño de Earl, sobre el bigote del padre; en los grupos, el brazo levantado de uno tapaba la cara del de detrás (53 sitios) | `Clear.offFace`, mirado desde la cámara; `test_nobodys_hand_covers_somebody_elses_face` |
+| 1-1 | La madre corría con los brazos en alto y la tele flotando delante: el cable que cuelga «tocaba el suelo» y correr no contaba como llevar algo | `Clutch.dangling`, `run` en `CALM`; `test_running_with_something_in_the_arms` |
+| 1-1 | «BEST DAD» detrás de la cortina de la ventana que pone sola el motor, y cortado por el borde al ladearse la cámara: los carteles de `wall_art` no contaban como letreros | `Stage.painted`, `before`; `test_the_room_dresses_itself_without_covering_a_poster` |
+| 1-1 | El neón «NAILS» y la placa «JURY», sin sus letras, eran un tablero blanco y otro amarillo | `Words.boardsFor`; `test_a_sign_without_its_letters_takes_its_board_with_it` |
+| 1-1 | La placa «COUNTY COURT», con el medallón bajo, quedaba detrás del listón del zócalo: se leía media letra | La pieza la pone por delante (`courtWall`) |
+| 1-1 | En el remate, la coleta de la niña tapaba el 3 de «MORTGAGE · 30 YEARS» | El ensayo avisa: `LETREROS TAPADOS`; `test_the_rehearsal_tells_when_somebody_stands_in_front_of_a_sign` |
+| 1-1 | El mismo cuadro del barquito en 105 salones | `WallHand.stock` y ocho cuadros nuevos; `test_every_house_has_its_own_picture_on_the_wall` |
+| 1-1 | Un fleco negro en la pared del juzgado: once banderines en un hueco alto y estrecho | `WALL.flags` según el ancho; `test_a_bunting_in_a_narrow_gap_is_still_a_bunting` |
