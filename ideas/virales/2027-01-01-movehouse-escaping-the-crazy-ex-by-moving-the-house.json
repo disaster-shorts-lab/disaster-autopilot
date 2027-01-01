@@ -1,0 +1,495 @@
+{
+  "url": "https://www.youtube.com/shorts/tYPGSTlFYn4",
+  "slot": "movehouse",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "Escaping the Crazy Ex by Moving the House",
+  "duration_s": 71.0,
+  "why_viral": "Fast-paced escalation of absurd DIY solutions. The 'How-To' format applied to a ridiculous fictional scenario keeps viewers curious. The recurring visual gag of the pink house creates a satisfying, humorous pattern.",
+  "hook": {
+    "first_seconds": "Crazy ex moves in next door, triggering house relocation.",
+    "on_screen_text": "crazy",
+    "technique": "Immediate conflict introduction with high-stakes motivation."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.0,
+      "what": "The ex moves in next door."
+    },
+    {
+      "part": "setup",
+      "t0": 3.0,
+      "t1": 14.4,
+      "what": "Initial attempt to turn house into a truck."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 14.4,
+      "t1": 22.1,
+      "what": "Upgrading to a train engine and driving to a lake."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 22.1,
+      "t1": 31.0,
+      "what": "Ex finds him; he drives the house into the water."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 31.0,
+      "t1": 45.1,
+      "what": "Converting the house into a boat with barrels."
+    },
+    {
+      "part": "escalation 4",
+      "t0": 45.1,
+      "t1": 101.0,
+      "what": "Ex follows via flamingo; he builds a house rocket."
+    },
+    {
+      "part": "payoff",
+      "t0": 101.0,
+      "t1": 111.0,
+      "what": "Landing on the moon, only for the ex to arrive."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 1.8,
+      "shot": "wide",
+      "camera": "glide right",
+      "who": "Man in striped shirt; woman in pink dress.",
+      "where": "Suburban neighborhood",
+      "action": "Woman waves from pink house; man looks worried.",
+      "text": "crazy",
+      "narration": "Your ex moves in next door so you move your house.",
+      "words": 12,
+      "sound": "Pop music",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.8,
+      "t1": 3.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Man in striped shirt.",
+      "where": "Living room",
+      "action": "Man sits in chair looking stressed.",
+      "text": "in",
+      "narration": "Summary of the motivation to leave immediately.",
+      "words": 5,
+      "sound": "Whoosh",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.0,
+      "t1": 5.3,
+      "shot": "wide",
+      "camera": "push in",
+      "who": "Man in striped shirt.",
+      "where": "House exterior",
+      "action": "House structure revealed with steel beams underneath.",
+      "text": "beams",
+      "narration": "Sliding beams under the floor to lift the house.",
+      "words": 9,
+      "sound": "Metal clanging",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.3,
+      "t1": 7.2,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Man in striped shirt.",
+      "where": "Under the house",
+      "action": "Man uses a jack to lift the structure.",
+      "text": "up",
+      "narration": "Jacking up the weight for wheel installation.",
+      "words": 7,
+      "sound": "Ratchet clicks",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 7.2,
+      "t1": 11.4,
+      "shot": "wide",
+      "camera": "pull out",
+      "who": "Man in striped shirt.",
+      "where": "House exterior",
+      "action": "Sixteen truck wheels appear under the house.",
+      "text": "wheels",
+      "narration": "Bolting on truck wheels to carry fifty tons.",
+      "words": 8,
+      "sound": "Pneumatic drill",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 11.4,
+      "t1": 14.4,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Man and woman.",
+      "where": "Front yard",
+      "action": "Lawnmower engine smokes and fails; woman laughs.",
+      "text": "dies",
+      "narration": "Small engine fails to move the heavy load.",
+      "words": 7,
+      "sound": "Engine sputtering",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 14.4,
+      "t1": 16.1,
+      "shot": "medium",
+      "camera": "pull out",
+      "who": "Man in striped shirt.",
+      "where": "Under house",
+      "action": "Large train engine is installed.",
+      "text": "engine",
+      "narration": "Dropping in a massive train engine for power.",
+      "words": 8,
+      "sound": "Industrial thud",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 16.1,
+      "t1": 18.8,
+      "shot": "wide",
+      "camera": "glide left",
+      "who": "Man in striped shirt.",
+      "where": "Living room/Highway",
+      "action": "Man drives house down the highway.",
+      "text": "highway",
+      "narration": "Driving the living room at high speed.",
+      "words": 7,
+      "sound": "Engine roar",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 18.8,
+      "t1": 22.1,
+      "shot": "wide",
+      "camera": "glide left",
+      "who": "Man in striped shirt.",
+      "where": "Lakeside",
+      "action": "House parks in a remote, peaceful area.",
+      "text": "lake",
+      "narration": "Parking by a quiet lake with no neighbors.",
+      "words": 8,
+      "sound": "Tires on gravel",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 22.1,
+      "t1": 23.3,
+      "shot": "close",
+      "camera": "static",
+      "who": "Man in striped shirt.",
+      "where": "Living room",
+      "action": "Man closes eyes to relax.",
+      "text": "neighbors",
+      "narration": "Enjoying the peace and quiet at last.",
+      "words": 7,
+      "sound": "Sigh",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 23.3,
+      "t1": 26.2,
+      "shot": "wide",
+      "camera": "glide right",
+      "who": "Man and woman.",
+      "where": "Lakeside",
+      "action": "Pink house appears next to the yellow one.",
+      "text": "yours",
+      "narration": "The pink house is suddenly back again.",
+      "words": 8,
+      "sound": "Bell chime",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 26.2,
+      "t1": 27.1,
+      "shot": "close",
+      "camera": "shake",
+      "who": "Man in striped shirt.",
+      "where": "Living room",
+      "action": "Man reacts with shock.",
+      "text": "scared",
+      "narration": "Immediate panic upon seeing the ex.",
+      "words": 4,
+      "sound": "Sharp sting",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 27.1,
+      "t1": 30.0,
+      "shot": "wide",
+      "camera": "glide left",
+      "who": "Man in striped shirt.",
+      "where": "Lakeside",
+      "action": "Man drives the house into the water.",
+      "text": "water",
+      "narration": "Driving straight into the lake to escape.",
+      "words": 7,
+      "sound": "Splash",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 30.0,
+      "t1": 33.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Man in striped shirt.",
+      "where": "Flooded house",
+      "action": "Water pours through the door; man uses bucket.",
+      "text": "door",
+      "narration": "Houses make poor boats and start sinking.",
+      "words": 8,
+      "sound": "Gurgling",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 33.5,
+      "t1": 38.9,
+      "shot": "wide",
+      "camera": "push in",
+      "who": "Man in striped shirt.",
+      "where": "Lakeside water",
+      "action": "300 barrels attached underneath; house floats.",
+      "text": "barrels",
+      "narration": "Using empty barrels to gain buoyancy.",
+      "words": 8,
+      "sound": "Hollow clunks",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 38.9,
+      "t1": 41.2,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Man in striped shirt.",
+      "where": "House deck",
+      "action": "Man stands proudly on the floating house.",
+      "text": "follow",
+      "narration": "Believing no one can follow him now.",
+      "words": 8,
+      "sound": "Water lapping",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 41.2,
+      "t1": 45.1,
+      "shot": "wide",
+      "camera": "glide left",
+      "who": "Woman in pink house.",
+      "where": "Lake",
+      "action": "Pink house floats by on a giant flamingo.",
+      "text": "flamingo",
+      "narration": "Ex arrives on a giant pink flamingo.",
+      "words": 8,
+      "sound": "Cute jingle",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 45.1,
+      "t1": 47.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Man in striped shirt.",
+      "where": "Living room",
+      "action": "Man points upward in determination.",
+      "text": "up",
+      "narration": "Deciding that the only way left is up.",
+      "words": 9,
+      "sound": "Synth swell",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 47.5,
+      "t1": 51.3,
+      "shot": "wide",
+      "camera": "pull out",
+      "who": "Man in striped shirt.",
+      "where": "Floating house",
+      "action": "Four rockets are bolted to the house corners.",
+      "text": "rocket",
+      "narration": "Bolting rockets to every corner of the house.",
+      "words": 9,
+      "sound": "Wrench turns",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 51.3,
+      "t1": 54.8,
+      "shot": "medium",
+      "camera": "tilt",
+      "who": "Man in striped shirt.",
+      "where": "Kitchen",
+      "action": "One rocket fires early; house tilts sideways.",
+      "text": "sideways",
+      "narration": "One rocket fires early, causing a tilt.",
+      "words": 8,
+      "sound": "Rocket hiss",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 54.8,
+      "t1": 58.4,
+      "shot": "close",
+      "camera": "glide right",
+      "who": "Man in striped shirt.",
+      "where": "Living room",
+      "action": "Man installs a computer to level the house.",
+      "text": "level",
+      "narration": "Using a computer to balance the thrust.",
+      "words": 8,
+      "sound": "Digital beeps",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 58.4,
+      "t1": 60.8,
+      "shot": "close",
+      "camera": "static",
+      "who": "Man's hand.",
+      "where": "Control panel",
+      "action": "Man hits the launch button after countdown.",
+      "text": "GO!",
+      "narration": "Final countdown to leave the planet.",
+      "words": 6,
+      "sound": "Alarm buzzer",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 60.8,
+      "t1": 62.8,
+      "shot": "aerial",
+      "camera": "pull out",
+      "who": "Yellow house.",
+      "where": "Outer space",
+      "action": "House exits Earth's atmosphere.",
+      "text": "planet",
+      "narration": "The house blasts off into space.",
+      "words": 6,
+      "sound": "Jet engine",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 62.8,
+      "t1": 64.4,
+      "shot": "wide",
+      "camera": "push in",
+      "who": "Man in striped shirt.",
+      "where": "The Moon",
+      "action": "House lands on the lunar surface.",
+      "text": "moon",
+      "narration": "Landing on the moon for total isolation.",
+      "words": 7,
+      "sound": "Low rumble",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 64.4,
+      "t1": 66.4,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Man in striped shirt.",
+      "where": "Living room",
+      "action": "Man puts on a space helmet and relaxes.",
+      "text": "relax",
+      "narration": "Finally feeling safe in the silence.",
+      "words": 7,
+      "sound": "Hiss of air",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 66.4,
+      "t1": 71.0,
+      "shot": "wide",
+      "camera": "glide right",
+      "who": "Man and woman.",
+      "where": "The Moon",
+      "action": "Pink house rocket lands nearby; woman waves.",
+      "text": "ex",
+      "narration": "The ex arrives on the moon too.",
+      "words": 8,
+      "sound": "Triumphant horn",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 3.8,
+    "cuts": 26,
+    "avg_shot_s": 2.7,
+    "longest_shot_s": 5.4,
+    "camera_never_still": true,
+    "captions": "Center-aligned, 1-2 words per shot, vibrant colors mirroring house aesthetics.",
+    "voice": "High-energy, fast-paced male narrator; clear and informative tone.",
+    "music": "Driving electronic track with synced sound effects for every action."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Curly-haired man in red-striped shirt and blue shorts.",
+      "acting": "Anxious, industrious, ultimately defeated by the persistent ex."
+    },
+    {
+      "role": "mocker",
+      "look": "Blonde woman in a pink dress.",
+      "acting": "Cheerful waving, constantly following the hero's location."
+    }
+  ],
+  "locations": [
+    "Suburban street",
+    "Highway",
+    "Lakeside",
+    "Flooded interior",
+    "Outer space",
+    "Moon surface"
+  ],
+  "props_and_gags": [
+    "Cutaway house",
+    "Steel beams",
+    "Sixteen truck wheels",
+    "Train engine",
+    "Floating barrels",
+    "Giant flamingo floatie",
+    "Corner rockets",
+    "Space helmet"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Cutaway yellow house interior/exterior",
+      "Pink house facade",
+      "Lunar landscape"
+    ],
+    "secondary_characters": [
+      "Persistent ex-girlfriend character"
+    ],
+    "props": [
+      "Vehicle components",
+      "Floating barrels",
+      "Space gear"
+    ],
+    "effects": [
+      "Rocket fire",
+      "Water flooding",
+      "Atmospheric transition"
+    ]
+  },
+  "recipe": [
+    "Introduce a relatable social conflict instantly.",
+    "Use a cutaway 3D house model for visual clarity.",
+    "Narrate in a 'how-to' style with high energy.",
+    "Escalate absurdity in every scene transition.",
+    "Keep the camera moving constantly (glide/push/pull).",
+    "Sync mechanical sound effects with construction steps.",
+    "Include a recurring visual antagonist (the pink house).",
+    "Keep captions to high-impact single words.",
+    "End with an ultimate escalation that fails to solve the problem.",
+    "Maintain a bright, saturated color palette."
+  ]
+}

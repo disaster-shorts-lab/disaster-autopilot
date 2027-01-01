@@ -1,0 +1,233 @@
+{
+  "url": "https://www.youtube.com/shorts/T-3oEJvHZNs",
+  "slot": "lambo",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "Your Crazy Ex vs. Hidden Lamborghini",
+  "duration_s": 40.0,
+  "why_viral": "Relatable high-stakes conflict keeps viewers hooked. Rapid visual progression of the underground base offers satisfaction. Twist ending resolves tension with a humorous payoff.",
+  "hook": {
+    "first_seconds": "Angry blond character runs down street swinging a bat.",
+    "on_screen_text": "crazy",
+    "technique": "Immediate conflict and threat introduction."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 2.4,
+      "what": "The threat arrives."
+    },
+    {
+      "part": "setup",
+      "t0": 2.4,
+      "t1": 5.2,
+      "what": "Initial solution hiding car."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 5.2,
+      "t1": 12.7,
+      "what": "Hiding the hole from the ex."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 12.7,
+      "t1": 22.3,
+      "what": "Building a luxury underground garage."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 22.3,
+      "t1": 31.5,
+      "what": "Creating the secret race track."
+    },
+    {
+      "part": "payoff",
+      "t0": 31.5,
+      "t1": 39.2,
+      "what": "Final high-speed chase and resolution."
+    },
+    {
+      "part": "loop",
+      "t0": 39.2,
+      "t1": 40.0,
+      "what": "Visual reset for seamless replay."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 2.4,
+      "shot": "wide",
+      "camera": "glide forward",
+      "who": "Angry blond girl with a bat",
+      "where": "Suburban street",
+      "action": "Chasing the viewer",
+      "text": "one word, green, center",
+      "narration": "Your crazy ex wants to smash your car.",
+      "words": 12,
+      "sound": "footsteps",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.4,
+      "t1": 5.2,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Boy in orange supercar",
+      "where": "Modern mansion lawn",
+      "action": "Driving into a hole",
+      "text": "one word, white, center",
+      "narration": "Hide it in a hole in your lawn.",
+      "words": 11,
+      "sound": "digging",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.2,
+      "t1": 12.7,
+      "shot": "wide",
+      "camera": "glide right",
+      "who": "Boy building; girl walking",
+      "where": "Lawn surface",
+      "action": "Covering the hole with grass",
+      "text": "one word, white, center",
+      "narration": "Build a roof and cover it so she passes.",
+      "words": 13,
+      "sound": "construction",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 12.7,
+      "t1": 16.1,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Boy in car",
+      "where": "Flooded hole",
+      "action": "Car floating in rain",
+      "text": "one word, white, center",
+      "narration": "Rain floods the hole making the car float.",
+      "words": 10,
+      "sound": "rain, splashing",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 16.1,
+      "t1": 22.3,
+      "shot": "medium",
+      "camera": "orbit",
+      "who": "Boy building",
+      "where": "Underground garage",
+      "action": "Building luxury garage interior",
+      "text": "one word, white, center",
+      "narration": "Build a secret garage with luxury finishes below.",
+      "words": 10,
+      "sound": "building",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 22.3,
+      "t1": 31.5,
+      "shot": "wide",
+      "camera": "pull out",
+      "who": "Boy in car; girl falling",
+      "where": "Giant underground track",
+      "action": "Revealing track; girl drops in",
+      "text": "one word, white, center",
+      "narration": "Add a neon race track with a loop.",
+      "words": 11,
+      "sound": "engine revving",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 31.5,
+      "t1": 39.2,
+      "shot": "two-shot",
+      "camera": "whip",
+      "who": "Boy driving; girl scared",
+      "where": "Neon race track",
+      "action": "High-speed loop stunt",
+      "text": "one word, white, center",
+      "narration": "Drive fast through loops to scare her off.",
+      "words": 11,
+      "sound": "zooming car",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 39.2,
+      "t1": 40.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Boy and girl",
+      "where": "Lawn",
+      "action": "Girl runs away",
+      "text": "one word, white, center",
+      "narration": "She never wants to see the car again.",
+      "words": 10,
+      "sound": "victory chime",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 2.2,
+    "cuts": 7,
+    "avg_shot_s": 5.0,
+    "longest_shot_s": 9.2,
+    "camera_never_still": true,
+    "captions": "Word-by-word bold text centered on screen.",
+    "voice": "High-energy, fast-paced male narrator.",
+    "music": "Upbeat, rhythmic background track."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Red-capped Roblox boy",
+      "acting": "Calm but resourceful builder."
+    },
+    {
+      "role": "victim",
+      "look": "Blond girl in green shirt",
+      "acting": "Aggressive and erratic movements."
+    }
+  ],
+  "locations": [
+    "Suburban street",
+    "Modern mansion lawn",
+    "Underground secret base"
+  ],
+  "props_and_gags": [
+    "Baseball bat",
+    "Orange Lamborghini",
+    "Luxury garage",
+    "Neon loop track"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Modern house",
+      "Underground dirt pit",
+      "Modular garage assets"
+    ],
+    "secondary_characters": [
+      "Blond female aggressor",
+      "Red-hat male hero"
+    ],
+    "props": [
+      "Baseball bat",
+      "Supercar"
+    ],
+    "effects": [
+      "Building particles",
+      "Rain and flooding simulation"
+    ]
+  },
+  "recipe": [
+    "Start with high-tension conflict.",
+    "Introduce a secret hiding place.",
+    "Use progressive building steps for satisfaction.",
+    "Add environmental setbacks like rain.",
+    "Escalate to extreme secret base features.",
+    "Include a high-action climax stunt.",
+    "Resolve with character fleeing.",
+    "Maintain constant camera motion and rapid cuts."
+  ]
+}

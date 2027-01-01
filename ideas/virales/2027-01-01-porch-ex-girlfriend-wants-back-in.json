@@ -1,0 +1,299 @@
+{
+  "url": "https://www.youtube.com/shorts/8BS0tP1euL8",
+  "slot": "porch",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "Ex-Girlfriend Wants Back In",
+  "duration_s": 75.0,
+  "why_viral": "Relatable toxic relationship drama escalated with absurd comedy. Rapid-fire visual gags keep interest high. Satisfying revenge twist ending.",
+  "hook": {
+    "first_seconds": "Woman rings doorbell seen through a peephole.",
+    "on_screen_text": "DOING DING DING DONG DONG",
+    "technique": "Intrusive POV perspective"
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 2.4,
+      "what": "Woman begs for entry via peephole."
+    },
+    {
+      "part": "setup",
+      "t0": 2.4,
+      "t1": 9.0,
+      "what": "Man rejects ex-girlfriend on his porch."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 9.0,
+      "t1": 23.0,
+      "what": "Man lists her past betrayals and pranks."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 23.0,
+      "t1": 45.0,
+      "what": "Further absurd crimes and humiliations revealed."
+    },
+    {
+      "part": "explanation",
+      "t0": 45.0,
+      "t1": 59.0,
+      "what": "Woman reveals motive: man's lottery win."
+    },
+    {
+      "part": "payoff",
+      "t0": 59.0,
+      "t1": 70.0,
+      "what": "Man rejects her and visits her family."
+    },
+    {
+      "part": "loop",
+      "t0": 70.0,
+      "t1": 75.0,
+      "what": "Woman asks for money to rub feet."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 2.4,
+      "shot": "pov",
+      "camera": "static",
+      "who": "Smiling blonde woman in peephole.",
+      "where": "Front door",
+      "action": "Ringing doorbell repeatedly.",
+      "text": "Yellow caps, bottom/top center.",
+      "narration": "Man questions her presence on his porch.",
+      "words": 7,
+      "sound": "Doorbell chimes",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.4,
+      "t1": 5.6,
+      "shot": "two-shot",
+      "camera": "static",
+      "who": "Angry man and smiling woman with suitcase.",
+      "where": "Porch",
+      "action": "Woman asks to be let in.",
+      "text": "Top center captions.",
+      "narration": "Woman calls him baby; man is confused.",
+      "words": 4,
+      "sound": "None",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.6,
+      "t1": 8.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Angry man.",
+      "where": "Inside house",
+      "action": "Yelling through the door.",
+      "text": "Center, large yellow text.",
+      "narration": "Explains they broke up eight months ago.",
+      "words": 7,
+      "sound": "Aggressive vocal hit",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 8.5,
+      "t1": 15.0,
+      "shot": "two-shot",
+      "camera": "static",
+      "who": "Man and woman at door.",
+      "where": "Threshold",
+      "action": "Man locks door; demands a reason.",
+      "text": "Floating word captions.",
+      "narration": "She's moving back; he demands one reason.",
+      "words": 10,
+      "sound": "Lock clicking",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 15.0,
+      "t1": 23.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Woman and elderly man; family group.",
+      "where": "Living room and dining room",
+      "action": "Flashback to cheating and posters.",
+      "text": "Header text for scenes.",
+      "narration": "Lists cheating with grandpa and pyramid scheme.",
+      "words": 18,
+      "sound": "Crowd muttering",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 23.0,
+      "t1": 27.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Woman with suitcase.",
+      "where": "Porch",
+      "action": "Shrugging off his complaints.",
+      "text": "Single word center.",
+      "narration": "She claims nobody is perfect.",
+      "words": 3,
+      "sound": "None",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 27.0,
+      "t1": 34.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Man covered in frogs; man in Iceland.",
+      "where": "Kitchen and snowy cabin",
+      "action": "Flashback to frogs and motorcycle shipping.",
+      "text": "Top yellow labels.",
+      "narration": "Lists frogs, Mongolia shipping, and Iceland identity.",
+      "words": 20,
+      "sound": "Frog croaks",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 34.0,
+      "t1": 45.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Man on bus; man at petting zoo.",
+      "where": "City street and farm",
+      "action": "Flashback to public shaming.",
+      "text": "Signage and bus text.",
+      "narration": "Humiliation on buses and petting zoo ban.",
+      "words": 22,
+      "sound": "Children laughing",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 45.0,
+      "t1": 52.0,
+      "shot": "two-shot",
+      "camera": "static",
+      "who": "Man and woman.",
+      "where": "Front door",
+      "action": "Woman celebrates with noisemaker.",
+      "text": "Action text 'TOOT'.",
+      "narration": "She wants to celebrate his scratch-off win.",
+      "words": 12,
+      "sound": "Party horn",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 52.0,
+      "t1": 60.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Nervous woman; confident man.",
+      "where": "Porch",
+      "action": "Man questions her loyalty if broke.",
+      "text": "Yellow dialogue text.",
+      "narration": "Asks if she'd stay if he were broke.",
+      "words": 14,
+      "sound": "None",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 60.0,
+      "t1": 70.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Woman, Man, Mom, Sister.",
+      "where": "Porch and interior",
+      "action": "Man slams door; visits her family.",
+      "text": "Winner sticker text.",
+      "narration": "Rejects her and pays family for foot-rubs.",
+      "words": 15,
+      "sound": "Door slam",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 70.0,
+      "t1": 75.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Crying woman.",
+      "where": "Porch",
+      "action": "Asks for money for a foot-rub.",
+      "text": "Center text.",
+      "narration": "Woman asks for her share of money.",
+      "words": 10,
+      "sound": "Crying sounds",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 3.8,
+    "cuts": 12,
+    "avg_shot_s": 6.2,
+    "longest_shot_s": 11.0,
+    "camera_never_still": false,
+    "captions": "Dynamic yellow text, center-aligned, following dialogue pace.",
+    "voice": "High-energy, fast-paced, expressive cartoon voices.",
+    "music": "No music; focused on dialogue and punchy sound effects."
+  },
+  "characters": [
+    {
+      "role": "victim",
+      "look": "Spiky-haired man in maroon shirt.",
+      "acting": "Angry, dismissive, then triumphantly petty."
+    },
+    {
+      "role": "hero",
+      "look": "Blonde woman in teal shirt with suitcase.",
+      "acting": "Hyper-positive, manipulative, then desperate."
+    }
+  ],
+  "locations": [
+    "Porch",
+    "Kitchen",
+    "Petting Zoo",
+    "Bus Stop",
+    "Living Room"
+  ],
+  "props_and_gags": [
+    "Luggage",
+    "Lotto ticket",
+    "Frogs",
+    "Wanted poster",
+    "Foot-rubbing"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Suburban house exterior",
+      "Generic cartoon kitchen",
+      "Basic living room"
+    ],
+    "secondary_characters": [
+      "Grandpa",
+      "Mother",
+      "Sister",
+      "Anger Mob"
+    ],
+    "props": [
+      "Suitcase",
+      "Winning ticket",
+      "Fake posters",
+      "Party blower"
+    ],
+    "effects": [
+      "Flashback filters",
+      "Cartoon frog assets",
+      "Doorbell sfx"
+    ]
+  },
+  "recipe": [
+    "Open with persistent antagonist at a door.",
+    "Use peephole POV for immediate engagement.",
+    "Rapidly list absurd past conflicts via flashbacks.",
+    "Use exaggerated, non-proportional consequences.",
+    "Shift power with a sudden financial reveal.",
+    "Include a 'what if' loyalty test.",
+    "Subvert expectations with a fake-out door opening.",
+    "End with protagonist befriending antagonist's family.",
+    "Keep dialogue fast and text-heavy.",
+    "Conclude on antagonist's final desperate greed."
+  ]
+}

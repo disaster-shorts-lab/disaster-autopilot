@@ -1,0 +1,313 @@
+{
+  "url": "https://www.youtube.com/shorts/MdOMvlEdGa8",
+  "slot": "drawface",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "Drawn World: Ink vs Pencil",
+  "duration_s": 97.5,
+  "why_viral": "High-concept worldbuilding captures attention fast. Emotional story arc tackles themes of superficiality, parental love, and self-acceptance. Dramatic visual twist during the rain sequence creates a satisfying payoff.",
+  "hook": {
+    "first_seconds": "Hand draws face on paper, blocky baby takes shape instantly.",
+    "on_screen_text": "In this town, you look exactly...",
+    "technique": "Immediate worldbuilding premise visually established."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 4.5,
+      "what": "Establishes rule: Parents draw children's physical appearance on paper."
+    },
+    {
+      "part": "setup",
+      "t0": 4.5,
+      "t1": 16.7,
+      "what": "Explains difference between superficial ink and deep pencil."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 16.7,
+      "t1": 36.6,
+      "what": "Hero introduces his flawed pencil face drawn by mother and school taunts."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 36.6,
+      "t1": 48.8,
+      "what": "Hero steals ink and paints a perfect symmetrical face in mirror."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 48.8,
+      "t1": 58.8,
+      "what": "Hero gets praised on Portrait Day until rain drop hits face."
+    },
+    {
+      "part": "payoff",
+      "t0": 58.8,
+      "t1": 80.0,
+      "what": "Rain dissolves ink faces of rich kids; hero saves rival."
+    },
+    {
+      "part": "loop",
+      "t0": 80.0,
+      "t1": 97.5,
+      "what": "Hero retains permanent pencil identity; discovers mother shares identical smile."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 2.4,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Paper-block baby in crib and drawing hand",
+      "where": "Nursery desk",
+      "action": "Hand draws eye on paper, eye appears on block baby.",
+      "text": "1 word per caption, yellow bottom centered",
+      "narration": "In this town, you look how your parents draw you.",
+      "words": 10,
+      "sound": "Soft music box, pencil sketch SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.4,
+      "t1": 4.5,
+      "shot": "close",
+      "camera": "static",
+      "who": "Drawing hand erasing face on paper",
+      "where": "Desk",
+      "action": "Hand erases pencil eye, block baby expression alters.",
+      "text": "1 word per caption, yellow bottom centered",
+      "narration": "One sheet of paper, no second try.",
+      "words": 7,
+      "sound": "Eraser friction SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 4.5,
+      "t1": 9.8,
+      "shot": "extreme close",
+      "camera": "glide right",
+      "who": "Pen nib and pencil tip on paper",
+      "where": "Paper close-up",
+      "action": "Demonstrates ink sitting on surface vs pencil carving paper.",
+      "text": "1 word per caption, yellow bottom centered",
+      "narration": "Ink sits on top, pencil presses deep into paper.",
+      "words": 9,
+      "sound": "Ink glide and paper carve SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 9.8,
+      "t1": 16.7,
+      "shot": "medium",
+      "camera": "tilt up",
+      "who": "Rich blocky kids with golden hair and glowing eyes",
+      "where": "Luxurious hall / Dormitory",
+      "action": "Rich kids showcase pristine ink-painted faces.",
+      "text": "1 word per caption, yellow bottom centered",
+      "narration": "Rich families hire artists for shiny ink faces.",
+      "words": 8,
+      "sound": "Dramatic synth tone",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 16.7,
+      "t1": 25.0,
+      "shot": "medium",
+      "camera": "orbit",
+      "who": "Hero blocky child and mother",
+      "where": "Poor kitchen",
+      "action": "Mother draws hero with simple pencil; hero reveals asymmetrical features.",
+      "text": "1 word per caption, yellow bottom centered",
+      "narration": "My mom used a pencil; I got uneven arms and crooked smile.",
+      "words": 12,
+      "sound": "Acoustic guitar melody",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 25.0,
+      "t1": 36.6,
+      "shot": "wide",
+      "camera": "glide left",
+      "who": "Hero, classmates, portrait wall",
+      "where": "School hallway and Town Hall wall",
+      "action": "Hero walks past portrait wall of pristine ink kids.",
+      "text": "1 word per caption, yellow bottom centered",
+      "narration": "They call me Scribble. Only perfect kids get on the wall.",
+      "words": 11,
+      "sound": "Crowd chatter, ambient music",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 36.6,
+      "t1": 44.1,
+      "shot": "close",
+      "camera": "static",
+      "who": "Hero and mother drinking tea",
+      "where": "Kitchen table",
+      "action": "Mom covers face with scarf when asked about drawing skill.",
+      "text": "1 word per caption, yellow bottom centered",
+      "narration": "Asked mom why she didn't get help; she covered her mouth.",
+      "words": 11,
+      "sound": "Steam cup SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 44.1,
+      "t1": 48.8,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Hero in front of mirror",
+      "where": "Bedroom",
+      "action": "Hero steals ink and paints symmetrical eyes and straight smile.",
+      "text": "1 word per caption, yellow bottom centered",
+      "narration": "Stole ink to paint a straight smile and matching eyes.",
+      "words": 10,
+      "sound": "Brush strokes SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 48.8,
+      "t1": 58.8,
+      "shot": "wide",
+      "camera": "push in",
+      "who": "Hero, crowd, mother in background",
+      "where": "Town Square / Stage",
+      "action": "Hero called to stage, raindrop strikes cheek.",
+      "text": "1 word per caption, yellow bottom centered",
+      "narration": "No one laughed. Called my name, then water hit my cheek.",
+      "words": 11,
+      "sound": "Crowd applaud, single water drop SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 58.8,
+      "t1": 106.5,
+      "shot": "wide",
+      "camera": "tilt down",
+      "who": "Rich students running in panic",
+      "where": "Town Square",
+      "action": "Rain washes off ink faces, revealing blank featureless surfaces underneath.",
+      "text": "1 word per caption, yellow bottom centered",
+      "narration": "Ink runs in rain. Perfect smiles drip away.",
+      "words": 8,
+      "sound": "Heavy rain pour, panic screams",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 106.5,
+      "t1": 116.0,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Adrian falling, Hero catching him",
+      "where": "Drainage ledge",
+      "action": "Hero reaches out long arm to save falling classmate.",
+      "text": "1 word per caption, yellow bottom centered",
+      "narration": "Adrian fell, nobody saw, but I caught him.",
+      "words": 8,
+      "sound": "Dramatic bass drop, splash SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 116.0,
+      "t1": 125.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Hero and Mother",
+      "where": "Rainy plaza",
+      "action": "Ink washes off hero revealing permanent pencil face; mother runs up.",
+      "text": "1 word per caption, yellow bottom centered",
+      "narration": "Ink vanished, but deep pencil marks remained wash-proof.",
+      "words": 8,
+      "sound": "Rain ambience, emotional strings",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 125.5,
+      "t1": 137.5,
+      "shot": "two-shot",
+      "camera": "pull out",
+      "who": "Hero and Mother, final framed portrait",
+      "where": "Plaza and Wall of Fame",
+      "action": "Mom drops scarf revealing matching crooked pencil smile; portrait hung on wall.",
+      "text": "1 word per caption, yellow bottom centered",
+      "narration": "Mom's scarf fell. She drew me exactly like herself.",
+      "words": 9,
+      "sound": "Uplifting orchestral swell",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 1.3,
+    "cuts": 12,
+    "avg_shot_s": 7.5,
+    "longest_shot_s": 11.5,
+    "camera_never_still": true,
+    "captions": "One word at a time, bold sans-serif, yellow font, lower middle position",
+    "voice": "Thoughtful, reflective young male voiceover, calm tone",
+    "music": "Starts acoustic and gentle, swells into dramatic orchestral rain sequence, ends warm"
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Blocky paper child with pencil-shaded texture, asymmetrical eyes, crooked smile",
+      "acting": "Insecure initially, attempts to fit in, demonstrates bravery and self-acceptance"
+    },
+    {
+      "role": "mother",
+      "look": "Blocky woman wearing apron and red knit scarf, pencil in bun",
+      "acting": "Loving, quiet, hides her own pencil smile beneath scarf"
+    },
+    {
+      "role": "mocker",
+      "look": "Rich blonde boy (Adrian) painted with perfect black ink suit and golden hair",
+      "acting": "Arrogant, loses composure when ink dissolves"
+    }
+  ],
+  "locations": [
+    "Paper craft studio desk",
+    "Rich blocky dormitory",
+    "Simple kitchen",
+    "School hallway",
+    "Town Square with portrait wall"
+  ],
+  "props_and_gags": [
+    "Pencil indentation vs surface ink visualization",
+    "Stolen ink bottle",
+    "Spoon reflection",
+    "Red knit scarf conceal gag",
+    "Melting ink faces in sudden rain"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Paper craft village square with framed wall",
+      "Cozy pencil aesthetic kitchen",
+      "Modern sleek academy hallway"
+    ],
+    "secondary_characters": [
+      "Rich ink-painted students",
+      "Town officials"
+    ],
+    "props": [
+      "Ink bottles",
+      "Pencils",
+      "Red scarf",
+      "Framed canvas portraits"
+    ],
+    "effects": [
+      "Dynamic liquid rain",
+      "Dissolving ink textures on 3D models"
+    ]
+  },
+  "recipe": [
+    "Establish clear physical world rules within first 5 seconds.",
+    "Contrast two societal classes using distinct visual mediums (e.g. superficial ink vs permanent pencil).",
+    "Give the protagonist an aesthetic flaw that reflects their origin.",
+    "Have protagonist alter themselves to gain acceptance from the majority.",
+    "Introduce an environmental catalyst (like rain) that exposes superficial facades.",
+    "Create a climax where the protagonist uses their unique trait to save someone.",
+    "Reveal a secret emotional connection tied to the protagonist's perceived flaw.",
+    "Conclude with self-acceptance validated by community recognition."
+  ]
+}

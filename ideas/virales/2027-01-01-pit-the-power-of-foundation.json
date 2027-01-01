@@ -1,0 +1,309 @@
+{
+  "url": "https://www.youtube.com/shorts/hCL6dNw7C_I",
+  "slot": "pit",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "The Power of Foundation",
+  "duration_s": 74.5,
+  "why_viral": "The video uses a high-stakes hook and a relatable comparison between speed and quality. The visual cross-section allows viewers to see hidden progress, building empathy for the 'slow' worker. It concludes with a powerful, satisfying moral lesson about unseen effort.",
+  "hook": {
+    "first_seconds": "Rainy night, two houses, one will collapse.",
+    "on_screen_text": "In do gharon mein se ek...",
+    "technique": "Curiosity gap and high-stakes prediction."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.5,
+      "what": "Predicts one house will fall tonight."
+    },
+    {
+      "part": "setup",
+      "t0": 3.5,
+      "t1": 12.0,
+      "what": "Day 1 starts; Red house builds fast and shallow."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 12.0,
+      "t1": 24.5,
+      "what": "Blue house digs deep while others mock the delay."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 24.5,
+      "t1": 38.0,
+      "what": "Blue builder hits rock and installs heavy concrete pillars."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 38.0,
+      "t1": 47.5,
+      "what": "Houses finally look identical from the outside after months."
+    },
+    {
+      "part": "payoff",
+      "t0": 47.5,
+      "t1": 60.5,
+      "what": "Storm hits; Red house collapses while Blue house remains stable."
+    },
+    {
+      "part": "explanation",
+      "t0": 60.5,
+      "t1": 74.5,
+      "what": "Moral: Hard work builds an invisible, strong foundation."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 3.5,
+      "shot": "wide",
+      "camera": "push in",
+      "who": "Two stylized houses (Red and Blue)",
+      "where": "Riverbank at night",
+      "action": "Heavy rain falling on houses above a cross-section of soil.",
+      "text": "White bold captions, 2-3 words per line.",
+      "narration": "One of these two houses will fall tonight.",
+      "words": 10,
+      "sound": "Thunder and heavy rain SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.5,
+      "t1": 6.5,
+      "shot": "wide",
+      "camera": "glide right",
+      "who": "Two builders on empty plots",
+      "where": "Sunny construction site",
+      "action": "Flashback to Day 1, both start digging.",
+      "text": "DAY 1",
+      "narration": "Let's see from the beginning. They started together.",
+      "words": 9,
+      "sound": "Upbeat acoustic guitar track",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 6.5,
+      "t1": 12.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Red builder in red shirt",
+      "where": "Construction site",
+      "action": "Digs only 2 feet, immediately starts laying bricks.",
+      "text": "2 ft",
+      "narration": "Red builder dug only 2 feet and started bricks.",
+      "words": 9,
+      "sound": "Brick laying SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 12.5,
+      "t1": 20.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Blue builder in blue shirt",
+      "where": "Deep pit",
+      "action": "Blue builder keeps digging while Red house reaches the roof.",
+      "text": "5 ft",
+      "narration": "Blue builder kept digging. Red house reached the roof.",
+      "words": 9,
+      "sound": "Shovel digging SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 20.5,
+      "t1": 25.5,
+      "shot": "medium",
+      "camera": "tilt up",
+      "who": "Crowd of neighbors",
+      "where": "Above the pit",
+      "action": "Neighbors look down and laugh at the blue builder.",
+      "text": "\"Bhai, ghar bana rahe ho ya kuan?\"",
+      "narration": "People laughed, asking if he was building a well.",
+      "words": 9,
+      "sound": "Crowd laughing",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 25.5,
+      "t1": 31.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Blue builder",
+      "where": "15ft deep pit",
+      "action": "Hits solid rock at the bottom and celebrates.",
+      "text": "15 ft",
+      "narration": "At 15 feet, he found solid rock.",
+      "words": 7,
+      "sound": "Metallic clink on rock",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 31.5,
+      "t1": 38.5,
+      "shot": "insert",
+      "camera": "push in",
+      "who": "Pillars and concrete",
+      "where": "Underground",
+      "action": "Animation of steel mesh, concrete, and pillars rising.",
+      "text": "Concrete details",
+      "narration": "He laid steel mesh and raised concrete pillars.",
+      "words": 8,
+      "sound": "Mechanical construction sounds",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 38.5,
+      "t1": 42.5,
+      "shot": "wide",
+      "camera": "glide left",
+      "who": "Blue builder standing on flat ground",
+      "where": "Construction site",
+      "action": "6 months pass; ground is covered but no house is visible.",
+      "text": "6 months",
+      "narration": "Months of work, yet nothing visible above ground.",
+      "words": 8,
+      "sound": "Wind blowing",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 42.5,
+      "t1": 47.5,
+      "shot": "wide",
+      "camera": "glide right",
+      "who": "Both houses finished",
+      "where": "Riverbank",
+      "action": "Blue house is finally built. Both look identical.",
+      "text": "Both look same",
+      "narration": "Finally, his house was done. Both looked same.",
+      "words": 8,
+      "sound": "Slide whistle",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 47.5,
+      "t1": 53.5,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Cross-section of soil",
+      "where": "Riverbank (Rainy)",
+      "action": "Rainwater seeps into soil, turning dirt into mud.",
+      "text": "Soft soil = mud",
+      "narration": "Rainwater turned the soft soil into mud.",
+      "words": 7,
+      "sound": "Rain and squelching SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 53.5,
+      "t1": 58.5,
+      "shot": "medium",
+      "camera": "shake",
+      "who": "Red house",
+      "where": "Riverbank",
+      "action": "The ground shifts and the Red house collapses completely.",
+      "text": "Ground shifts",
+      "narration": "The ground moved and the red house fell.",
+      "words": 8,
+      "sound": "Crashing and debris SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 58.5,
+      "t1": 64.5,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Blue house",
+      "where": "Riverbank",
+      "action": "Camera zooms into the foundation showing it bolted to rock.",
+      "text": "Stands on rock",
+      "narration": "The blue house didn't budge; it stood on rock.",
+      "words": 9,
+      "sound": "Deep low-frequency hum",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 64.5,
+      "t1": 74.5,
+      "shot": "wide",
+      "camera": "glide left",
+      "who": "Both builders working",
+      "where": "Deep pit",
+      "action": "Moral lesson: hard work might be invisible foundations.",
+      "text": "NEEV (Foundation)",
+      "narration": "Don't worry if results aren't visible; you're building foundations.",
+      "words": 10,
+      "sound": "Inspirational swell",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 1.7,
+    "cuts": 12,
+    "avg_shot_s": 5.7,
+    "longest_shot_s": 10.0,
+    "camera_never_still": true,
+    "captions": "Dynamic, high-contrast, center-weighted, 2-4 words.",
+    "voice": "Gravely, authoritative, steady pace with emotional inflection.",
+    "music": "Starts upbeat, turns tense, ends with inspirational piano."
+  },
+  "characters": [
+    {
+      "role": "victim",
+      "look": "Red shirt, generic animated male, impatient.",
+      "acting": "Quick, shallow movements."
+    },
+    {
+      "role": "hero",
+      "look": "Blue shirt, scarf, generic animated male, focused.",
+      "acting": "Strenuous, deliberate labor."
+    },
+    {
+      "role": "crowd",
+      "look": "Three diverse animated neighbors.",
+      "acting": "Pointing and mocking gestures."
+    }
+  ],
+  "locations": [
+    "Riverside construction site",
+    "Deep earthen pit",
+    "Solid rock layer"
+  ],
+  "props_and_gags": [
+    "Shovel",
+    "Animated bricks",
+    "Steel rebar mesh",
+    "House collapsing into debris"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Split-view ground/surface set",
+      "Day/Night variants"
+    ],
+    "secondary_characters": [
+      "Mocking crowd"
+    ],
+    "props": [
+      "Construction tools",
+      "Identical modular houses"
+    ],
+    "effects": [
+      "Heavy rain overlay",
+      "Soil-to-mud transition",
+      "Physics-based house collapse"
+    ]
+  },
+  "recipe": [
+    "Open with a 'Which one will fail?' challenge.",
+    "Use a cross-section view to show hidden internal vs. external reality.",
+    "Establish a color-coded dichotomy (Red=Fast/Bad, Blue=Slow/Good).",
+    "Quantify progress with on-screen measurements (ft).",
+    "Include a mocking crowd to increase emotional stakes.",
+    "Show a detailed 'building phase' for the hero's hidden work.",
+    "Use a time-lapse to show the shortcut appearing to win.",
+    "Introduce a natural disaster as the ultimate test.",
+    "Close with a symbolic word highlight (e.g., NEEV).",
+    "Keep camera moving constantly (slow glides or tilts)."
+  ]
+}

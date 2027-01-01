@@ -1,0 +1,251 @@
+{
+  "url": "https://www.youtube.com/shorts/dMaV3zED7ss",
+  "slot": "cyclists",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "POV: cyclists",
+  "duration_s": 19.1,
+  "why_viral": "The video uses polarizing slapstick humor targeting common social frustrations with cyclists. Its fast pacing and exaggerated 3D animations create a surreal, meme-like quality. The variety of 'revenge' scenarios keeps viewers engaged until the final visual punchline.",
+  "hook": {
+    "first_seconds": "A driver in a car approaches cyclists from behind.",
+    "on_screen_text": "POV: cyclists",
+    "technique": "Immediate conflict and controversial humor."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 0.5,
+      "what": "POV from car interior with title text."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 0.5,
+      "t1": 4.8,
+      "what": "Driver rams cyclists on a highway."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 4.8,
+      "t1": 12.2,
+      "what": "Cyclist yells at a scooter rider on a trail."
+    },
+    {
+      "part": "payoff",
+      "t0": 12.2,
+      "t1": 19.1,
+      "what": "Pedestrian causes a mass cyclist pile-up with a stick."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 0.5,
+      "shot": "pov",
+      "camera": "static",
+      "who": "Muscular driver's arm on steering wheel",
+      "where": "Car interior, countryside road",
+      "action": "Driving behind cyclists",
+      "text": "Top center: POV: cyclists",
+      "narration": "None",
+      "words": 0,
+      "sound": "Engine humming",
+      "transition_out": "none"
+    },
+    {
+      "t0": 0.5,
+      "t1": 4.8,
+      "shot": "pov",
+      "camera": "shake",
+      "who": "Two cyclists in lycra",
+      "where": "Highway",
+      "action": "Car swerves and hits cyclists",
+      "text": "Top center: POV: cyclists",
+      "narration": "None",
+      "words": 0,
+      "sound": "Screaming, crashing metal",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 4.8,
+      "t1": 5.6,
+      "shot": "pov",
+      "camera": "glide right",
+      "who": "Pedestrian in yellow shirt",
+      "where": "Dirt trail",
+      "action": "Riding an electric scooter",
+      "text": "Top center: POV: cyclists",
+      "narration": "None",
+      "words": 0,
+      "sound": "Ambient nature",
+      "transition_out": "none"
+    },
+    {
+      "t0": 5.6,
+      "t1": 7.1,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Cyclist in polka-dot jersey",
+      "where": "Dirt trail",
+      "action": "Cyclist points and stops scooter",
+      "text": "Top center: POV: cyclists",
+      "narration": "He challenges the rider's presence on the trail.",
+      "words": 8,
+      "sound": "Angry male voice",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 7.1,
+      "t1": 8.5,
+      "shot": "close",
+      "camera": "static",
+      "who": "Angry cyclist with red eyes",
+      "where": "Dirt trail",
+      "action": "Yelling at the camera",
+      "text": "Top center: POV: cyclists",
+      "narration": "He shouts about electric scooters being prohibited.",
+      "words": 7,
+      "sound": "Distorted shouting",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 8.5,
+      "t1": 12.2,
+      "shot": "extreme close",
+      "camera": "shake",
+      "who": "Cyclist with red glowing face",
+      "where": "Dirt trail",
+      "action": "Incoherent screaming",
+      "text": "Top center: POV: cyclists",
+      "narration": "Nonsensical high-pitched rage screaming.",
+      "words": 0,
+      "sound": "Fast-paced gibberish, screaming",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 12.2,
+      "t1": 13.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Boy in yellow shirt and blue backpack",
+      "where": "Roadside",
+      "action": "Standing with a large stick",
+      "text": "Top center: POV: cyclists",
+      "narration": "None",
+      "words": 0,
+      "sound": "Ambient wind",
+      "transition_out": "none"
+    },
+    {
+      "t0": 13.8,
+      "t1": 15.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Peloton of cyclists",
+      "where": "Mountain road",
+      "action": "Boy inserts stick into bike spokes",
+      "text": "Top center: POV: cyclists",
+      "narration": "None",
+      "words": 0,
+      "sound": "Bicycle clicking",
+      "transition_out": "none"
+    },
+    {
+      "t0": 15.0,
+      "t1": 17.5,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Multiple cyclists",
+      "where": "Mountain road",
+      "action": "Massive pile-up crash with ragdoll physics",
+      "text": "Top center: POV: cyclists",
+      "narration": "None",
+      "words": 0,
+      "sound": "Explosions, crashing, screams",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 17.5,
+      "t1": 19.1,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Boy in yellow shirt",
+      "where": "Roadside",
+      "action": "Face morphs into a smiling 'Gigachad' face",
+      "text": "Top center: POV: cyclists",
+      "narration": "None",
+      "words": 0,
+      "sound": "Success music swell",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 0.8,
+    "cuts": 10,
+    "avg_shot_s": 1.9,
+    "longest_shot_s": 4.3,
+    "camera_never_still": false,
+    "captions": "Minimal text; single static header throughout.",
+    "voice": "Energetic, distorted, and aggressive caricatures.",
+    "music": "Brief atmospheric shifts ending in a meme-style victory swell."
+  },
+  "characters": [
+    {
+      "role": "mocker",
+      "look": "Muscular driver with veiny arm",
+      "acting": "Aggressive, silent driving"
+    },
+    {
+      "role": "victim",
+      "look": "Cyclists in bright tight-fitting athletic gear",
+      "acting": "Riding, screaming, crashing"
+    },
+    {
+      "role": "mocker",
+      "look": "Pedestrian boy in yellow shirt",
+      "acting": "Calmly sabotaging the group"
+    }
+  ],
+  "locations": [
+    "Country highway",
+    "Forest dirt trail",
+    "Winding mountain road"
+  ],
+  "props_and_gags": [
+    "Rubber duck on dashboard",
+    "Electric scooter",
+    "Tree branch/stick",
+    "Mass bicycle pile-up physics"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Low-poly road environment",
+      "Low-poly forest trail"
+    ],
+    "secondary_characters": [
+      "Cyclist peloton",
+      "Scooter rider"
+    ],
+    "props": [
+      "Modern road bikes",
+      "Electric scooter",
+      "Cartoonish stick"
+    ],
+    "effects": [
+      "Ragdoll physics",
+      "Screen shake",
+      "Red face color-shift"
+    ]
+  },
+  "recipe": [
+    "Identify a specific group or subculture to parody.",
+    "Start with a direct POV setup featuring immediate action.",
+    "Use low-poly or 'janky' 3D animation for comedic effect.",
+    "Employ extreme physical escalation (e.g., car hits).",
+    "Include a verbal confrontation with a distorted, high-energy voice.",
+    "Escalate visual intensity using color shifts (red-face rage).",
+    "Introduce a simple, low-tech sabotage gag.",
+    "Show a high-consequence, chaotic result of the sabotage.",
+    "End with a facial expression meme transformation.",
+    "Keep a consistent header text throughout for context."
+  ]
+}

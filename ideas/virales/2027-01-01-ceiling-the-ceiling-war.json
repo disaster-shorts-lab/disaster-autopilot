@@ -1,0 +1,472 @@
+{
+  "url": "https://www.youtube.com/shorts/sp89c9yIb18",
+  "slot": "ceiling",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "The Ceiling War",
+  "duration_s": 71.1,
+  "why_viral": "Visual novelty of moving rooms. Relatable neighbor conflict with escalating absurdity. Clever twist ending creates a perfect loop.",
+  "hook": {
+    "first_seconds": "Weightlifter drops bar; man below jacks up ceiling.",
+    "on_screen_text": "Every time my upstairs neighbour",
+    "technique": "Immediate conflict and visual mechanic established."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.1,
+      "what": "Initial weight drop and ceiling raise."
+    },
+    {
+      "part": "setup",
+      "t0": 3.1,
+      "t1": 14.8,
+      "what": "Establishing schedule conflict and failed diplomacy."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 14.8,
+      "t1": 31.5,
+      "what": "The jack battle and drill upgrade."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 31.5,
+      "t1": 44.2,
+      "what": "The wardrobe height conflict and weight straps."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 44.2,
+      "t1": 55.8,
+      "what": "The palm tree growth and the sneeze retaliation."
+    },
+    {
+      "part": "payoff",
+      "t0": 55.8,
+      "t1": 66.9,
+      "what": "Moving out and finding the neighbor downstairs."
+    },
+    {
+      "part": "loop",
+      "t0": 66.9,
+      "t1": 71.1,
+      "what": "Dialogue mirrors the start, closing the cycle."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 3.1,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Two men in stacked rooms",
+      "where": "Apartment block",
+      "action": "Weight drop triggers ceiling lift",
+      "text": "Dynamic, 1-3 words, bottom",
+      "narration": "Neighbour drops weights, I raise ceiling.",
+      "words": 10,
+      "sound": "Heavy thud, hydraulic whir",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.1,
+      "t1": 4.7,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Athletic man",
+      "where": "Gym room",
+      "action": "Lifts barbell",
+      "text": "Yellow/White",
+      "narration": "It's also his floor.",
+      "words": 4,
+      "sound": "Metal clink",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 4.7,
+      "t1": 6.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Athletic man",
+      "where": "Gym room",
+      "action": "Checks clock at 2 AM",
+      "text": "Yellow/White",
+      "narration": "He finishes at two; I start at six.",
+      "words": 8,
+      "sound": "Clock ticking",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 6.5,
+      "t1": 9.3,
+      "shot": "two-shot",
+      "camera": "static",
+      "who": "Both neighbors",
+      "where": "Doorway",
+      "action": "Downstairs man asks for quiet",
+      "text": "Yellow/White",
+      "narration": "Asked him to be gentle.",
+      "words": 5,
+      "sound": "Muffled talking",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 9.3,
+      "t1": 12.0,
+      "shot": "medium",
+      "camera": "tilt",
+      "who": "Athletic man",
+      "where": "Doorway",
+      "action": "Dismissive gesture",
+      "text": "Yellow/White",
+      "narration": "He said it's an old building.",
+      "words": 6,
+      "sound": "Ambient hall noise",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 12.0,
+      "t1": 14.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Athletic man",
+      "where": "Gym room",
+      "action": "Puts weight down silently",
+      "text": "Yellow/White",
+      "narration": "Phone rang; he was quiet.",
+      "words": 5,
+      "sound": "Ringtone",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 14.8,
+      "t1": 17.8,
+      "shot": "wide",
+      "camera": "glide right",
+      "who": "Downstairs man",
+      "where": "Bedroom",
+      "action": "Installs four jacks",
+      "text": "Yellow/White",
+      "narration": "I put jacks in every corner.",
+      "words": 6,
+      "sound": "Metallic rachet",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 17.8,
+      "t1": 20.4,
+      "shot": "two-shot",
+      "camera": "static",
+      "who": "Both neighbors",
+      "where": "Doorway",
+      "action": "Upstairs man angry",
+      "text": "Yellow/White",
+      "narration": "He demanded his floor back.",
+      "words": 5,
+      "sound": "Aggressive knock",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 20.4,
+      "t1": 28.9,
+      "shot": "wide",
+      "camera": "push in",
+      "who": "Both neighbors",
+      "where": "Stacked rooms",
+      "action": "Battle over jack handles",
+      "text": "Yellow/White",
+      "narration": "We fought for forty minutes.",
+      "words": 5,
+      "sound": "Grinding metal",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 28.9,
+      "t1": 31.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Downstairs man",
+      "where": "Bedroom",
+      "action": "Uses power drill on jack",
+      "text": "Yellow/White",
+      "narration": "I own a drill; he lost.",
+      "words": 6,
+      "sound": "Drill whirr",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 31.5,
+      "t1": 35.3,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Athletic man",
+      "where": "Gym room",
+      "action": "Wardrobe hits ceiling",
+      "text": "Yellow/White",
+      "narration": "His wardrobe was too tall.",
+      "words": 5,
+      "sound": "Wood crunch",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 35.3,
+      "t1": 37.7,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Athletic man",
+      "where": "Gym room",
+      "action": "Saws off furniture top",
+      "text": "Yellow/White",
+      "narration": "He cut the top off.",
+      "words": 5,
+      "sound": "Sawing",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 37.7,
+      "t1": 39.9,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Downstairs man",
+      "where": "Bedroom",
+      "action": "Raises ceiling, wardrobe tilts",
+      "text": "Yellow/White",
+      "narration": "I turned the handle once.",
+      "words": 5,
+      "sound": "Loud thud",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 39.9,
+      "t1": 42.1,
+      "shot": "insert",
+      "camera": "static",
+      "who": "Barbell",
+      "where": "Gym room",
+      "action": "Bar hangs from straps",
+      "text": "Yellow/White",
+      "narration": "He hung the bar from straps.",
+      "words": 6,
+      "sound": "Strap creak",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 42.1,
+      "t1": 44.2,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Downstairs man",
+      "where": "Bedroom",
+      "action": "Sleeping soundly",
+      "text": "Yellow/White",
+      "narration": "I finally slept all night.",
+      "words": 5,
+      "sound": "Soft breathing",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 44.2,
+      "t1": 48.4,
+      "shot": "medium",
+      "camera": "pull out",
+      "who": "Downstairs man",
+      "where": "Bedroom",
+      "action": "Tree reveals ceiling height",
+      "text": "Yellow/White",
+      "narration": "I had room for a tree.",
+      "words": 6,
+      "sound": "Leaves rustling",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 48.4,
+      "t1": 51.4,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Downstairs man",
+      "where": "Bedroom",
+      "action": "Staring at ceiling",
+      "text": "Yellow/White",
+      "narration": "Waited for him to make noise.",
+      "words": 6,
+      "sound": "Silence",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 51.4,
+      "t1": 53.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Athletic man",
+      "where": "Gym room",
+      "action": "Sneezes",
+      "text": "Yellow/White",
+      "narration": "On Thursday, he sneezed.",
+      "words": 4,
+      "sound": "Sneeze SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 53.5,
+      "t1": 55.8,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Downstairs man",
+      "where": "Bedroom",
+      "action": "Jacks ceiling up extreme high",
+      "text": "Yellow/White",
+      "narration": "I turned it six times.",
+      "words": 5,
+      "sound": "Rapid rachet",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 55.8,
+      "t1": 57.1,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Athletic man",
+      "where": "Hallway",
+      "action": "Walking with suitcase",
+      "text": "Yellow/White",
+      "narration": "On Friday, he moved out.",
+      "words": 5,
+      "sound": "Footsteps",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 57.1,
+      "t1": 60.0,
+      "shot": "wide",
+      "camera": "glide left",
+      "who": "Downstairs man",
+      "where": "Bedroom",
+      "action": "Adjusting palm tree",
+      "text": "Yellow/White",
+      "narration": "I moved my tree.",
+      "words": 4,
+      "sound": "Pot scraping",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 60.0,
+      "t1": 62.8,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Downstairs man",
+      "where": "Bedroom",
+      "action": "Ceiling raises automatically",
+      "text": "Yellow/White",
+      "narration": "My floor went up sixty.",
+      "words": 5,
+      "sound": "Whirring",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 62.8,
+      "t1": 64.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Downstairs man",
+      "where": "Stairs",
+      "action": "Walking down to complain",
+      "text": "Yellow/White",
+      "narration": "I went downstairs to complain.",
+      "words": 5,
+      "sound": "Thumping",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 64.8,
+      "t1": 66.9,
+      "shot": "two-shot",
+      "camera": "static",
+      "who": "Both neighbors",
+      "where": "Doorway",
+      "action": "Athletic man is now downstairs",
+      "text": "Yellow/White",
+      "narration": "It was him.",
+      "words": 3,
+      "sound": "Door creak",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 66.9,
+      "t1": 71.1,
+      "shot": "two-shot",
+      "camera": "push in",
+      "who": "Both neighbors",
+      "where": "Doorway",
+      "action": "Pointing fingers, repeating lines",
+      "text": "Yellow/White",
+      "narration": "He only sneezed once.",
+      "words": 4,
+      "sound": "None",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 2.4,
+    "cuts": 24,
+    "avg_shot_s": 2.9,
+    "longest_shot_s": 8.5,
+    "camera_never_still": false,
+    "captions": "Center-bottom, dynamic colors (yellow/white) matching voice emphasis.",
+    "voice": "Deadpan, rhythmic, calm storytelling contrast to visual chaos.",
+    "music": "No music; focus on mechanical SFX and clear voiceover."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Bearded, pajamas, tired eyes.",
+      "acting": "Reactive, petty, persistent."
+    },
+    {
+      "role": "mocker",
+      "look": "Muscular, tank top, headband.",
+      "acting": "Arrogant, athletic, stubborn."
+    }
+  ],
+  "locations": [
+    "Split-level apartment",
+    "Building hallway"
+  ],
+  "props_and_gags": [
+    "Hydraulic jacks",
+    "Palm tree",
+    "Sawed-off wardrobe",
+    "Hanging barbell straps"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Double-decker bedroom/gym interior"
+    ],
+    "secondary_characters": [
+      "None"
+    ],
+    "props": [
+      "Adjustable jacks",
+      "Barbell",
+      "Wardrobe",
+      "Potded palm tree"
+    ],
+    "effects": [
+      "Floor/ceiling vertical animation",
+      "Dust particles",
+      "Sawdust"
+    ]
+  },
+  "recipe": [
+    "Start with a noise complaint visual.",
+    "Establish a petty retaliation mechanic.",
+    "Use split-screen to show cause and effect.",
+    "Escalate stakes through absurd furniture modifications.",
+    "Keep narration deadpan and past-tense.",
+    "Introduce a vertical growth prop (tree).",
+    "Use a single bodily function (sneeze) as a catalyst.",
+    "End with a character role-reversal.",
+    "Repeat opening dialogue at the end.",
+    "Sync hydraulic SFX with room movement."
+  ]
+}

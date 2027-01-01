@@ -1,0 +1,296 @@
+{
+  "url": "https://www.youtube.com/shorts/8RdFA7ejmZU",
+  "slot": "wings",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "When Did You Stop Flying?",
+  "duration_s": 48.4,
+  "why_viral": "The video uses a simple stick-figure metaphor for lost dreams and resilience. It combines emotional visuals with a rhythmic 'saved' counter to build engagement. The final message provides a relatable, motivational call to action.",
+  "hook": {
+    "first_seconds": "Giant scissors snip wings off stick figures.",
+    "on_screen_text": "None",
+    "technique": "Visual shock and high-stakes metaphorical imagery."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 1.8,
+      "what": "Scissors remove wings from a stick figure."
+    },
+    {
+      "part": "setup",
+      "t0": 1.8,
+      "t1": 13.8,
+      "what": "A figure converts wings to a cape, then regains them to help a child."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 13.8,
+      "t1": 18.0,
+      "what": "A flood threatens the wingless crowd."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 18.0,
+      "t1": 29.5,
+      "what": "The hero flies repeatedly to rescue others, shown by a counter."
+    },
+    {
+      "part": "explanation",
+      "t0": 29.5,
+      "t1": 40.2,
+      "what": "A small figure discovers their hidden potential, spreading it to others."
+    },
+    {
+      "part": "payoff",
+      "t0": 40.2,
+      "t1": 46.6,
+      "what": "The entire crowd regains wings and flies together."
+    },
+    {
+      "part": "loop",
+      "t0": 46.6,
+      "t1": 48.4,
+      "what": "Philosophical question on a black background."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 1.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "White stick figure and grey stick figure.",
+      "where": "Dark city skyline.",
+      "action": "Giant scissors cut off the white figure's wings.",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Snip sound, dramatic synth.",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.8,
+      "t1": 2.6,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "White figure.",
+      "where": "City street.",
+      "action": "Wings retract into a red cape.",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Whoosh sound.",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.6,
+      "t1": 5.8,
+      "shot": "wide",
+      "camera": "glide right",
+      "who": "White figure and many grey figures.",
+      "where": "City street.",
+      "action": "White figure walks against the flow of a wingless crowd.",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Atmospheric city hum.",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.8,
+      "t1": 9.0,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "White figure in red cape.",
+      "where": "City street.",
+      "action": "Walking through reaching hands; a light drops behind.",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Soft chime.",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 9.0,
+      "t1": 13.8,
+      "shot": "wide",
+      "camera": "pull out",
+      "who": "White figure and child figure.",
+      "where": "Rooftop with large moon.",
+      "action": "White figure regains wings and flies with the child.",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Powerful wing flap, rising music.",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 13.8,
+      "t1": 18.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Grey crowd.",
+      "where": "Flooded city.",
+      "action": "A wave sweeps over the crowd; the hero watches.",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Thunder and water rush.",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 18.0,
+      "t1": 29.5,
+      "shot": "wide",
+      "camera": "static",
+      "who": "White figure and grey figures.",
+      "where": "Rooftops in rain.",
+      "action": "Hero rescues people; a numerical counter increases.",
+      "text": "SAVED 0-26 (Yellow, centered)",
+      "narration": "None",
+      "words": 0,
+      "sound": "Tally clicking, upbeat rhythm.",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 29.5,
+      "t1": 34.1,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Child figure.",
+      "where": "Sunset field.",
+      "action": "Child looks at wing-shaped shadow.",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Melodic piano.",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 34.1,
+      "t1": 36.9,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Child and adult grey figures.",
+      "where": "Sunset field.",
+      "action": "Child touches another figure; light glows on their back.",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Magic shimmer sound.",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 36.9,
+      "t1": 40.2,
+      "shot": "wide",
+      "camera": "glide right",
+      "who": "Row of grey figures.",
+      "where": "Sunset field.",
+      "action": "Light spreads down the line of figures.",
+      "text": "None",
+      "narration": "None",
+      "words": 0,
+      "sound": "Rhythmic chimes.",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 40.2,
+      "t1": 46.6,
+      "shot": "wide",
+      "camera": "push in",
+      "who": "Massive group of winged figures.",
+      "where": "Sunset sky.",
+      "action": "The entire group takes flight.",
+      "text": "THEY NEVER LOST THEM. (White, centered)",
+      "narration": "None",
+      "words": 0,
+      "sound": "Orchestral swell.",
+      "transition_out": "fade"
+    },
+    {
+      "t0": 46.6,
+      "t1": 48.4,
+      "shot": "wide",
+      "camera": "static",
+      "who": "None",
+      "where": "Black screen.",
+      "action": "Text appears over a pair of wings.",
+      "text": "WHEN DID YOU STOP FLYING? (White, bold)",
+      "narration": "None",
+      "words": 0,
+      "sound": "Final deep beat.",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 0.0,
+    "cuts": 11,
+    "avg_shot_s": 4.0,
+    "longest_shot_s": 11.5,
+    "camera_never_still": false,
+    "captions": "Minimal text used for counters and a final impactful question.",
+    "voice": "None used; music and SFX drive the narrative.",
+    "music": "Starts dark/industrial, shifts to rhythmic action, ends with uplifting orchestral."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "White stick figure with a red cape and white wings.",
+      "acting": "Purposeful walking and determined flying."
+    },
+    {
+      "role": "victim",
+      "look": "Small grey stick figure.",
+      "acting": "Initially sad/downcast, then inspired."
+    },
+    {
+      "role": "crowd",
+      "look": "Grey stick figures.",
+      "acting": "Slow, mechanical walking; later reaching for help."
+    }
+  ],
+  "locations": [
+    "Nocturnal city skyline",
+    "Rainy rooftop city",
+    "Glowing sunset plains"
+  ],
+  "props_and_gags": [
+    "Giant red scissors",
+    "Glowing energy trail",
+    "Numerical saved counter"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Stylized city silhouettes",
+      "Minimalist landscape hills"
+    ],
+    "secondary_characters": [
+      "Crowd of stick figures with simple walk cycles"
+    ],
+    "props": [
+      "Animated scissors",
+      "Floating particles"
+    ],
+    "effects": [
+      "Wing flapping animation",
+      "Glow effects",
+      "Rain and water wave simulation"
+    ]
+  },
+  "recipe": [
+    "Start with a visual metaphor for a loss of power.",
+    "Use a contrasting protagonist color (white) vs crowd color (grey).",
+    "Include a prop that symbolizes adaptation (cape).",
+    "Incorporate a crisis (flood) to create urgency.",
+    "Use a numerical counter to gamify heroics.",
+    "Feature a 'chosen one' child character to shift the mood.",
+    "Reveal a hidden truth (shadow wings).",
+    "Show energy or light spreading through a group.",
+    "End with a synchronized group success action.",
+    "Finish on a black screen with a provocative question.",
+    "Match sound effects (snips, chimes) to key visual events.",
+    "Use lighting (moonlight, sunset) to signal tone changes."
+  ]
+}

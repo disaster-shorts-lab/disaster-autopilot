@@ -1,0 +1,390 @@
+{
+  "url": "https://www.youtube.com/shorts/Z2rr2OSJJKU",
+  "slot": "slipper",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "Mom Chases Boy on Ironing Board Car",
+  "duration_s": 64.5,
+  "why_viral": "Fast-paced engineering progression combined with relatable humor. Every problem triggers an immediate creative upgrade. High visual energy and seamless looping keep viewers engaged until the twist end.",
+  "hook": {
+    "first_seconds": "Boy runs with ironing board while mom chases with a slipper.",
+    "on_screen_text": "mom",
+    "technique": "Immediate conflict and fast narration."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 2.0,
+      "what": "Mom chases boy who carries an ironing board."
+    },
+    {
+      "part": "setup",
+      "t0": 2.0,
+      "t1": 8.7,
+      "what": "Boy adds wheels to ironing board, but kick-power is too slow."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 8.7,
+      "t1": 20.4,
+      "what": "Lawnmower engine added, steer failure crash, steering added."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 20.4,
+      "t1": 43.5,
+      "what": "V8 added, chassis reinforced, suspension added, brakes installed."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 43.5,
+      "t1": 53.7,
+      "what": "Full body added to block slipper, turbo added for speed."
+    },
+    {
+      "part": "payoff",
+      "t0": 53.7,
+      "t1": 59.8,
+      "what": "Mom brings lunch at red light instead of attacking."
+    },
+    {
+      "part": "loop",
+      "t0": 59.8,
+      "t1": 64.5,
+      "what": "Mom spots her ironing board, boy strips car and runs."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 2.0,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Boy in blue shirt holding ironing board, Angry Mom in orange dress",
+      "where": "Suburban street",
+      "action": "Mom chases boy with slipper.",
+      "text": "mom / a slipper",
+      "narration": "Mom chases you with slipper.",
+      "words": 5,
+      "sound": "Upbeat commentary narrative, slap sounds",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.0,
+      "t1": 5.4,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Boy",
+      "where": "Suburban street",
+      "action": "Wheels snap onto ironing board.",
+      "text": "bolt four / her her / board",
+      "narration": "Bolt four wheels to ironing board for a basic car.",
+      "words": 10,
+      "sound": "Mechanical snap sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.4,
+      "t1": 8.7,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Boy, Mom",
+      "where": "Suburban street",
+      "action": "Boy kicks to move, Mom runs faster.",
+      "text": "can kick / mom runs / faster",
+      "narration": "Kick power is too slow; mom catches up.",
+      "words": 8,
+      "sound": "Footsteps, foot scrape",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 8.7,
+      "t1": 11.8,
+      "shot": "wide",
+      "camera": "glide right",
+      "who": "Boy, Mom",
+      "where": "Suburban street",
+      "action": "Lawnmower engine added, leaving mom in smoke.",
+      "text": "the lawnmower / cloud of smoke",
+      "narration": "Strap on lawnmower engine to speed away.",
+      "words": 7,
+      "sound": "Engine rev, puff smoke sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 11.8,
+      "t1": 15.6,
+      "shot": "wide",
+      "camera": "orbit",
+      "who": "Boy",
+      "where": "Street corner with trash cans",
+      "action": "Can't steer around corner, hits trash cans.",
+      "text": "steer / plow into",
+      "narration": "No steering causes crash into trash cans.",
+      "words": 7,
+      "sound": "Trash can crashing sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 15.6,
+      "t1": 20.4,
+      "shot": "medium close",
+      "camera": "glide right",
+      "who": "Boy, Mom in orange minivan",
+      "where": "Suburban street",
+      "action": "Steering wheel added. Mom appears in minivan.",
+      "text": "wheel / gear / bar / wheels / minivan",
+      "narration": "Add steering wheel system. Mom chases in minivan.",
+      "words": 8,
+      "sound": "Racket mechanism click, car horn",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 20.4,
+      "t1": 23.8,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Boy",
+      "where": "Suburban street",
+      "action": "Giant V8 engine installed.",
+      "text": "giant / v8",
+      "narration": "Drop in massive V8 engine.",
+      "words": 5,
+      "sound": "Heavy engine drop thump",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 23.8,
+      "t1": 26.6,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Boy",
+      "where": "Suburban street",
+      "action": "Board sags and drags on ground with sparks.",
+      "text": "heavy / board / sparks",
+      "narration": "Engine weight causes board to bend and spark.",
+      "words": 8,
+      "sound": "Metal scraping spark sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 26.6,
+      "t1": 29.4,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Boy",
+      "where": "Suburban street",
+      "action": "Steel frame welded, hits bump and flies into air.",
+      "text": "frame / speed bump",
+      "narration": "Weld steel frame, launch off speed bump.",
+      "words": 7,
+      "sound": "Welding sizzle, launch boing",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 29.4,
+      "t1": 33.1,
+      "shot": "wide",
+      "camera": "glide right",
+      "who": "Boy, Grandma",
+      "where": "Crosswalk",
+      "action": "Suspension installed. Grandma enters crosswalk.",
+      "text": "springs / shocks / grandma",
+      "narration": "Add springs and shocks. Grandma steps into crosswalk.",
+      "words": 8,
+      "sound": "Spring boing sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 33.1,
+      "t1": 36.4,
+      "shot": "close",
+      "camera": "push in",
+      "who": "Boy",
+      "where": "Suburban street",
+      "action": "Boy panics due to lack of brakes.",
+      "text": "no brakes",
+      "narration": "No brakes to stop.",
+      "words": 4,
+      "sound": "Panic squeak",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 36.4,
+      "t1": 40.0,
+      "shot": "medium",
+      "camera": "glide left",
+      "who": "Boy, Grandma",
+      "where": "Crosswalk",
+      "action": "Disc brakes applied, stopping right before Grandma.",
+      "text": "disc / clamp / stop",
+      "narration": "Install disc brakes to stop just in time.",
+      "words": 8,
+      "sound": "Tire screeching sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 40.0,
+      "t1": 43.5,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Boy, Mom in minivan",
+      "where": "Suburban street",
+      "action": "Mom throws slipper from minivan window.",
+      "text": "mom / slipper",
+      "narration": "Mom pulls up and throws slipper.",
+      "words": 6,
+      "sound": "Whoosh, thwack sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 43.5,
+      "t1": 47.8,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Boy",
+      "where": "Suburban street",
+      "action": "Red car body constructed, slipper deflects off roof.",
+      "text": "body / doors / windshield / bounces",
+      "narration": "Build full car body; slipper deflects.",
+      "words": 6,
+      "sound": "Body snap sfx, bounce ding",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 47.8,
+      "t1": 50.5,
+      "shot": "medium",
+      "camera": "glide left",
+      "who": "Boy, Mom in minivan",
+      "where": "Suburban street",
+      "action": "Car too heavy, minivan overtakes.",
+      "text": "heavy / minivan",
+      "narration": "Car weight allows minivan to pass.",
+      "words": 6,
+      "sound": "Engine hum",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 50.5,
+      "t1": 53.7,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Boy",
+      "where": "Suburban street",
+      "action": "Turbo installed, car accelerates past minivan.",
+      "text": "turbo / mom",
+      "narration": "Add turbo supercharger for extra speed.",
+      "words": 6,
+      "sound": "Turbo whistle, acceleration roar",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 53.7,
+      "t1": 56.6,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Boy, Mom",
+      "where": "Intersection crosswalk",
+      "action": "Boy stops at red light, Mom taps on window.",
+      "text": "red light / window",
+      "narration": "Red light stop; Mom taps window.",
+      "words": 6,
+      "sound": "Brake screech, glass knock",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 56.6,
+      "t1": 59.8,
+      "shot": "medium close",
+      "camera": "glide right",
+      "who": "Boy, Mom",
+      "where": "Intersection crosswalk",
+      "action": "Mom hands jacket and food tray to boy politely.",
+      "text": "jacket / leftovers",
+      "narration": "Mom just wanted to deliver jacket and leftovers.",
+      "words": 8,
+      "sound": "Wholesome ding",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 59.8,
+      "t1": 64.5,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Boy, Mom",
+      "where": "Suburban street",
+      "action": "Mom spots ironing board, boy rips car apart and runs.",
+      "text": "ironing / rip / running",
+      "narration": "Mom spots her ironing board; boy strips car and runs.",
+      "words": 10,
+      "sound": "Disassembly crash, panic scamper",
+      "transition_out": "hard cut"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 2.2,
+    "cuts": 18,
+    "avg_shot_s": 3.5,
+    "longest_shot_s": 4.8,
+    "camera_never_still": true,
+    "captions": "Large bold text centered at lower third, word-by-word highlighted",
+    "music": "Fast synth rhythm matching mechanical builds",
+    "voice": "Energetic, fast-talking male narrator with dramatic emphasis"
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Young boy in blue long sleeve shirt and grey pants",
+      "acting": "Panicked, inventive, constantly building solutions"
+    },
+    {
+      "role": "mocker",
+      "look": "Mom in orange tunic/dress with hair bun",
+      "acting": "Aggressive slipper chaser, surprisingly caring, angry when items taken"
+    }
+  ],
+  "locations": [
+    "Suburban neighborhood street",
+    "Crosswalk intersection"
+  ],
+  "props_and_gags": [
+    "Ironing board converted into chassis",
+    "Lawnmower engine cloud of smoke",
+    "Disc brake emergency stop",
+    "Slipper throwing and deflection",
+    "Care package plot twist"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Suburban street low-poly 3D environment"
+    ],
+    "secondary_characters": [
+      "Mom character",
+      "Grandma character"
+    ],
+    "props": [
+      "Ironing board",
+      "Wheels",
+      "Steering assembly",
+      "V8 Engine",
+      "Disc brakes",
+      "Car body shell",
+      "Slipper"
+    ],
+    "effects": [
+      "Smoke clouds",
+      "Spark particles",
+      "Speed lines"
+    ]
+  },
+  "recipe": [
+    "Start with an immediate absurd chase scenario.",
+    "Solve each obstacle by adding a new mechanical upgrade.",
+    "Introduce a new flaw/problem caused directly by the previous upgrade.",
+    "Keep camera moving constantly with high frame rate action.",
+    "Narrate fast with energetic voiceover.",
+    "Include a wholesome or unexpected plot twist near the end.",
+    "End with a callback gag that seamlessly loops back to shot 1."
+  ]
+}

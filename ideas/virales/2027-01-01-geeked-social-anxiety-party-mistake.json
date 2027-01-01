@@ -1,0 +1,422 @@
+{
+  "url": "https://www.youtube.com/shorts/cX6gjuFEKA0",
+  "slot": "geeked",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "Social Anxiety Party Mistake",
+  "duration_s": 76.5,
+  "why_viral": "Relatable social anxiety theme. Fast-paced, comedic narration. Cringe-inducing twist that keeps viewers engaged. Smooth 3D aesthetic.",
+  "hook": {
+    "first_seconds": "Close-up of an exhausted character holding a cup.",
+    "on_screen_text": "WHERE YOU PERSON",
+    "technique": "Relatable situational setup."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.0,
+      "what": "Initial context of being high at a party."
+    },
+    {
+      "part": "setup",
+      "t0": 3.0,
+      "t1": 10.0,
+      "what": "The character stands awkwardly by the fridge alone."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 10.0,
+      "t1": 23.0,
+      "what": "A stranger nods and waves, hero responds."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 23.0,
+      "t1": 37.0,
+      "what": "Inner monologue during the long walk toward the stranger."
+    },
+    {
+      "part": "explanation",
+      "t0": 37.0,
+      "t1": 45.0,
+      "what": "The twist: the stranger was waving to someone else."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 45.0,
+      "t1": 54.0,
+      "what": "The awkward three-way interaction starts."
+    },
+    {
+      "part": "payoff",
+      "t0": 54.0,
+      "t1": 71.0,
+      "what": "Hero commits to a random handshake and retreats."
+    },
+    {
+      "part": "loop",
+      "t0": 71.0,
+      "t1": 76.5,
+      "what": "Hiding in the laundry room to escape shame."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 2.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Protagonist in purple hoodie",
+      "where": "Kitchen",
+      "action": "Looking dazed while holding a cup",
+      "text": "1-2 words, white/yellow, center",
+      "narration": "Being high at a party knowing only one person.",
+      "words": 15,
+      "sound": "Ambient party muffle",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.8,
+      "t1": 5.4,
+      "shot": "pov",
+      "camera": "static",
+      "who": "Hand holding phone",
+      "where": "Kitchen",
+      "action": "Viewing unanswered texts",
+      "text": "JAY",
+      "narration": "Friend has been in the bathroom for twenty minutes.",
+      "words": 10,
+      "sound": "Phone chime",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.4,
+      "t1": 8.7,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Protagonist",
+      "where": "By the fridge",
+      "action": "Leaning against fridge with empty cup",
+      "text": "FRIDGE",
+      "narration": "Standing by the fridge for the look.",
+      "words": 8,
+      "sound": "Fridge hum",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 8.7,
+      "t1": 11.5,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Stranger in red hat",
+      "where": "Across the room",
+      "action": "Stranger nods",
+      "text": "ACROSS A",
+      "narration": "A dude nods at you from across the room.",
+      "words": 11,
+      "sound": "None",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 11.5,
+      "t1": 14.5,
+      "shot": "close",
+      "camera": "static",
+      "who": "Stranger",
+      "where": "Dark room",
+      "action": "Intense nodding",
+      "text": "F*CKING NOD",
+      "narration": "A big guy with a backwards hat.",
+      "words": 8,
+      "sound": "Dull thud",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 14.5,
+      "t1": 17.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Protagonist",
+      "where": "Kitchen",
+      "action": "Looking confused and blinking",
+      "text": "F*CKING LIFE",
+      "narration": "You have never seen this man before.",
+      "words": 8,
+      "sound": "None",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 17.5,
+      "t1": 19.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Protagonist and Marcus",
+      "where": "Kitchen",
+      "action": "Hero nods back",
+      "text": "ANYWAY",
+      "narration": "You nod back like a civilized human.",
+      "words": 7,
+      "sound": "None",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 19.8,
+      "t1": 22.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Stranger",
+      "where": "Dark room",
+      "action": "Stranger waves hero over",
+      "text": "WAVES",
+      "narration": "Then he waves you over.",
+      "words": 5,
+      "sound": "Whoosh",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 22.8,
+      "t1": 26.5,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Protagonist walking",
+      "where": "Party floor",
+      "action": "Fixing hoodie strings",
+      "text": "HOODIE",
+      "narration": "Forty feet away, you fix your strings.",
+      "words": 8,
+      "sound": "Footsteps",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 26.5,
+      "t1": 29.8,
+      "shot": "close",
+      "camera": "static",
+      "who": "Protagonist",
+      "where": "Party floor",
+      "action": "Trying different facial expressions",
+      "text": "THREE",
+      "narration": "Thirty feet, you try out different faces.",
+      "words": 7,
+      "sound": "None",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 29.8,
+      "t1": 33.2,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Protagonist",
+      "where": "Party floor",
+      "action": "Imagining a barbecue",
+      "text": "COOKOUT",
+      "narration": "Twenty feet, you convince yourself you know him.",
+      "words": 10,
+      "sound": "Grill sizzle",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 33.2,
+      "t1": 36.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Protagonist",
+      "where": "Party floor",
+      "action": "Extending hand for handshake",
+      "text": "LOCKED IN",
+      "narration": "Ten feet, hand out, locked in.",
+      "words": 8,
+      "sound": "Dramatic boom",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 36.8,
+      "t1": 42.5,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Stranger and Marcus",
+      "where": "Party floor",
+      "action": "Marcus walks past hero to hug stranger",
+      "text": "MARCUS!",
+      "narration": "Someone walks past you and hugs him.",
+      "words": 8,
+      "sound": "Crowd gasp",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 42.5,
+      "t1": 45.4,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Protagonist",
+      "where": "Kitchen (flashback)",
+      "action": "Marcus visible behind hero",
+      "text": "TIME",
+      "narration": "Marcus was behind you the whole time.",
+      "words": 8,
+      "sound": "None",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 45.4,
+      "t1": 49.5,
+      "shot": "medium",
+      "camera": "tilt",
+      "who": "All three characters",
+      "where": "Party floor",
+      "action": "Everyone looks at hero's extended hand",
+      "text": "HAND",
+      "narration": "Now it is just you with your hand out.",
+      "words": 10,
+      "sound": "Crickets sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 49.5,
+      "t1": 53.6,
+      "shot": "close",
+      "camera": "static",
+      "who": "Protagonist",
+      "where": "Party floor",
+      "action": "Staring at own hand in shame",
+      "text": "SOMEBODY",
+      "narration": "You look at your hand like it is a stranger's.",
+      "words": 11,
+      "sound": "None",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 53.6,
+      "t1": 57.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Protagonist and Marcus",
+      "where": "Party floor",
+      "action": "Hero shakes Marcus's hand",
+      "text": "CONGRATS",
+      "narration": "You shake Marcus's hand and say congrats.",
+      "words": 8,
+      "sound": "Clasp",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 57.0,
+      "t1": 60.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Stranger and Marcus",
+      "where": "Party floor",
+      "action": "They look confused",
+      "text": "KNOWS",
+      "narration": "Marcus asks congrats on what.",
+      "words": 6,
+      "sound": "None",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 60.5,
+      "t1": 66.5,
+      "shot": "wide",
+      "camera": "glide right",
+      "who": "Protagonist",
+      "where": "Hallway",
+      "action": "Walking past them into a room",
+      "text": "WALKING",
+      "narration": "You walk past them like it was the plan.",
+      "words": 10,
+      "sound": "Footsteps",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 66.5,
+      "t1": 70.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Protagonist",
+      "where": "Laundry room",
+      "action": "Standing by vibrating dryer",
+      "text": "DRYER",
+      "narration": "You hide in the laundry room for six minutes.",
+      "words": 10,
+      "sound": "Dryer rumble",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 70.8,
+      "t1": 76.5,
+      "shot": "pov",
+      "camera": "static",
+      "who": "Phone",
+      "where": "Laundry room",
+      "action": "Texting friend back",
+      "text": "KITCHEN",
+      "narration": "Friend asks where you are, you lie.",
+      "words": 8,
+      "sound": "Text whoosh",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 3.8,
+    "cuts": 20,
+    "avg_shot_s": 3.8,
+    "longest_shot_s": 6.0,
+    "camera_never_still": false,
+    "captions": "Center-aligned, large sans-serif, high contrast, synchronized with keywords.",
+    "voice": "Casual, fast-paced, urban storytelling tone.",
+    "music": "Muffled bass-heavy party music in the background."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Dazed boy in a purple hoodie.",
+      "acting": "Awkward, subtle facial twitches, clumsy."
+    },
+    {
+      "role": "mocker",
+      "look": "Muscular guy in a red cap.",
+      "acting": "Intimidating, dismissive, confused."
+    },
+    {
+      "role": "victim",
+      "look": "Black boy in a teal shirt.",
+      "acting": "Friendly, then bewildered."
+    }
+  ],
+  "locations": [
+    "Kitchen",
+    "Party room",
+    "Laundry room"
+  ],
+  "props_and_gags": [
+    "White and blue cup",
+    "Smartphone",
+    "Vibrating laundry dryer"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Simplified 3D party kitchen and laundry room."
+    ],
+    "secondary_characters": [
+      "One intimidating stranger, one unsuspecting friend."
+    ],
+    "props": [
+      "Smartphone with text interface, party cup."
+    ],
+    "effects": [
+      "Bloom for party lights, screen blur for 'high' effect."
+    ]
+  },
+  "recipe": [
+    "Identify a universal socially awkward fear.",
+    "Use a first-person confessional narrative style.",
+    "Center all captions for mobile readability.",
+    "Build tension through a physical journey (the walk).",
+    "Include an internal monologue detailing minor insecurities.",
+    "Use a 'hidden observer' twist.",
+    "Force the character to 'double down' on the mistake.",
+    "End in a secondary, isolated location for the final beat.",
+    "Keep camera angles simple and character-focused.",
+    "Maintain a high-energy, rapid delivery of dialogue."
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "url": "https://www.youtube.com/shorts/uXlCuLl9AFE",
+  "slot": "fence",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "Every Night My Neighbor Moves His Fence",
+  "duration_s": 67.5,
+  "why_viral": "Fast-paced surreal animation with escalating absurd gags. High visual interest using cross-section underground views. Satisfying revenge narrative that loops cleanly back to the start.",
+  "hook": {
+    "first_seconds": "Cross-section view shows neighbor hopping fence to shift it into protagonist's yard.",
+    "on_screen_text": "Every night, my neighbor moves his fence...",
+    "technique": "Absurd premise stated immediately with dynamic animation visual."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.0,
+      "what": "Neighbor shifts fence into narrator's yard at night."
+    },
+    {
+      "part": "setup",
+      "t0": 3.0,
+      "t1": 11.5,
+      "what": "Narrator notices yard items ending up on neighbor's side."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 11.5,
+      "t1": 25.5,
+      "what": "Narrator pulls post, reveals pressurized underground water, gives away yard."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 25.5,
+      "t1": 52.0,
+      "what": "Gnome flies into sky; neighbor tries sitting on geyser in hot tub and gets launched."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 52.0,
+      "t1": 61.5,
+      "what": "Neighbor monetizes hot tub geyser, refuses to return yard using signed contract."
+    },
+    {
+      "part": "payoff",
+      "t0": 61.5,
+      "t1": 67.5,
+      "what": "Narrator starts moving fence into neighbor's yard every night."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 3.0,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Older neighbor in floral shirt, pajamas narrator",
+      "where": "Suburban backyard",
+      "action": "Neighbor hops fence and shifts it into narrator's yard.",
+      "text": "Bottom center white text, 3-5 words",
+      "narration": "Neighbor shifts fence six inches into my yard every night.",
+      "words": 11,
+      "sound": "Fence slide, upbeat pop synth",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.0,
+      "t1": 6.0,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Garden gnome",
+      "where": "Grass lawn",
+      "action": "Fence shifts over gnome, putting it in neighbor's yard.",
+      "text": "Bottom center white text",
+      "narration": "Only notice when gnome ends up in his yard.",
+      "words": 10,
+      "sound": "Fence clatter, pop",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 6.0,
+      "t1": 8.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Neighbor laughing",
+      "where": "Neighbor's yard",
+      "action": "Neighbor laughs and claims fence was always there.",
+      "text": "Bottom center white text",
+      "narration": "Neighbor laughs and claims fence was always there.",
+      "words": 8,
+      "sound": "Laughter",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 8.5,
+      "t1": 11.5,
+      "shot": "wide",
+      "camera": "glide right",
+      "who": "Narrator yard items",
+      "where": "Backyard boundary",
+      "action": "Birdbath and apple tree get enclosed by moving fence.",
+      "text": "Bottom center white text",
+      "narration": "He gets my birdbath then my apple tree.",
+      "words": 8,
+      "sound": "Whoosh, fence move",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 11.5,
+      "t1": 15.5,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Narrator in striped pajamas",
+      "where": "Backyard at night",
+      "action": "Narrator sneaks out and pulls out fence post.",
+      "text": "Bottom center white text",
+      "narration": "Sneak out at midnight to move fence post back.",
+      "words": 11,
+      "sound": "Wood creak, grass steps",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 15.5,
+      "t1": 18.5,
+      "shot": "close",
+      "camera": "tilt down",
+      "who": "Underground hole cross-section",
+      "where": "Underground dirt",
+      "action": "Water underground growls and bubbles beneath hole.",
+      "text": "Bottom center white text",
+      "narration": "Something underground growls beneath post hole.",
+      "words": 6,
+      "sound": "Deep growl, water pressure",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 18.5,
+      "t1": 21.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Narrator",
+      "where": "Backyard hole",
+      "action": "Narrator plugs hole with garden gnome.",
+      "text": "Bottom center white text",
+      "narration": "Put gnome on hole quietly.",
+      "words": 7,
+      "sound": "Gnome thud",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 21.5,
+      "t1": 26.0,
+      "shot": "wide",
+      "camera": "pull out",
+      "who": "Narrator and neighbor",
+      "where": "Fence line",
+      "action": "Narrator shifts fence away and signs contract giving away yard.",
+      "text": "Bottom center white text",
+      "narration": "Give neighbor yard and sign contract.",
+      "words": 11,
+      "sound": "Scribble, paper rustle",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 26.0,
+      "t1": 30.0,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Narrator in bed",
+      "where": "Bedroom window at night",
+      "action": "Gnome shoots into sky on water jet outside window.",
+      "text": "Bottom center white text",
+      "narration": "Night comes, gnome flies past window on water spout.",
+      "words": 10,
+      "sound": "Geyser eruption, high whistle",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 30.0,
+      "t1": 39.0,
+      "shot": "wide",
+      "camera": "tilt up",
+      "who": "Neighbor",
+      "where": "Neighbor yard",
+      "action": "Neighbor places chair, grill, then hot tub over hole; all launch.",
+      "text": "Bottom center white text",
+      "narration": "Neighbor caps hole with chair, grill, then heavy hot tub.",
+      "words": 17,
+      "sound": "Explosive water blasts, crane pulley",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 39.0,
+      "t1": 48.0,
+      "shot": "medium",
+      "camera": "orbit",
+      "who": "Neighbor in hot tub",
+      "where": "Sky high above suburb",
+      "action": "Hot tub shoots into sky on top of massive geyser.",
+      "text": "Bottom center white text",
+      "narration": "Neighbor climbs into tub and launches high into sky.",
+      "words": 13,
+      "sound": "Water roar, seagulls, splash",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 48.0,
+      "t1": 53.0,
+      "shot": "wide",
+      "camera": "tilt down",
+      "who": "Narrator and sky-high neighbor",
+      "where": "Yard and sky",
+      "action": "Neighbor yells offer from sky, narrator shouts back.",
+      "text": "Bottom center white text",
+      "narration": "Neighbor shouts offer from sky; narrator taunts back.",
+      "words": 12,
+      "sound": "Distant shouting, echo",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 53.0,
+      "t1": 57.0,
+      "shot": "wide",
+      "camera": "glide right",
+      "who": "Neighbor and tourist crowd",
+      "where": "Neighbor's yard",
+      "action": "Crowd queues to ride geyser hot tub for $10.",
+      "text": "Bottom center white text",
+      "narration": "Tourists pay ten dollars to ride geyser hot tub.",
+      "words": 14,
+      "sound": "Crowd chatter, cash register chime",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 57.0,
+      "t1": 61.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Narrator and neighbor",
+      "where": "Fence line",
+      "action": "Narrator asks for yard back, neighbor shows signed paper.",
+      "text": "Bottom center white text",
+      "narration": "Ask for yard back; neighbor holds up contract.",
+      "words": 12,
+      "sound": "Paper flap, smug laugh",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 61.5,
+      "t1": 67.5,
+      "shot": "wide",
+      "camera": "glide left",
+      "who": "Narrator in pajamas, neighbor",
+      "where": "Fence line cross-section",
+      "action": "Narrator moves fence into neighbor's yard every night.",
+      "text": "Bottom center white text",
+      "narration": "Now move fence six inches into his yard every night.",
+      "words": 12,
+      "sound": "Fence clatter, gnome drop, end sting",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 2.5,
+    "cuts": 14,
+    "avg_shot_s": 4.8,
+    "longest_shot_s": 9.0,
+    "camera_never_still": true,
+    "captions": "Word-by-word highlighted centered white text.",
+    "voice": "Casual male narrator, clear energetic delivery.",
+    "music": "Upbeat quirky synth loop with sound effects for actions."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Young man in blue striped pajamas.",
+      "acting": "Receptive, sneaky, opportunistic."
+    },
+    {
+      "role": "mocker",
+      "look": "Elderly man with white hair, mustache, floral Hawaiian shirt, sunglasses.",
+      "acting": "Smug, greedy, confident."
+    }
+  ],
+  "locations": [
+    "Suburban backyard with underground cutaway view",
+    "Bedroom window interior"
+  ],
+  "props_and_gags": [
+    "White picket fence section",
+    "Garden gnome",
+    "Pressurized water geyser underground",
+    "Wooden hot tub",
+    "Signed contract paper",
+    "$10 ride sign"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Suburban backyard with ground cross-section",
+      "Simple bedroom window set"
+    ],
+    "secondary_characters": [
+      "Tourist crowd models"
+    ],
+    "props": [
+      "Picket fence",
+      "Gnome",
+      "Hot tub",
+      "Contract paper"
+    ],
+    "effects": [
+      "Pressurized water geyser particle effect",
+      "Item launch animation"
+    ]
+  },
+  "recipe": [
+    "Start with simple petty conflict between two neighbors.",
+    "Use subterranean cross-section to reveal hidden visual element.",
+    "Escalate petty feud into absurd high-stakes scenario.",
+    "Introduce unexpected magical/physical anomaly (water spout).",
+    "Have villain attempt to plug or monetize the anomaly.",
+    "Launch heavy objects into the sky for visual comedy.",
+    "Maintain fast narration with exact sync to visual beats.",
+    "Use word-by-word dynamic captions.",
+    "End with protagonist flipping original premise back onto villain."
+  ]
+}
