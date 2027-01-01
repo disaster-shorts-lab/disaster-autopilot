@@ -4125,6 +4125,58 @@
       "note": "Producción automática (GitHub) 18:00. QA superado (48.3 s, -14.1 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2027-01-04-night-fence-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 53207554046,
+      "render": {
+        "qa": "passed",
+        "duration_s": 71.5,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 66.7
+      },
+      "scheduled_at": "2027-01-04T14:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram"
+        ],
+        "youtube_via": null,
+        "due_at": "2027-01-04T12:57:43.000Z",
+        "publish_run": 53207554046
+      },
+      "note": "Producción automática (GitHub) 14:00. QA superado (71.5 s, -14.1 LUFS); redes: instagram ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2027-01-03-six-videos-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 53208513971,
+      "render": {
+        "qa": "passed",
+        "duration_s": 49.63,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 14.3
+      },
+      "scheduled_at": "2027-01-03T16:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2027-01-03T14:58:20.000Z",
+        "publish_run": 53208513971
+      },
+      "note": "Producción automática (GitHub) 16:00. QA superado (49.63 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     }
   ],
   "series_pending": []
