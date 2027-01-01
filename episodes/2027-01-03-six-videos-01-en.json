@@ -1,0 +1,942 @@
+{
+ "episode_id": "2027-01-03-six-videos-01-en",
+ "title": "When Your Friend Sends You 6 Videos From Last Night",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "disco",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "réplica del vídeo que mandó Luis el 1-1 (@nuvorasreels: el amigo que te manda los seis vídeos de anoche)",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "everyone",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Oh, my head. At least I didn't do anything dumb last night.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vcaa",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOUR FRIEND HAS",
+      "hi": "6 VIDEOS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Oh",
+      "bg": "toon_vcaa",
+      "insert": "plano",
+      "nudge": false,
+      "card": 1,
+      "music": "stop",
+      "title": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "At least",
+      "bg": "toon_vcab",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "dumb"
+      ],
+      "hit": true,
+      "tag": "SUNDAY 1:47 PM",
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "last night",
+      "bg": "toon_vcac",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "night"
+      ],
+      "hit": true,
+      "music": "stop",
+      "ping": {
+       "from": "BRO",
+       "msg": "Dude. Look what you did last night.",
+       "at": "m0+.3",
+       "more": "6 VIDEOS",
+       "more_at": "m0+.72",
+       "thumb": true,
+       "thumb_at": "m0+1.05",
+       "open_at": "m0+2.38"
+      }
+     }
+    ]
+   },
+   "seen": {
+    "videos": "smartphone"
+   }
+  },
+  {
+   "id": "s02",
+   "narration": "This is you, peeing on the bar at the club. And you asked the bartender to hold your drink.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vcad",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "This is you",
+      "bg": "toon_vcad",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bar"
+      ],
+      "film": {
+       "time": "2:08 AM",
+       "n": "1/6"
+      },
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you asked",
+      "bg": "toon_vcae",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bartender"
+      ],
+      "hit": true,
+      "music": false,
+      "film": {
+       "time": "2:08 AM",
+       "n": "1/6"
+      },
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "to hold",
+      "bg": "toon_vcaf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "drink"
+      ],
+      "hit": true,
+      "music": "stop",
+      "film": {
+       "time": "2:08 AM",
+       "n": "1/6"
+      },
+      "time_of_day": "night"
+     }
+    ],
+    "tune": "disco"
+   },
+   "says": [
+    {
+     "who": "bro",
+     "text": "This is you, peeing on the bar at the club. And you asked the bartender to hold your drink."
+    }
+   ],
+   "pause_before": 2.0,
+   "figurative": [
+    "drink"
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Here you are, running from the cops. They were giving you your wallet back, ^dumbass.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vcag",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Here you are",
+      "bg": "toon_vcag",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "cops"
+      ],
+      "film": {
+       "time": "2:24 AM",
+       "n": "2/6"
+      },
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "They were",
+      "bg": "toon_vcah",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "wallet"
+      ],
+      "hit": true,
+      "music": false,
+      "film": {
+       "time": "2:24 AM",
+       "n": "2/6",
+       "say": [
+        {
+         "t": "OPERATION: WALLET",
+         "at": "m0-.1"
+        }
+       ]
+      },
+      "time_of_day": "night"
+     }
+    ],
+    "tune": "carrera"
+   },
+   "says": [
+    {
+     "who": "bro",
+     "text": "Here you are, running from the cops. They were giving you your wallet back, ^dumbass."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Here you tried to fight the bouncer, after he kicked you out. The guy's seven feet tall. And you lost round one to your own zipper.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vcai",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Here you tried",
+      "bg": "toon_vcai",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bouncer"
+      ],
+      "film": {
+       "time": "2:39 AM",
+       "n": "3/6"
+      },
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "after he",
+      "bg": "toon_vcaj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "kicked"
+      ],
+      "hit": true,
+      "music": false,
+      "film": {
+       "time": "2:39 AM",
+       "n": "3/6"
+      },
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The guy's",
+      "bg": "toon_vcak",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "seven"
+      ],
+      "hit": true,
+      "music": "stop",
+      "film": {
+       "time": "2:39 AM",
+       "n": "3/6",
+       "say": [
+        {
+         "t": "7 FT",
+         "at": "m0"
+        }
+       ]
+      },
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you lost",
+      "bg": "toon_vcal",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "zipper"
+      ],
+      "hit": true,
+      "music": false,
+      "film": {
+       "time": "2:39 AM",
+       "n": "3/6",
+       "say": [
+        {
+         "t": "ZIPPER 1 - 0 YOU",
+         "at": "m0-.1"
+        }
+       ]
+      },
+      "time_of_day": "night"
+     }
+    ],
+    "tune": "duelo"
+   },
+   "says": [
+    {
+     "who": "bro",
+     "text": "Here you tried to fight the bouncer, after he kicked you out. The guy's seven feet tall. And you lost round one to your own zipper."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Here you tried to pay for a taco with your driver's license. And when it got declined, you flipped it over.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vcam",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Here you tried",
+      "bg": "toon_vcam",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "taco"
+      ],
+      "film": {
+       "time": "3:16 AM",
+       "n": "4/6"
+      },
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "with your",
+      "bg": "toon_vcan",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "license"
+      ],
+      "hit": true,
+      "music": false,
+      "film": {
+       "time": "3:16 AM",
+       "n": "4/6"
+      },
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And when",
+      "bg": "toon_vcao",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "declined",
+       "flipped"
+      ],
+      "hit": true,
+      "music": "stop",
+      "film": {
+       "time": "3:16 AM",
+       "n": "4/6"
+      }
+     }
+    ],
+    "tune": "humo"
+   },
+   "says": [
+    {
+     "who": "bro",
+     "text": "Here you tried to pay for a taco with your driver's license. And when it got declined, you flipped it over."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Here you are, hugging a roundabout. Because you needed emotional support.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vcap",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Here you are",
+      "bg": "toon_vcap",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "roundabout"
+      ],
+      "film": {
+       "time": "4:05 AM",
+       "n": "5/6"
+      },
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Because",
+      "bg": "toon_vcaq",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "emotional"
+      ],
+      "hit": true,
+      "music": "stop",
+      "film": {
+       "time": "4:05 AM",
+       "n": "5/6",
+       "say": [
+        {
+         "t": "\"YOU GET ME.\"",
+         "at": "m0"
+        }
+       ]
+      },
+      "time_of_day": "night"
+     }
+    ],
+    "tune": "bolero"
+   },
+   "says": [
+    {
+     "who": "bro",
+     "text": "Here you are, hugging a roundabout. Because you needed emotional support."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "And here, getting in the cab through the trunk. The driver said there's room up front. And you said no, that's where the engine goes.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vcar",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And here",
+      "bg": "toon_vcar",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "here"
+      ],
+      "film": {
+       "time": "4:32 AM",
+       "n": "6/6"
+      },
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "through",
+      "bg": "toon_vcas",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "trunk"
+      ],
+      "hit": true,
+      "music": false,
+      "film": {
+       "time": "4:32 AM",
+       "n": "6/6"
+      },
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The driver",
+      "bg": "toon_vcat",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "room"
+      ],
+      "hit": true,
+      "music": false,
+      "film": {
+       "time": "4:32 AM",
+       "n": "6/6"
+      },
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you said",
+      "bg": "toon_vcau",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "no",
+       "engine"
+      ],
+      "hit": true,
+      "music": "stop",
+      "film": {
+       "time": "4:32 AM",
+       "n": "6/6"
+      },
+      "time_of_day": "night"
+     }
+    ],
+    "tune": "patitas"
+   },
+   "says": [
+    {
+     "who": "bro",
+     "text": "And here, getting in the cab through the trunk. The driver said there's room up front. And you said no, that's where the engine goes."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "Okay. At least I didn't text my ex. No, ^dumbass. You sent her one cent. Unblock me.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vcav",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Okay",
+      "bg": "toon_vcav",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "least"
+      ],
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "No",
+      "bg": "toon_vcaw",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "No"
+      ],
+      "hit": true,
+      "music": "stop",
+      "ping": {
+       "from": "BRO",
+       "msg": "Sent you a screenshot.",
+       "at": 0.02
+      }
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You sent",
+      "bg": "toon_vcax",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "cent"
+      ],
+      "hit": true,
+      "music": false,
+      "ping": {
+       "at": 0.02,
+       "pay": {
+        "to": "TO: MY EX",
+        "time": "5:12 AM",
+        "amount": "$0.01",
+        "note": "Unblock me",
+        "amount_at": "m0-.1",
+        "note_at": "m0+.85"
+       }
+      }
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Unblock",
+      "bg": "toon_vcay",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Unblock"
+      ],
+      "hit": true,
+      "music": "stop",
+      "ping": {
+       "at": -2,
+       "pay": {
+        "to": "TO: MY EX",
+        "time": "5:12 AM",
+        "amount": "$0.01",
+        "note": "Unblock me",
+        "amount_at": -2,
+        "note_at": -2
+       }
+      },
+      "pause": 0.8
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "bro",
+     "text": "No, ^dumbass. You sent her one cent."
+    }
+   ],
+   "pause_before": 0.15
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿cuál de los seis vídeos es el peor?",
+ "end_hold": 1.4,
+ "nets": [
+  "instagram",
+  "youtube"
+ ]
+}

@@ -193,6 +193,12 @@
         "piece": true,
         "style": "A laid-back Australian kangaroo with a broad, friendly Aussie accent, chatty and completely matter-of-fact, passing on huge news over a garden fence."
       },
+      "bro": {
+        "name": "The best friend",
+        "voice": "Umbriel",
+        "piece": true,
+        "style": "Your best friend since high school, an American guy in his early thirties, talking over the shaky phone videos he filmed of you last night: casual, dry and quick, holding back a laugh, like he has waited all morning to send you these. He never shouts."
+      },
       "mocker": {
         "name": "Brayden",
         "voice": "Sadachbia",

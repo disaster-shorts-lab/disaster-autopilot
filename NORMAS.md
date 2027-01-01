@@ -1360,3 +1360,13 @@ Salido de mirar cuatro vídeos plano a plano: en uno de cada cuatro había un r�
 - **Ojos cerrados estando sentado o de pie**: `asleep: true` en el paso; tardan 0,9 s en cerrarse del todo desde que entra el paso. Para que ya estén cerrados con la frase, el paso empieza antes del plano (`t: -0.4`).
 - **Una cosa ancha, entera**: un rizo, una casa con sus cohetes o un anuncio se encuadran por su ancho en el momento más cerrado del plano (la cámara acaba un 10 % más cerca), no en el primero.
 - **El prefijo de dos letras de los sitios no se reutiliza**: al montar el del túnel se llevó por delante los 22 sitios del viaje de la compra (27-12). Antes de elegirlo, mirar que no haya otros con él.
+
+## 66. Lo que le llega al móvil y los vídeos de anoche (1-1-2027, el vídeo que mandó Luis: el amigo que te manda seis vídeos)
+
+- **Una escena grabada con el móvil** (`"film"` en el beat, `PhoneFilm.tsx`): `{"time": "2:08 AM", "n": "1/6", "say": [{"t": "OPERATION: WALLET", "at": "m0"}]}`. La hora con su punto rojo, «1/6» y hasta dos rótulos cortos que saltan en su palabra (`"red": true`, en rojo). El letrero grande del sitio va por debajo de y 0,16: si no, la hora lo tapa.
+- **Le llega algo** (`"ping"`): el mensaje (`from`, `msg` ≤ 40 letras, `more` «6 VIDEOS», `thumb` la miniatura que con `open_at` se abre hasta llenar la pantalla) o el aviso de un pago (`pay`: `to`, `time`, `amount`, `note` ≤ 16 letras, con `amount_at` y `note_at`). Con `at: -2` ya estaba puesto. Vibra y suena solo.
+- **Silencio de verdad mientras suena el móvil**: `pause_before` llega a 2,2 s si el último plano de la escena anterior lleva `ping`. Sin móvil, 0,8 como siempre.
+- **Quien cuenta sin salir**: una voz de `channel.json` con `"piece": true` (`bro`, el amigo que graba) habla si alguna pieza del plano lleva `voice: "bro"`; vale la propia cámara (`plano`).
+- **Piezas** (`Pieces45.ts`): `messy_room` (la cama deshecha; se sienta uno en el borde), `club_bar`, `club_door` (`sign: false`, sin letrero), `taco_stand`, `card_reader` (el datáfono: `tap`, `no`, `flip`, `tap2`, `no2`), `round_about` (desde arriba o de cerca), `cab_back` (el taxi por detrás; con `legs` cae él de cabeza en el maletero), `pee_arc`. Objeto `license`, chaqueta `outfit: {"kind": "zip"}` y gesto `zip` (pelearse con la cremallera).
+- **Mirar el móvil** es `hold_up` con el móvil y `glance: "right"`; `phone` es hablar por teléfono.
+- **Quien empieza el plano subido a algo ya está ahí en el primer fotograma** (`KitSets.play`): la altura del primer paso de `seq` vale desde que entra el plano. Antes subía medio segundo desde el suelo, atravesando el porche.
