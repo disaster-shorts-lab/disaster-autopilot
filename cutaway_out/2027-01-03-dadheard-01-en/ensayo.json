@@ -1,0 +1,101 @@
+{
+ "camera": {
+  "frames": 1449,
+  "still_pct": 7.0,
+  "longest_still_s": 1.9,
+  "longest_still_at": 1392,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.68
+ },
+ "bodies": [
+  {
+   "f": 1332,
+   "who": "dad#13",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "bed",
+   "cm": 13.2,
+   "n": 12,
+   "at": [
+    0.583,
+    0.4841,
+    -0.5692
+   ],
+   "shape": "Buffer",
+   "beat": 28,
+   "worst": 1344
+  }
+ ],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   48,
+   "PIZZA",
+   41,
+   2.8
+  ],
+  [
+   96,
+   "PIZZA",
+   55,
+   2.8
+  ],
+  [
+   288,
+   "PIZZA",
+   53,
+   2.4
+  ],
+  [
+   426,
+   "PIZZA",
+   43,
+   3.6
+  ]
+ ],
+ "veils": [],
+ "arms": [],
+ "held": [
+  [
+   1326,
+   2,
+   "hero",
+   "broom",
+   "el suelo",
+   5.6
+  ]
+ ],
+ "sunk": [],
+ "waists": [],
+ "masked": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": [
+   [
+    434,
+    "burst_door",
+    "burst_door",
+    4
+   ],
+   [
+    704,
+    "cuadro",
+    "cuadro",
+    1
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: cuerpo de dad#13 dentro de bed (13 cm) en 44.4 s «And nobody's»",
+  "ensayo: a hero, broom se le mete en el suelo (6 cm) en 44.2 s «And nobody's»",
+  "ensayo: burst_door y burst_door están en el mismo sitio y pueden parpadear en 14.5 s «What did»",
+  "ensayo: el letrero «PIZZA» se corta por el borde (55 %) en 3.2 s «You say»",
+  "ensayo: el letrero «PIZZA» se corta por el borde (53 %) en 9.6 s «You hear»",
+  "ensayo: el letrero «PIZZA» se corta por el borde (43 %) en 14.2 s «What did»"
+ ]
+}
