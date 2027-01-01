@@ -1,0 +1,27 @@
+{
+  "episode_id": "2027-01-03-six-videos-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b38325f4ded4d9c913492da",
+      "cover_s": 2.42
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b38325f5491fab35067b176",
+      "cover_s": 2.42
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "aGuAkwXEXy4",
+      "url": "https://youtube.com/shorts/aGuAkwXEXy4",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2027-01-03T14:58:20.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798845021/mayday/episodes/2027-01-03-six-videos-01-en/efa67af950f5c35c88eb.mp4"
+}
