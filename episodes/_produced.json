@@ -3346,7 +3346,7 @@
           "tiktok": "scheduled",
           "youtube": "direct"
         },
-        "confirm_tries": 2,
+        "confirm_tries": 3,
         "links": {
           "youtube": "https://youtube.com/shorts/D38wr961wdI"
         }
