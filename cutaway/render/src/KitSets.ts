@@ -77,6 +77,7 @@ import * as PM36 from "./Pieces36";
 import * as PM37 from "./Pieces37";
 import * as PM38 from "./Pieces38";
 import * as PM39 from "./Pieces39";
+import * as PM41 from "./Pieces41";
 import * as PM40 from "./Pieces40";
 import { buildSeat } from "./Seats";
 import { stunt } from "./Stunts";
@@ -2558,6 +2559,19 @@ export const PROPS: Record<string, PropFn> = {
   sink_block(A, k, x, z, ry, o) { PM39.sinkBlock(k, own(k, x, z, ry, o), o); void A; },
   window_sill(A, k, x, z, ry, o) { PM39.windowSill(k, own(k, x, z, ry, o), o); void A; },
   ruin_yard(A, k, x, z, ry, o) { PM39.ruinYard(k, own(k, x, z, ry, o), o); void A; },
+  bath_door(A, k, x, z, ry, o) { PM41.bathDoor(k, own(k, x, z, ry, o), o); void A; },
+  feet_meter(A, k, x, z, ry, o) { PM41.feetMeter(k, own(k, x, z, ry, o), o); void A; },
+  passport_page(A, k, x, z, ry, o) { PM41.passportPage(k, own(k, x, z, ry, o), o); void A; },
+  dryer_pal(A, k, x, z, ry, o) { PM41.dryerPal(k, own(k, x, z, ry, o), o); void A; },
+  laundry_nook(A, k, x, z, ry, o) { PM41.laundryNook(k, own(k, x, z, ry, o), o); void A; },
+  bus_door(A, k, x, z, ry, o) { PM41.busDoor(k, own(k, x, z, ry, o), o); void A; },
+  rear_window(A, k, x, z, ry, o) { PM41.rearWindow(k, own(k, x, z, ry, o), o); void A; },
+  iron_car(A, k, x, z, ry, o) { PM41.ironCar(k, own(k, x, z, ry, o), o); void A; },
+  mom_van(A, k, x, z, ry, o) { PM41.momVan(k, own(k, x, z, ry, o), o); void A; },
+  roll_by(A, k, x, z, ry, o) { PM41.rollBy(k, own(k, x, z, ry, o), o); void A; },
+  stop_light(A, k, x, z, ry, o) { PM41.stopLight(k, own(k, x, z, ry, o), o); void A; },
+  fly_slipper(A, k, x, z, ry, o) { PM41.flySlipper(k, own(k, x, z, ry, o), o); void A; },
+  brake_close(A, k, x, z, ry, o) { PM41.brakeClose(k, own(k, x, z, ry, o), o); void A; },
   hoodie_hall(A, k, x, z, ry, o) { PM35.hoodieHall(k, own(k, x, z, ry, o), o); void A; },
   one_hoodie(A, k, x, z, ry, o) { PM35.oneHoodie(k, own(k, x, z, ry, o), o); void A; },
   peep_hole(A, k, x, z, ry, o) { PM35.peepHole(k, own(k, x, z, ry, o), o); void A; },
