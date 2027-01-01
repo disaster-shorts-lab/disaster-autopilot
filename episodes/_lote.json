@@ -26,25 +26,25 @@
   {
    "episode": "episodes/2027-01-03-six-videos-01-en.json",
    "slot": "16:00",
-   "sha": "3d3351c9ce650ca9b98d44750430d9174b17f943",
+   "sha": "0925a57320ef9e123f1109793a6781c25bebc34e",
    "key": ""
   },
   {
    "episode": "episodes/2027-01-04-night-fence-01-en.json",
    "slot": "14:00",
-   "sha": "3d3351c9ce650ca9b98d44750430d9174b17f943",
+   "sha": "0925a57320ef9e123f1109793a6781c25bebc34e",
    "key": "pruebas"
   },
   {
    "episode": "episodes/2027-01-04-ex-porch-01-en.json",
    "slot": "18:00",
-   "sha": "3d3351c9ce650ca9b98d44750430d9174b17f943",
+   "sha": "0925a57320ef9e123f1109793a6781c25bebc34e",
    "key": "pruebas"
   },
   {
    "episode": "episodes/2027-01-04-pie-guy-01-en.json",
    "slot": "16:00",
-   "sha": "3d3351c9ce650ca9b98d44750430d9174b17f943",
+   "sha": "0925a57320ef9e123f1109793a6781c25bebc34e",
    "key": ""
   }
  ]
