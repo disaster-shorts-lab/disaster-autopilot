@@ -1,0 +1,138 @@
+{
+  "episode_id": "2027-01-04-pie-guy-01-en",
+  "title": "What If You Ordered A Pie For Your Neighbor's Face?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-lite-tts",
+  "alignment": "forced",
+  "alignment_match": 0.986,
+  "duration_s": 69.17,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 4.83
+    },
+    {
+      "id": "s02",
+      "start_s": 4.83,
+      "seconds": 6.37
+    },
+    {
+      "id": "s03",
+      "start_s": 11.2,
+      "seconds": 2.93
+    },
+    {
+      "id": "s04",
+      "start_s": 14.13,
+      "seconds": 4.47
+    },
+    {
+      "id": "s05",
+      "start_s": 18.6,
+      "seconds": 4.13
+    },
+    {
+      "id": "s06",
+      "start_s": 22.73,
+      "seconds": 4.97
+    },
+    {
+      "id": "s07",
+      "start_s": 27.7,
+      "seconds": 3.23
+    },
+    {
+      "id": "s08",
+      "start_s": 30.93,
+      "seconds": 3.63
+    },
+    {
+      "id": "s09",
+      "start_s": 34.57,
+      "seconds": 4.17
+    },
+    {
+      "id": "s10",
+      "start_s": 38.73,
+      "seconds": 2.57
+    },
+    {
+      "id": "s11",
+      "start_s": 41.3,
+      "seconds": 4.3
+    },
+    {
+      "id": "s12",
+      "start_s": 45.6,
+      "seconds": 6.03
+    },
+    {
+      "id": "s13",
+      "start_s": 51.63,
+      "seconds": 2.33
+    },
+    {
+      "id": "s14",
+      "start_s": 53.97,
+      "seconds": 4.2
+    },
+    {
+      "id": "s15",
+      "start_s": 58.17,
+      "seconds": 3.73
+    },
+    {
+      "id": "s16",
+      "start_s": 61.9,
+      "seconds": 7.27
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 17 (objetivo <= 12)",
+      "color: sombras grises de 62.5 a 63.5 s"
+    ],
+    "motion": {
+      "any_moving_pct": 95.4,
+      "local_moving_pct": 92.4,
+      "dead_pct": 4.6,
+      "longest_dead_s": 0.47,
+      "moving_area_pct": 13.7,
+      "composition_change_s": 2.47,
+      "hard_cuts": 17
+    },
+    "color": {
+      "claridad": 61.7,
+      "contraste": 21.4,
+      "negro %": 1.3,
+      "quemado %": 2.2,
+      "color": 30.5,
+      "sombra": 10.3
+    },
+    "duration_s": 69.17,
+    "lufs": -14.2,
+    "size_mb": 65.3,
+    "flashes": [],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 73,
+    "draw_s": 69.2,
+    "keep_s": 0.0
+  },
+  "commit": "0925a57320ef9e123f1109793a6781c25bebc34e",
+  "audio_sync": {
+    "cuts": 15,
+    "on_beat_pct": 86.7,
+    "median_offset_ms": 54
+  }
+}
