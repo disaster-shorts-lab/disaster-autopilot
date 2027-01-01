@@ -1303,5 +1303,8 @@
  "comment_hook": "¿lo dejarías ahí arriba o le bajarías?",
  "end_hold": 1.5,
  "prueba": true,
- "lane": "test"
+ "lane": "test",
+ "nets": [
+  "instagram"
+ ]
 }

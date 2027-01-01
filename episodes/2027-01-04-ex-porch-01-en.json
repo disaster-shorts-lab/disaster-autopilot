@@ -1,0 +1,1030 @@
+{
+ "episode_id": "2027-01-04-ex-porch-01-en",
+ "title": "POV: Your Crazy Ex Wants To Move Back In",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "tango",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "réplica del viral de la ex que vuelve: la lista de siete cosas, la lotería y lo que pasa por debajo de la puerta",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Your crazy ex is on your porch. Hi, baby!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vbaa",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOUR CRAZY EX",
+      "hi": "WANTS TO MOVE BACK IN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your crazy",
+      "bg": "toon_vbaa",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "porch"
+      ],
+      "card": 1,
+      "title": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Hi, baby",
+      "bg": "toon_vbab",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "baby"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "Hi, baby!"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "You say, we broke up eight months ago. I'm moving back in!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vbac",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say, we",
+      "bg": "toon_vbac",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "eight"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "I'm moving",
+      "bg": "toon_vbad",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "moving"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "I'm moving back in!"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "You say, I've got a list.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vbae",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say, I've",
+      "bg": "toon_vbae",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "list"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s04",
+   "narration": "One. You left me for my grandpa.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vbaf",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "One. You left",
+      "bg": "toon_vbaf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "grandpa"
+      ],
+      "hit": true,
+      "tag": "#1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05",
+   "narration": "Two. You sold my mom nine hundred candles. She says, nobody's perfect!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vbag",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Two. You sold",
+      "bg": "toon_vbag",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "candles"
+      ],
+      "hit": true,
+      "tag": "#2"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She says, nobody's",
+      "bg": "toon_vbah",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "perfect"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "nobody's perfect!"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Three. You filled my kitchen with frogs.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vbai",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Three. You filled",
+      "bg": "toon_vbai",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "frogs"
+      ],
+      "hit": true,
+      "tag": "#3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s07",
+   "narration": "Four. You mailed my motorcycle to Mongolia.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vbaj",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Four. You mailed",
+      "bg": "toon_vbaj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "motorcycle"
+      ],
+      "hit": true,
+      "tag": "#4"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "narration": "Five. I had to move to Iceland. I was Bjorn for six weeks.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vbak",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Five. I had",
+      "bg": "toon_vbak",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "iceland"
+      ],
+      "hit": true,
+      "tag": "#5",
+      "weather": "snow"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "I was",
+      "bg": "toon_vbal",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bjorn"
+      ],
+      "hit": true,
+      "weather": "snow",
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s09",
+   "narration": "Six. You put my face on a bus. He cries at commercials.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vbam",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Six. You put",
+      "bg": "toon_vbam",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bus"
+      ],
+      "hit": true,
+      "tag": "#6"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He cries",
+      "bg": "toon_vban",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "cries"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "Seven. I'm banned from the petting zoo. What did you tell the goats?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vbao",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Seven. I'm",
+      "bg": "toon_vbao",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "banned"
+      ],
+      "hit": true,
+      "tag": "#7"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "What did",
+      "bg": "toon_vbap",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "goats"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "And she blows a party horn. Congrats on the lottery!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vbaq",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And she",
+      "bg": "toon_vbaq",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "blows"
+      ],
+      "hit": true,
+      "music": false,
+      "shows": "party"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Congrats",
+      "bg": "toon_vbar",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "lottery"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "Congrats on the lottery!"
+    }
+   ],
+   "figurative": [
+    "party"
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "There it is. You say, what if I was broke?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vbas",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "There it",
+      "bg": "toon_vbas",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "there"
+      ],
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say, what",
+      "bg": "toon_vbat",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "broke"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "She looks at her suitcase. She looks at her car.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vbau",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She looks at her suit",
+      "bg": "toon_vbau",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "suitcase"
+      ],
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "She looks at her car",
+      "bg": "toon_vbav",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "car"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "So you close the door. And you split the money with her mom. And her sister. They earned it.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vbaw",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you close",
+      "bg": "toon_vbaw",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "door"
+      ],
+      "hit": true,
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you split",
+      "bg": "toon_vbax",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "money",
+       "mom",
+       "sister"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "They earned",
+      "bg": "toon_vbay",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "earned"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s15",
+   "narration": "And then she knocks. Do I get anything?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vbaz",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And then she",
+      "bg": "toon_vbaz",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "knocks"
+      ],
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "girlfriend",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Do I",
+      "bg": "toon_vbba",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "anything"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "girlfriend",
+     "text": "Do I get anything?"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "So you slide something under the door. It's a frog.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vbbb",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you slide",
+      "bg": "toon_vbbb",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "slide"
+      ],
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's a frog",
+      "bg": "toon_vbbc",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "frog"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿cuál de las siete te parece peor?",
+ "end_hold": 1.6,
+ "prueba": true,
+ "lane": "test"
+}

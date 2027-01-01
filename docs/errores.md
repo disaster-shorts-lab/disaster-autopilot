@@ -664,3 +664,7 @@ vídeo por bueno, repasar la lista entera.
 | 1-1 | «RICO'S», «LE CAKE» y el cartel de «FREE CAKE», cortados por el borde en doce planos de un vídeo: lo escrito con `drawn` no eran letras para nadie | `Words.signsFor`; `test_a_drawn_sign_is_moved_in_one_piece` y el aviso `cartel cortado` del ensayo |
 | 1-1 | «The back seat»: un sofá delante de la pared lisa de una habitación, con su lámpara en el techo | `Cabin.ts`; `test_sitting_in_a_car_looks_like_the_inside_of_a_car` |
 | 1-1 | La mesa de la vela rehecha pisaba a quien se sienta en «datebistro», y se descubrió ya en `main`: la norma de los escenarios paraba en la primera mitad que fallaba | La mesa, a 42 cm; `test_world_rules` junta las dos mitades antes de quejarse |
+| 1-1 | Platos, cubos, campanas y una caldera que no se veían: en `turn(…)` los lados del torno y el grosor de la línea estaban cambiados de sitio | `test_lathes_have_sides` |
+| 1-1 | Al montar un vídeo nuevo con un prefijo ya usado se borraron los 22 sitios de otro ya publicado | El generador solo quita los suyos (cuatro letras); `test_every_episode_in_repo_is_valid` |
+| 1-1 | Césped y tierra, suelo y losa, suelo y techo en el mismo sitio exacto: parpadean al moverse la cámara | El aviso «PUEDE PARPADEAR» del ensayo, mirado en cada vídeo antes de la hoja de planos |
+| 1-1 | La prueba del giro de cámara fallaba con cuarenta planos de una carrera seguidos, que se miran de frente a propósito | `test_the_camera_goes_a_bit_to_the_side_without_hiding_anybody` mide solo planos que pueden girar |
