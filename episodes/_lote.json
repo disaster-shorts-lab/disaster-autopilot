@@ -1,24 +1,27 @@
 {
  "date": "2027-01-02",
- "launched": null,
+ "launched": "2027-01-01T19:41:37+00:00",
  "items": [
   {
    "episode": "episodes/2027-01-03-suntower-01-en.json",
    "slot": "14:00",
    "sha": "5dcc5c62a00bfd4a3577a7b605fe558773e83259",
-   "key": "pruebas"
+   "key": "pruebas",
+   "veces": 1
   },
   {
    "episode": "episodes/2027-01-03-funeral-01-en.json",
    "slot": "16:00",
    "sha": "5dcc5c62a00bfd4a3577a7b605fe558773e83259",
-   "key": "pruebas"
+   "key": "pruebas",
+   "veces": 1
   },
   {
    "episode": "episodes/2027-01-03-dadheard-01-en.json",
    "slot": "18:00",
    "sha": "5dcc5c62a00bfd4a3577a7b605fe558773e83259",
-   "key": "pruebas"
+   "key": "pruebas",
+   "veces": 1
   }
  ]
 }
