@@ -1,6 +1,6 @@
 {
  "date": "2027-01-02",
- "launched": null,
+ "launched": "2027-01-01T22:12:34+00:00",
  "items": [
   {
    "episode": "episodes/2027-01-03-suntower-01-en.json",
@@ -27,25 +27,29 @@
    "episode": "episodes/2027-01-03-six-videos-01-en.json",
    "slot": "16:00",
    "sha": "0925a57320ef9e123f1109793a6781c25bebc34e",
-   "key": ""
+   "key": "",
+   "veces": 1
   },
   {
    "episode": "episodes/2027-01-04-night-fence-01-en.json",
    "slot": "14:00",
    "sha": "0925a57320ef9e123f1109793a6781c25bebc34e",
-   "key": "pruebas"
+   "key": "pruebas",
+   "veces": 1
   },
   {
    "episode": "episodes/2027-01-04-ex-porch-01-en.json",
    "slot": "18:00",
    "sha": "0925a57320ef9e123f1109793a6781c25bebc34e",
-   "key": "pruebas"
+   "key": "pruebas",
+   "veces": 1
   },
   {
    "episode": "episodes/2027-01-04-pie-guy-01-en.json",
    "slot": "16:00",
    "sha": "0925a57320ef9e123f1109793a6781c25bebc34e",
-   "key": ""
+   "key": "",
+   "veces": 1
   }
  ]
 }
