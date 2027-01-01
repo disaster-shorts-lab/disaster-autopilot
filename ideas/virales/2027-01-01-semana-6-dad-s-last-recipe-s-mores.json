@@ -1,0 +1,403 @@
+{
+  "url": "https://www.youtube.com/shorts/JJbh-wfk7sg",
+  "slot": "semana-6",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "Dad's Last Recipe S'mores",
+  "duration_s": 47.4,
+  "why_viral": "Absurd body horror parody of family tragedy. Rapid escalation from sacrifice to corporate greed. Surprising visual gags with food physics.",
+  "hook": {
+    "first_seconds": "Buff marshmallow man screams about popping while family watches.",
+    "on_screen_text": "None",
+    "technique": "Visual shock and high-stakes immediate conflict."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.2,
+      "what": "Marshmallow man expands and warns family."
+    },
+    {
+      "part": "setup",
+      "t0": 3.2,
+      "t1": 7.3,
+      "what": "He explodes into a pile of toasted s'mores."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 7.3,
+      "t1": 15.6,
+      "what": "Wife tastes the remains and finds him delicious."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 15.6,
+      "t1": 32.5,
+      "what": "Family turns the tragedy into a profitable business."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 32.5,
+      "t1": 42.4,
+      "what": "Production manager reports a shortage of 'dad' filling."
+    },
+    {
+      "part": "payoff",
+      "t0": 42.4,
+      "t1": 47.4,
+      "what": "Wife rejects honey substitute due to lack of stretch."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 1.2,
+      "shot": "medium",
+      "camera": "shake",
+      "who": "Buff marshmallow man in apron",
+      "where": "Backyard",
+      "action": "Struggling against expansion",
+      "text": "None",
+      "words": 4,
+      "narration": "Man says he is about to pop.",
+      "sound": "Stretching sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.2,
+      "t1": 3.2,
+      "shot": "medium",
+      "camera": "shake",
+      "who": "Marshmallow man and family",
+      "where": "Backyard",
+      "action": "Stretching skin, family watches in horror",
+      "text": "None",
+      "words": 4,
+      "narration": "Tells kids to get inside.",
+      "sound": "Tearing sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.2,
+      "t1": 5.0,
+      "shot": "extreme close",
+      "camera": "zoom punch",
+      "who": "Marshmallow skin",
+      "where": "Backyard",
+      "action": "Skin turns golden and bubbles",
+      "text": "None",
+      "words": 0,
+      "narration": "No narration.",
+      "sound": "Sizzling",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.0,
+      "t1": 7.3,
+      "shot": "medium",
+      "camera": "pull out",
+      "who": "Wife and children",
+      "where": "Backyard table",
+      "action": "Huge pile of s'mores appears",
+      "text": "None",
+      "words": 0,
+      "narration": "No narration.",
+      "sound": "Explosion",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 7.3,
+      "t1": 10.9,
+      "shot": "two-shot",
+      "camera": "static",
+      "who": "Wife and marshmallow child",
+      "where": "Table",
+      "action": "Wife weeps over s'mores",
+      "text": "None",
+      "words": 6,
+      "narration": "Wife wonders how to feed children.",
+      "sound": "Crying",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 10.9,
+      "t1": 12.8,
+      "shot": "extreme close",
+      "camera": "push in",
+      "who": "S'more",
+      "where": "Hand",
+      "action": "Caramelized honey drips",
+      "text": "None",
+      "words": 0,
+      "narration": "No narration.",
+      "sound": "Glugging",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 12.8,
+      "t1": 14.3,
+      "shot": "close",
+      "camera": "static",
+      "who": "Wife",
+      "where": "Table",
+      "action": "Takes a massive bite with stretch",
+      "text": "None",
+      "words": 0,
+      "narration": "No narration.",
+      "sound": "Chewing",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 14.3,
+      "t1": 16.5,
+      "shot": "close",
+      "camera": "static",
+      "who": "Wife",
+      "where": "Table",
+      "action": "Surprised expression",
+      "text": "None",
+      "words": 4,
+      "narration": "Calls the husband delicious.",
+      "sound": "Ding",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 16.5,
+      "t1": 18.2,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Wife and kids",
+      "where": "Table",
+      "action": "Wife excitedly prepares another s'more",
+      "text": "None",
+      "words": 4,
+      "narration": "Kids accuse her of eating dad.",
+      "sound": "Placing food",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 18.2,
+      "t1": 20.3,
+      "shot": "close",
+      "camera": "static",
+      "who": "Wife",
+      "where": "Table",
+      "action": "Greedy smile with tears",
+      "text": "None",
+      "words": 4,
+      "narration": "Declares they will be rich.",
+      "sound": "Cash register",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 20.3,
+      "t1": 23.6,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Wife and Apple Customer",
+      "where": "Outdoor market",
+      "action": "Selling s'mores at a stand",
+      "text": "Dad's Last Recipe",
+      "words": 6,
+      "narration": "Wife hawk's s'mores for ten dollars.",
+      "sound": "Market chatter",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 23.6,
+      "t1": 26.2,
+      "shot": "close",
+      "camera": "static",
+      "who": "Wife",
+      "where": "Stand",
+      "action": "Fakes sadness while handing box",
+      "text": "None",
+      "words": 6,
+      "narration": "Claims it was his dying wish.",
+      "sound": "Sad violin",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 26.2,
+      "t1": 28.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Apple woman",
+      "where": "Stand",
+      "action": "Tips wife generously",
+      "text": "None",
+      "words": 4,
+      "narration": "Tells her to keep change.",
+      "sound": "Paper rustle",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 28.0,
+      "t1": 30.6,
+      "shot": "insert",
+      "camera": "static",
+      "who": "Wife's hands",
+      "where": "Stand",
+      "action": "Putting cash in a full box",
+      "text": "None",
+      "words": 0,
+      "narration": "No narration.",
+      "sound": "Money sounds",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 30.6,
+      "t1": 32.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Wife and Marshmallow kid",
+      "where": "Stand",
+      "action": "Counting money, kid looks worried",
+      "text": "None",
+      "words": 5,
+      "narration": "Kid repeats dad's warning.",
+      "sound": "None",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 32.5,
+      "t1": 36.4,
+      "shot": "close",
+      "camera": "static",
+      "who": "Hands and bowl",
+      "where": "Factory",
+      "action": "Mixing marshmallows and honey",
+      "text": "One month later",
+      "words": 0,
+      "narration": "No narration.",
+      "sound": "Stirring",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 36.4,
+      "t1": 40.5,
+      "shot": "two-shot",
+      "camera": "push in",
+      "who": "Pear manager and Business Wife",
+      "where": "Office",
+      "action": "Manager shows empty jar",
+      "text": "10,000 boxes due",
+      "words": 7,
+      "narration": "Reports they are out of filling.",
+      "sound": "Industrial hum",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 40.5,
+      "t1": 42.4,
+      "shot": "close",
+      "camera": "static",
+      "who": "Wife",
+      "where": "Office",
+      "action": "Orders use of regular honey",
+      "text": "None",
+      "words": 3,
+      "narration": "Demands honey substitute.",
+      "sound": "Sharp sting",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 42.4,
+      "t1": 45.4,
+      "shot": "close",
+      "camera": "static",
+      "who": "Pear man hands",
+      "where": "Office",
+      "action": "Pulls s'more apart, no stretch",
+      "text": "Honey",
+      "words": 3,
+      "narration": "Notes lack of stretch.",
+      "sound": "Snap",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 45.4,
+      "t1": 47.4,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Wife and Pear man",
+      "where": "Office",
+      "action": "Wife looks frustrated at jar",
+      "text": "None",
+      "words": 0,
+      "narration": "No narration.",
+      "sound": "None",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 2.2,
+    "cuts": 19,
+    "avg_shot_s": 2.4,
+    "longest_shot_s": 4.1,
+    "camera_never_still": false,
+    "captions": "Minimal text for time jumps or signage.",
+    "voice": "Dramatic, high-pitched, fast-paced character dialogue.",
+    "music": "Emotional swells followed by upbeat corporate/market music."
+  },
+  "characters": [
+    {
+      "role": "victim",
+      "look": "Giant buff marshmallow man",
+      "acting": "Terrified, then explodes into food."
+    },
+    {
+      "role": "hero",
+      "look": "Ambitious woman in apron/suit",
+      "acting": "Mournful transition to ruthless businesswoman."
+    },
+    {
+      "role": "mocker",
+      "look": "Skeptical Pear manager",
+      "acting": "Deadpan and technical."
+    }
+  ],
+  "locations": [
+    "Backyard garden",
+    "Outdoor farmer's market",
+    "Sleek corporate office"
+  ],
+  "props_and_gags": [
+    "Marshmallow man exploding into s'mores",
+    "Long gooey cheese-pull effect with marshmallow",
+    "Cash box full of bills",
+    "Pear and Apple fruit people"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Suburban backyard",
+      "Market stall",
+      "Modern office"
+    ],
+    "secondary_characters": [
+      "Anthropomorphic fruit people",
+      "Marshmallow children"
+    ],
+    "props": [
+      "Gooey s'mores",
+      "Honey jars",
+      "Money briefcase"
+    ],
+    "effects": [
+      "Food physics explosion",
+      "Fluid simulation for honey/marshmallow"
+    ]
+  },
+  "recipe": [
+    "Start with a high-stakes physical transformation.",
+    "Turn a tragic moment into a food-based punchline.",
+    "Use extreme close-ups on food texture (ASMR visual style).",
+    "Pivot instantly from mourning to greed.",
+    "Incorporate a 'success montage' or business time-skip.",
+    "Introduce a 'production crisis' related to the original tragedy.",
+    "Use anthropomorphic food/object characters for variety.",
+    "End on a technical failure of the 'product'.",
+    "Maintain high-energy voice acting throughout.",
+    "Match visual 'stretch' or 'crunch' with exaggerated SFX."
+  ]
+}

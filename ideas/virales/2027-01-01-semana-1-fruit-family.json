@@ -1,0 +1,252 @@
+{
+  "url": "https://www.youtube.com/shorts/dtVF1aMyxdE",
+  "slot": "semana-1",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "Fruit Family",
+  "duration_s": 70.8,
+  "why_viral": "Fast-paced visual storytelling with high-contrast gelatin characters. Shocking initial premise of extracting stomach jelly transitions into a revenge and business rivalry storyline. Constant progression and satisfying resolution keep viewers engaged.",
+  "hook": {
+    "first_seconds": "Red jelly character squeezes stomach jelly from mother into a bowl.",
+    "on_screen_text": "Fruit Family",
+    "technique": "Gross-out transformation visual hook with instant narrative conflict."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 6.0,
+      "what": "Mother gets stomach jelly forcibly squeezed out to lose weight."
+    },
+    {
+      "part": "setup",
+      "t0": 6.0,
+      "t1": 18.5,
+      "what": "Daughter bakes extracted jelly into desserts and tests their bounce."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 18.5,
+      "t1": 30.0,
+      "what": "Desserts sell out rapidly; corporate buyer offers huge contract."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 30.0,
+      "t1": 41.0,
+      "what": "Mother discovers her body parts were sold and demands her jelly back."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 41.0,
+      "t1": 52.0,
+      "what": "Mother pairs with cube husband to plan revenge business takeover."
+    },
+    {
+      "part": "payoff",
+      "t0": 52.0,
+      "t1": 62.0,
+      "what": "Confrontation ends with stealing the shop key from daughter."
+    },
+    {
+      "part": "loop",
+      "t0": 62.0,
+      "t1": 70.8,
+      "what": "Mother opens successful weight-loss jelly booth."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 6.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Red jelly daughter and pink jelly mother",
+      "where": "Kitchen",
+      "action": "Daughter squeezes jelly out of mother's abdomen into bowl.",
+      "text": "Fruit Family, top banner",
+      "narration": "Mother complains while daughter squeezes belly jelly for weight loss.",
+      "words": 10,
+      "sound": "Squishy sound effects, dialogue",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 6.0,
+      "t1": 13.5,
+      "shot": "medium close",
+      "camera": "static",
+      "who": "Red jelly daughter",
+      "where": "Kitchen",
+      "action": "Pours jelly into muffin pan molds.",
+      "text": "Fruit Family",
+      "narration": "Daughter rejoices over free jelly batch.",
+      "words": 8,
+      "sound": "Slime squish, cheerful voice",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 13.5,
+      "t1": 18.5,
+      "shot": "close",
+      "camera": "static",
+      "who": "Red jelly daughter",
+      "where": "Kitchen / Fridge",
+      "action": "Takes chilled jelly cakes out and tests bounce.",
+      "text": "Fruit Family",
+      "narration": "Admires bouncy finished jelly treats.",
+      "words": 6,
+      "sound": "Bounce sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 18.5,
+      "t1": 25.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Purple jelly customer, blue jelly customer, red daughter",
+      "where": "Store counter",
+      "action": "Customers buy and devour jelly treats eagerly.",
+      "text": "Fruit Family",
+      "narration": "Customers rave about delicious bouncy jelly.",
+      "words": 9,
+      "sound": "Eating sfx, cash register",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 25.0,
+      "t1": 30.0,
+      "shot": "two-shot",
+      "camera": "static",
+      "who": "Pineapple executive, red daughter",
+      "where": "Store counter",
+      "action": "Executive offers full jar of cash for mass production.",
+      "text": "Fruit Family",
+      "narration": "Executive offers contract for nationwide stores.",
+      "words": 7,
+      "sound": "Money jar clang",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 30.0,
+      "t1": 41.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Pink jelly mother, red daughter",
+      "where": "Store counter",
+      "action": "Mother confronts daughter for selling her body jelly.",
+      "text": "Fruit Family",
+      "narration": "Mother demands jelly back; daughter refuses refund.",
+      "words": 11,
+      "sound": "Angry dialogue",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 41.0,
+      "t1": 52.0,
+      "shot": "two-shot",
+      "camera": "static",
+      "who": "Pink jelly mother, square jelly man",
+      "where": "Outside shop",
+      "action": "They plot to takeover shop and split profit half each.",
+      "text": "Fruit Family",
+      "narration": "Mother and husband plan business takeover.",
+      "words": 8,
+      "sound": "Whispering dialogue",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 52.0,
+      "t1": 62.0,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Pink mother, square man, red daughter",
+      "where": "Store counter",
+      "action": "Argue, daughter gets knocked down, square man steals key.",
+      "text": "Fruit Family",
+      "narration": "They confront daughter, knock her down, and grab shop key.",
+      "words": 10,
+      "sound": "Smash sfx, key jingling",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 62.0,
+      "t1": 70.8,
+      "shot": "wide",
+      "camera": "glide right",
+      "who": "Pink mother, customer queue",
+      "where": "Street booth",
+      "action": "Mother shows before/after poster and sells weight-loss jelly to long line.",
+      "text": "Fruit Family",
+      "narration": "Mother launches successful weight-loss jelly stand.",
+      "words": 7,
+      "sound": "Cheering crowd sfx",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 2.1,
+    "cuts": 8,
+    "avg_shot_s": 7.8,
+    "longest_shot_s": 11.0,
+    "camera_never_still": false,
+    "captions": "No word captions; narrative delivered via character voiceover dubbed audio.",
+    "voice": "Animated character dubbing, expressive, high energy.",
+    "music": "Background instrumental driving comedic pacing."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Pink translucent jelly woman with curly hair",
+      "acting": "Expressive pain, indignation, eventual triumph"
+    },
+    {
+      "role": "mocker",
+      "look": "Red translucent jelly woman in apron",
+      "acting": "Greedy, smug, opportunistic"
+    },
+    {
+      "role": "victim",
+      "look": "Square red jelly man in vest",
+      "acting": "Cooperative, aggressive supporter"
+    }
+  ],
+  "locations": [
+    "Kitchen",
+    "Bakery store counter",
+    "Street storefront"
+  ],
+  "props_and_gags": [
+    "Abdomen jelly squishing",
+    "Muffin pan jelly mold",
+    "Money jar full of cash",
+    "Weight loss before/after poster"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Stylized kitchen set",
+      "Store counter booth"
+    ],
+    "secondary_characters": [
+      "Pineapple suit customer",
+      "Purple and blue fruit customers"
+    ],
+    "props": [
+      "Jelly tray",
+      "Cash jar",
+      "Shop key",
+      "Before/after poster"
+    ],
+    "effects": [
+      "Gelatin deform visual fx",
+      "Squish sound design"
+    ]
+  },
+  "recipe": [
+    "Start with absurd body-morphing action as hook.",
+    "Turn physical material into commercial product immediately.",
+    "Show rapid success and financial greed.",
+    "Introduce conflict over ownership/origin of product.",
+    "Form alliance for revenge.",
+    "Execute swift physical confrontation to turn tables.",
+    "Conclude with triumphant alternative business setup."
+  ]
+}

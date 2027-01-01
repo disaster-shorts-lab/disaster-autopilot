@@ -1,0 +1,331 @@
+{
+  "url": "https://www.youtube.com/shorts/2-nE27lYVZ0",
+  "slot": "semana-2",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "When try to impress family on new year",
+  "duration_s": 21.5,
+  "why_viral": "Leverages Roblox aesthetics and relatable holiday fails. Fast-paced rhythmic editing and physical comedy keep viewers engaged through rapid-fire visual gags.",
+  "hook": {
+    "first_seconds": "Roblox family sits on a couch while upbeat music plays.",
+    "on_screen_text": "When try to impress family on new year",
+    "technique": "Relatable family premise with energetic music."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.0,
+      "what": "Scene setup and character entry."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 3.0,
+      "t1": 9.4,
+      "what": "First character's firework fails pathetically on the floor."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 9.4,
+      "t1": 14.4,
+      "what": "Second character succeeds with a beautiful aerial display."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 14.4,
+      "t1": 19.5,
+      "what": "Third attempt ends in chaotic explosion and character injury."
+    },
+    {
+      "part": "payoff",
+      "t0": 19.5,
+      "t1": 21.5,
+      "what": "Surprise close-up of a shocked cat-headed character."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 1.8,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Red-haired girl and family",
+      "where": "Living room",
+      "action": "Girl poses in front of seated family",
+      "text": "When try to impress family on new year",
+      "narration": "None",
+      "words": 0,
+      "sound": "Upbeat drums",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.8,
+      "t1": 3.0,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Sunglasses character",
+      "where": "Hallway",
+      "action": "Walks confidently forward",
+      "text": "none",
+      "narration": "None",
+      "words": 0,
+      "sound": "Music",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.0,
+      "t1": 4.0,
+      "shot": "close",
+      "camera": "static",
+      "who": "Sunglasses character",
+      "where": "Outside",
+      "action": "Holds firework and lighter",
+      "text": "none",
+      "narration": "None",
+      "words": 0,
+      "sound": "none",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 4.0,
+      "t1": 6.1,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Sunglasses character",
+      "where": "Outside",
+      "action": "Lights firework that only sparks",
+      "text": "none",
+      "narration": "None",
+      "words": 0,
+      "sound": "Sparking sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 6.1,
+      "t1": 7.2,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Firework",
+      "where": "Living room",
+      "action": "Spins weakly on the floor",
+      "text": "none",
+      "narration": "None",
+      "words": 0,
+      "sound": "Whirring sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 7.2,
+      "t1": 8.3,
+      "shot": "pov",
+      "camera": "shake",
+      "who": "Family",
+      "where": "Living room",
+      "action": "Family stares down in disappointment",
+      "text": "Camcorder UI",
+      "narration": "None",
+      "words": 0,
+      "sound": "Music",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 8.3,
+      "t1": 9.4,
+      "shot": "insert",
+      "camera": "static",
+      "who": "Family group",
+      "where": "Polaroid frame",
+      "action": "Freeze frame of the failure",
+      "text": "HAPPY NEW YEAR!!",
+      "narration": "None",
+      "words": 0,
+      "sound": "Camera shutter",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 9.4,
+      "t1": 11.2,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Shark-hat guy",
+      "where": "Outside",
+      "action": "Lights two fireworks simultaneously",
+      "text": "none",
+      "narration": "None",
+      "words": 0,
+      "sound": "Sizzle",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 11.2,
+      "t1": 12.2,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Shark-hat guy",
+      "where": "Yard",
+      "action": "Waves to family as fireworks launch",
+      "text": "none",
+      "narration": "None",
+      "words": 0,
+      "sound": "Music",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 12.2,
+      "t1": 13.4,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Family",
+      "where": "Yard",
+      "action": "Watches green sky explosions",
+      "text": "Camcorder UI",
+      "narration": "None",
+      "words": 0,
+      "sound": "Pop sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 13.4,
+      "t1": 14.4,
+      "shot": "insert",
+      "camera": "static",
+      "who": "Family group",
+      "where": "Polaroid frame",
+      "action": "Freeze frame of success",
+      "text": "HAPPY NEW YEAR!!",
+      "narration": "None",
+      "words": 0,
+      "sound": "Camera shutter",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 14.4,
+      "t1": 16.1,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Red-haired girl",
+      "where": "Outside",
+      "action": "Launches a massive firework",
+      "text": "none",
+      "narration": "None",
+      "words": 0,
+      "sound": "Music",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 16.1,
+      "t1": 17.1,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Sunglasses character",
+      "where": "Yard",
+      "action": "Runs toward the camera",
+      "text": "none",
+      "narration": "None",
+      "words": 0,
+      "sound": "Footsteps",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 17.1,
+      "t1": 18.4,
+      "shot": "pov",
+      "camera": "shake",
+      "who": "Family and guy",
+      "where": "Yard",
+      "action": "Guy gets blown up by rocket",
+      "text": "Camcorder UI",
+      "narration": "None",
+      "words": 0,
+      "sound": "Explosion sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 18.4,
+      "t1": 19.5,
+      "shot": "insert",
+      "camera": "static",
+      "who": "Family group",
+      "where": "Polaroid frame",
+      "action": "Freeze frame of chaos",
+      "text": "HAPPY NEW YEAR!!",
+      "narration": "None",
+      "words": 0,
+      "sound": "Camera shutter",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 19.5,
+      "t1": 21.5,
+      "shot": "close",
+      "camera": "static",
+      "who": "Cat-head character",
+      "where": "Hallway",
+      "action": "Stares with distorted shocked face",
+      "text": "none",
+      "narration": "None",
+      "words": 0,
+      "sound": "Surprise sfx",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 0.0,
+    "cuts": 15,
+    "avg_shot_s": 1.4,
+    "longest_shot_s": 2.1,
+    "camera_never_still": false,
+    "captions": "Header text for premise; Polaroid text for results.",
+    "voice": "Silent; purely visual and audio sfx driven.",
+    "music": "High-energy, fast-paced instrumental."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Diverse Roblox avatars in casual wear",
+      "acting": "Over-the-top physical performance and failures"
+    },
+    {
+      "role": "crowd",
+      "look": "Roblox family members including an elder",
+      "acting": "Observing and reacting with flat expressions"
+    }
+  ],
+  "locations": [
+    "Roblox living room",
+    "Generic residential yard at night"
+  ],
+  "props_and_gags": [
+    "Dysfunctional floor firework",
+    "Aerial display",
+    "Character launch fail",
+    "Distorted face reveal"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Minimalist interior room",
+      "Nighttime outdoor house set"
+    ],
+    "secondary_characters": [
+      "3 static background avatars"
+    ],
+    "props": [
+      "Roblox firework models",
+      "Lighter prop"
+    ],
+    "effects": [
+      "Explosion particles",
+      "Polaroid frame overlay",
+      "Camcorder recording overlay"
+    ]
+  },
+  "recipe": [
+    "Use a relatable family-themed header.",
+    "Cycle through 3 attempts of varying success.",
+    "End each attempt with a consistent 'Polaroid' freeze frame.",
+    "Maintain high pace with shots averaging 1.5 seconds.",
+    "Use exaggerated physics-based humor.",
+    "Sync visual beats to the background music.",
+    "Escalate the stakes to total chaos in the final attempt.",
+    "Include a non-sequitur visual punchline at the end."
+  ]
+}

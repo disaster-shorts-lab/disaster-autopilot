@@ -1,0 +1,311 @@
+{
+  "url": "https://www.youtube.com/shorts/JMC0WC7_X_U",
+  "slot": "semana-5",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "What If Hawkeye Fought Doctor Doom?",
+  "duration_s": 66.5,
+  "why_viral": "An absurdly escalating parody where a low-tier hero reveals stacked, overpowered abilities from various franchises. The comedy relies on Doctor Doom's growing panic and shock against Hawkeye's nonchalance.",
+  "hook": {
+    "first_seconds": "Hawkeye aims bow at Doom on throne while title text appears.",
+    "on_screen_text": "WHAT IF HAWKEYE FOUGHT DOCTOR DOOM?",
+    "technique": "Absurdist matchup premise."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.0,
+      "what": "Setup Hawkeye vs Doctor Doom matchup."
+    },
+    {
+      "part": "setup",
+      "t0": 3.0,
+      "t1": 14.5,
+      "what": "Doom mocks Hawkeye's basic arrow attack."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 14.5,
+      "t1": 29.5,
+      "what": "Hawkeye uses super strength and Spider-Man webs."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 29.5,
+      "t1": 42.5,
+      "what": "Hawkeye uses Thor's lightning and Doctor Strange's magic."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 42.5,
+      "t1": 59.5,
+      "what": "Hawkeye uses Green Lantern ring to punch Doom to the Moon."
+    },
+    {
+      "part": "payoff",
+      "t0": 59.5,
+      "t1": 66.5,
+      "what": "Hawkeye triggers Jujutsu Kaisen Domain Expansion."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 1.2,
+      "shot": "wide",
+      "camera": "push in",
+      "who": "Hawkeye and Doctor Doom",
+      "where": "Castle throne room",
+      "action": "Hawkeye aims arrow at Doom on throne.",
+      "text": "1-3 words per caption, yellow/white, bottom centered",
+      "narration": "What if Hawkeye fought Doctor Doom?",
+      "words": 6,
+      "sound": "Dramatic synth tone",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.2,
+      "t1": 4.5,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Doctor Doom",
+      "where": "Throne",
+      "action": "Doom laughs condescendingly.",
+      "text": "1-3 words per caption, yellow/white",
+      "narration": "Doom asks if Hawkeye is joking.",
+      "words": 5,
+      "sound": "Voice line",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 4.5,
+      "t1": 7.5,
+      "shot": "two-shot",
+      "camera": "static split screen",
+      "who": "Hawkeye and Doom",
+      "where": "Throne room",
+      "action": "Hawkeye holds arrow, Doom mocks Avengers.",
+      "text": "1-3 words per caption, yellow/white",
+      "narration": "Doom questions why Avengers sent Hawkeye.",
+      "words": 5,
+      "sound": "Split screen swoosh",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 7.5,
+      "t1": 9.5,
+      "shot": "insert",
+      "camera": "glide right",
+      "who": "Arrow tip",
+      "where": "Close up on arrow",
+      "action": "Displays 'ANTI-DOOM ARROW' text.",
+      "text": "Arrow label text",
+      "narration": "No narration",
+      "words": 0,
+      "sound": "Whoosh impact",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 9.5,
+      "t1": 14.5,
+      "shot": "medium close",
+      "camera": "static",
+      "who": "Doctor Doom",
+      "where": "Throne",
+      "action": "Doom catches arrow and brags.",
+      "text": "1-3 words per caption, yellow/white",
+      "narration": "Doom says tricks and arrows won't work.",
+      "words": 15,
+      "sound": "Catch sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 14.5,
+      "t1": 18.5,
+      "shot": "medium",
+      "camera": "whip",
+      "who": "Hawkeye and Doom",
+      "where": "Throne room",
+      "action": "Hawkeye suddenly punches Doom across face.",
+      "text": "1-3 words per caption, yellow/white",
+      "narration": "Doom wonders where that strength came from.",
+      "words": 7,
+      "sound": "Punch slam impact",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 18.5,
+      "t1": 21.5,
+      "shot": "wide",
+      "camera": "glide left",
+      "who": "Hawkeye and Doom",
+      "where": "Castle wall",
+      "action": "Hawkeye launches Doom out castle wall.",
+      "text": "None",
+      "narration": "No narration",
+      "words": 0,
+      "sound": "Explosion wall break",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 21.5,
+      "t1": 26.5,
+      "shot": "medium wide",
+      "camera": "pull out",
+      "who": "Doom and Hawkeye",
+      "where": "Outside castle sky",
+      "action": "Doom floats, Hawkeye web-slings him.",
+      "text": "1-3 words per caption, yellow/white",
+      "narration": "Doom mocks Hawkeye's reach, then gets webbed.",
+      "words": 10,
+      "sound": "Thwip web sfx",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 26.5,
+      "t1": 29.5,
+      "shot": "wide",
+      "camera": "push in",
+      "who": "Hawkeye and Doom",
+      "where": "Alien rocky crag",
+      "action": "Hawkeye slams Doom to the ground.",
+      "text": "None",
+      "narration": "No narration",
+      "words": 0,
+      "sound": "Heavy landing impact",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 29.5,
+      "t1": 35.5,
+      "shot": "medium wide",
+      "camera": "orbit",
+      "who": "Hawkeye and Doom",
+      "where": "Rocky crag",
+      "action": "Hawkeye summons Thor lightning.",
+      "text": "1-3 words per caption, yellow/white",
+      "narration": "Doom panics asking if Hawkeye is worthy.",
+      "words": 7,
+      "sound": "Thunder crash",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 35.5,
+      "t1": 42.5,
+      "shot": "medium close",
+      "camera": "zoom punch",
+      "who": "Hawkeye and Doom",
+      "where": "Mirror dimension city",
+      "action": "Hawkeye casts Doctor Strange magic.",
+      "text": "None",
+      "narration": "No narration",
+      "words": 0,
+      "sound": "Mystic portal magic chime",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 42.5,
+      "t1": 52.5,
+      "shot": "wide",
+      "camera": "pull out",
+      "who": "Hawkeye and Doom",
+      "where": "Space / Moon",
+      "action": "Hawkeye forms Green Lantern giant fist.",
+      "text": "1-3 words per caption, yellow/white",
+      "narration": "Doom screams about Strange's magic.",
+      "words": 5,
+      "sound": "Energy construct blast",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 52.5,
+      "t1": 59.5,
+      "shot": "medium wide",
+      "camera": "static",
+      "who": "Doom and Hawkeye",
+      "where": "Moon surface",
+      "action": "Doom lies defeated, Hawkeye steps forward.",
+      "text": "1-3 words per caption, yellow/white",
+      "narration": "Doom asks what Hawkeye is; Hawkeye replies.",
+      "words": 11,
+      "sound": "Wind / space atmosphere",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 59.5,
+      "t1": 66.5,
+      "shot": "close",
+      "camera": "push in",
+      "who": "Hawkeye and Doom",
+      "where": "Dark void",
+      "action": "Hawkeye says Domain Expansion; Doom screams.",
+      "text": "1-3 words per caption, yellow/white",
+      "narration": "Hawkeye says Domain Expansion, shocking Doom.",
+      "words": 8,
+      "sound": "Anime power hum sound shockwave",
+      "transition_out": "fade"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 1.2,
+    "cuts": 13,
+    "avg_shot_s": 4.7,
+    "longest_shot_s": 10.0,
+    "camera_never_still": true,
+    "captions": "Pop-in short captions centered at bottom",
+    "voice": "Dramatic comic-dub performance with panic vs calm contrast",
+    "music": "High-intensity orchestral comic superhero score"
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "Blocky superhero archer in purple gear",
+      "acting": "Stoic, calm, absurdly overpowered"
+    },
+    {
+      "role": "victim",
+      "look": "Blocky villain in green cloak and metal armor",
+      "acting": "Arrogant turning into absolute horror"
+    }
+  ],
+  "locations": [
+    "Castle throne room",
+    "Rocky alien crag",
+    "Mirror dimension town",
+    "Moon surface"
+  ],
+  "props_and_gags": [
+    "Anti-Doom arrow tip",
+    "Spider-Man web shooter",
+    "Thor lightning effect",
+    "Doctor Strange magic ring",
+    "Green Lantern construct fist",
+    "Domain expansion hand gesture"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Throne hall",
+      "Alien landscape",
+      "Space environment"
+    ],
+    "secondary_characters": [],
+    "props": [
+      "Bow",
+      "Custom arrow tip"
+    ],
+    "effects": [
+      "Lightning",
+      "Magic shields",
+      "Green aura fist",
+      "Screen distortion"
+    ]
+  },
+  "recipe": [
+    "Pick an underdog character facing a top-tier villain.",
+    "Start with the villain underestimating the hero.",
+    "Escalate every 5 seconds with a iconic power theft from another franchise.",
+    "Contrast hero's deadpan demeanor with villain's intense screaming panic.",
+    "Shift environments dramatically with each new superpower.",
+    "End on the ultimate trendy anime super-move as the ultimate punchline."
+  ]
+}

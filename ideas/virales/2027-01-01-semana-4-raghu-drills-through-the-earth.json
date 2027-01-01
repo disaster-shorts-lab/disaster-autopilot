@@ -1,0 +1,353 @@
+{
+  "url": "https://www.youtube.com/shorts/TgNDgWCERzs",
+  "slot": "semana-4",
+  "model": "gemini/gemini-3.5-flash",
+  "title": "Raghu Drills Through the Earth",
+  "duration_s": 72.0,
+  "why_viral": "Combines scientific curiosity (gravity hole physics) with absurdist humor and relatable Indian family dynamics. Rapid pacing and visual gags maintain high retention.",
+  "hook": {
+    "first_seconds": "Earth globe graphics, transitioning to a boy drilling a hole through the ground.",
+    "on_screen_text": "Raghu ne",
+    "technique": "Absurd premise presented visually within the first 3 seconds."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 3.0,
+      "what": "Raghu drills through Earth and falls in."
+    },
+    {
+      "part": "setup",
+      "t0": 3.0,
+      "t1": 10.5,
+      "what": "Flashback explains childhood belief of reaching America by digging."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 10.5,
+      "t1": 23.5,
+      "what": "Falls through Earth's core, cooks papad, emerges at Easter Island."
+    },
+    {
+      "part": "explanation",
+      "t0": 23.5,
+      "t1": 28.5,
+      "what": "Map shows Jaisalmer's antipode is Easter Island, not America."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 28.5,
+      "t1": 47.5,
+      "what": "Raghu oscillates back and forth; family feeds him on every bounce."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 47.5,
+      "t1": 58.0,
+      "what": "Air resistance damps oscillation, threatening to trap him at the core."
+    },
+    {
+      "part": "payoff",
+      "t0": 58.0,
+      "t1": 112.0,
+      "what": "Mom pulls him out by his ear and asks for coriander."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 1.0,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Earth globe graphic",
+      "where": "Space",
+      "action": "Displays rotating Earth model.",
+      "text": "Raghu ne",
+      "narration": "Raghu drilled a hole right through Earth.",
+      "words": 7,
+      "sound": "whoosh sound effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.0,
+      "t1": 2.5,
+      "shot": "aerial",
+      "camera": "push in",
+      "who": "Animated boy with yellow vest and drill machine",
+      "where": "Desert village courtyard",
+      "action": "Drilling hole into ground.",
+      "text": "dharti ke",
+      "narration": "He drilled completely through the ground.",
+      "words": 6,
+      "sound": "drilling sound effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.5,
+      "t1": 5.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Animated boy and family",
+      "where": "Village courtyard",
+      "action": "Boy looks down hole and falls in.",
+      "text": "chhed kar diya. jhaank kar dekha. Aur gir gaya.",
+      "narration": "He peered inside and fell right in.",
+      "words": 7,
+      "sound": "falling whistle SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.5,
+      "t1": 10.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Boy with parents in photo frame",
+      "where": "Framed picture background",
+      "action": "Flashback showing digging myth.",
+      "text": "BACHPAN / uski nahi thi...",
+      "narration": "Childhood myth claimed digging leads to America.",
+      "words": 7,
+      "sound": "playful tune",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 10.5,
+      "t1": 17.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Boy falling in core",
+      "where": "Earth core interior",
+      "action": "Heat bakes raw papad in his pocket.",
+      "text": "Raghu girta gaya... Sik gaya.",
+      "narration": "Core heat roasted the papad in his pocket.",
+      "words": 8,
+      "sound": "sizzle and crunch SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 17.5,
+      "t1": 23.5,
+      "shot": "wide",
+      "camera": "static",
+      "who": "Boy emerging from hole",
+      "where": "Green field with Moai statues",
+      "action": "Pops out holding Statue of Liberty drawing.",
+      "text": "Chaalis minute baad... bade bade sir khade the.",
+      "narration": "Emerged after 40 minutes facing giant stone heads.",
+      "words": 8,
+      "sound": "pop sound effect",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 23.5,
+      "t1": 28.5,
+      "shot": "wide",
+      "camera": "orbit",
+      "who": "3D Earth with boy figure on top",
+      "where": "Space view of Earth antipodes",
+      "action": "Displays antipodal route from Jaisalmer to Easter Island.",
+      "text": "JAISALMER / Easter Island hai.",
+      "narration": "Jaisalmer's opposite side is Easter Island, not America.",
+      "words": 8,
+      "sound": "whoosh visual transition",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 28.5,
+      "t1": 33.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Boy and Moai head with bird",
+      "where": "Easter Island",
+      "action": "Boy asks for directions, gets no response, falls back in.",
+      "text": "patthar se poocha... wapas gir gaya.",
+      "narration": "Asked the statue for directions then fell back.",
+      "words": 8,
+      "sound": "bird chirp, fall SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 33.5,
+      "t1": 37.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Boy, family, clock graphic",
+      "where": "Village courtyard",
+      "action": "Boy pops up every 75 minutes briefly.",
+      "text": "sava ghante mein... do second rukta...",
+      "narration": "Popped out at home every hour and fifteen minutes.",
+      "words": 9,
+      "sound": "ticking clock SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 37.5,
+      "t1": 42.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Boy and mother",
+      "where": "Village courtyard",
+      "action": "Mother hands food, pickle, then hits with slipper.",
+      "text": "Pehli baar roti... Teesri baar chappal maari.",
+      "narration": "Mom gave bread, pickle, then slapped him with a slipper.",
+      "words": 10,
+      "sound": "slap SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 42.5,
+      "t1": 47.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Boy, mother, neighbors, camel",
+      "where": "Village courtyard",
+      "action": "Measuring decreasing height with marked wooden pole.",
+      "text": "ghadi milane lage... upar aa raha tha.",
+      "narration": "Neighbors set clocks while jump height decreased.",
+      "words": 7,
+      "sound": "ticking and slide SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 47.5,
+      "t1": 54.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Boy popping out lower each time",
+      "where": "Village courtyard",
+      "action": "Air resistance reduces oscillation height sequentially.",
+      "text": "Chhed mein... Phir sirf haath.",
+      "narration": "Air friction slowed him down until only hands popped out.",
+      "words": 9,
+      "sound": "whoosh dampening SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 54.5,
+      "t1": 58.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Aged boy stuck in core",
+      "where": "Earth core interior",
+      "action": "Hypothetical scenario of getting stuck at Earth center forever.",
+      "text": "ruk jaata... latak jaata.",
+      "narration": "Stopping would trap him at Earth center forever.",
+      "words": 8,
+      "sound": "dramatic sting SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 58.0,
+      "t1": 101.5,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Villagers trying to catch boy",
+      "where": "Village courtyard",
+      "action": "Rope fails, hand slips.",
+      "text": "Poora gaon dauda... Haath phisal gaya.",
+      "narration": "Villagers tried rescue, but rope missed and hand slipped.",
+      "words": 8,
+      "sound": "gasp SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 101.5,
+      "t1": 106.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Mother pulling boy by ear",
+      "where": "Village courtyard",
+      "action": "Mom grabs ear on final pop up and pulls him out.",
+      "text": "sirf ek kaan dikha... Raghu bahar.",
+      "narration": "Mom grabbed his ear and yanked him out safely.",
+      "words": 8,
+      "sound": "yank SFX, cheer sound",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 106.0,
+      "t1": 112.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Boy and Mother",
+      "where": "Village courtyard",
+      "action": "Mom hugs him, then scolds him asking for coriander.",
+      "text": "gale lagaya... Dhaniya laaya?",
+      "narration": "Mom hugged him, then asked if he brought groceries.",
+      "words": 8,
+      "sound": "funny comedic chord",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 2.1,
+    "cuts": 15,
+    "avg_shot_s": 4.5,
+    "longest_shot_s": 7.0,
+    "camera_never_still": false,
+    "captions": "Center-bottom aligned white bold text with yellow accents.",
+    "voice": "Energetic male Hindi storytelling voice, fast-paced comedic cadence.",
+    "music": "Lighthearted cartoonish orchestral score with comedic sound cues."
+  },
+  "characters": [
+    {
+      "role": "hero",
+      "look": "2D animated stick figure boy with black hair and yellow vest.",
+      "acting": "Expressive facial animations, physical comedy falls."
+    },
+    {
+      "role": "mother",
+      "look": "Elderly 2D animated Indian woman in purple sari with glasses.",
+      "acting": "Stern yet caring maternal reactions."
+    }
+  ],
+  "locations": [
+    "Space view of Earth",
+    "Rajasthan desert village courtyard",
+    "Earth interior core",
+    "Easter Island meadow"
+  ],
+  "props_and_gags": [
+    "Yellow drill machine",
+    "Raw papad baking in Earth heat",
+    "Statue of Liberty drawing",
+    "Moai stone heads",
+    "Roti, pickle jar, slipper punchlines",
+    "Coriander joke payoff"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "3D Earth model",
+      "Desert village courtyard",
+      "Lava hole interior",
+      "Easter Island grassy field"
+    ],
+    "secondary_characters": [
+      "Village father with turban",
+      "Young brother",
+      "Camel character"
+    ],
+    "props": [
+      "Drill machine",
+      "Papad",
+      "Drawing paper",
+      "Pickle jar",
+      "Slipper"
+    ],
+    "effects": [
+      "Hole opening graphic",
+      "Heat glow/fire background",
+      "Clock countdown overlay"
+    ]
+  },
+  "recipe": [
+    "Start with an impossible science premise visually in seconds.",
+    "Use rapid, clear narration explaining mechanics humorously.",
+    "Introduce physical cartoon logic (e.g., cooking food mid-fall).",
+    "Include geographical/scientific map break for educational twist.",
+    "Create repetitive escalation loop (oscillating back and forth).",
+    "Build stakes with real physics (air resistance damping motion).",
+    "Resolve with relatable cultural/family humor."
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "url": "https://www.youtube.com/shorts/ceC3BLzfLow",
+  "slot": "semana-3",
+  "model": "gemini/gemini-3-flash-preview",
+  "title": "When there's only 1 gift left",
+  "duration_s": 23.4,
+  "why_viral": "Fast-paced slapstick humor with familiar Roblox aesthetics. High-energy Christmas music syncs with rapid character cuts. The twist ending featuring the Grinch subverts holiday expectations.",
+  "hook": {
+    "first_seconds": "Santa exits a window leaving one gift behind.",
+    "on_screen_text": "When theres only 1 gift left",
+    "technique": "Immediate stakes and character action."
+  },
+  "structure": [
+    {
+      "part": "hook",
+      "t0": 0.0,
+      "t1": 2.2,
+      "what": "Santa leaves; girl spots the gift."
+    },
+    {
+      "part": "setup",
+      "t0": 2.2,
+      "t1": 4.0,
+      "what": "Santa laughs; competitors emerge from hiding."
+    },
+    {
+      "part": "escalation 1",
+      "t0": 4.0,
+      "t1": 11.1,
+      "what": "Slapstick sequence: diving, tripping on banana peels, and faceplanting."
+    },
+    {
+      "part": "escalation 2",
+      "t0": 11.1,
+      "t1": 15.6,
+      "what": "Characters block each other using roses and canes."
+    },
+    {
+      "part": "escalation 3",
+      "t0": 15.6,
+      "t1": 18.4,
+      "what": "Kitchen gas gag stops progress."
+    },
+    {
+      "part": "payoff",
+      "t0": 18.4,
+      "t1": 23.4,
+      "what": "Gift is opened to find it empty; Grinch reveal."
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 1.1,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Santa character",
+      "where": "Living room",
+      "action": "Santa climbs out window",
+      "text": "Top center, white text",
+      "narration": "None",
+      "words": 0,
+      "sound": "Sleigh bells",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 1.1,
+      "t1": 2.2,
+      "shot": "medium",
+      "camera": "push in",
+      "who": "Girl in blue jacket",
+      "where": "Living room",
+      "action": "Girl looks shocked and runs",
+      "text": "Top center, white text",
+      "narration": "None",
+      "words": 0,
+      "sound": "Music starts",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 2.2,
+      "t1": 3.1,
+      "shot": "close",
+      "camera": "static",
+      "who": "Santa",
+      "where": "Window exterior",
+      "action": "Santa laughs",
+      "text": "Top center, white text",
+      "narration": "None",
+      "words": 0,
+      "sound": "Santa laugh SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 3.1,
+      "t1": 4.0,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Man in box",
+      "where": "Living room",
+      "action": "Man pops out of box",
+      "text": "Top center, white text",
+      "narration": "None",
+      "words": 0,
+      "sound": "Music beat",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 4.0,
+      "t1": 5.0,
+      "shot": "medium",
+      "camera": "glide left",
+      "who": "Fish hat character",
+      "where": "Living room",
+      "action": "Character dives across screen",
+      "text": "Top center, white text",
+      "narration": "None",
+      "words": 0,
+      "sound": "Swoosh SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 5.0,
+      "t1": 6.1,
+      "shot": "close",
+      "camera": "static",
+      "who": "Girl character",
+      "where": "Living room",
+      "action": "Girl cowers and blocks face",
+      "text": "Top center, white text",
+      "narration": "None",
+      "words": 0,
+      "sound": "Music beat",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 6.1,
+      "t1": 7.2,
+      "shot": "medium",
+      "camera": "orbit",
+      "who": "Fish hat character",
+      "where": "Living room",
+      "action": "Character flips over couch",
+      "text": "Top center, white text",
+      "narration": "None",
+      "words": 0,
+      "sound": "Music beat",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 7.2,
+      "t1": 8.3,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Girl character",
+      "where": "Living room",
+      "action": "Girl runs toward gift",
+      "text": "Top center, white text",
+      "narration": "None",
+      "words": 0,
+      "sound": "Music beat",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 8.3,
+      "t1": 9.8,
+      "shot": "insert",
+      "camera": "static",
+      "who": "None",
+      "where": "Floor",
+      "action": "Girl trips on banana peel",
+      "text": "Top center, white text",
+      "narration": "None",
+      "words": 0,
+      "sound": "Slip SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 9.8,
+      "t1": 11.1,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Girl character",
+      "where": "Living room",
+      "action": "Girl faceplants into carpet",
+      "text": "Top center, white text",
+      "narration": "None",
+      "words": 0,
+      "sound": "Thud SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 11.1,
+      "t1": 12.3,
+      "shot": "close",
+      "camera": "static",
+      "who": "Girl character",
+      "where": "Living room",
+      "action": "Girl looks sad",
+      "text": "Top center, white text",
+      "narration": "None",
+      "words": 0,
+      "sound": "Music beat",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 12.3,
+      "t1": 13.3,
+      "shot": "medium",
+      "camera": "glide right",
+      "who": "Man with rose",
+      "where": "Living room",
+      "action": "Man slides by with rose",
+      "text": "Top center, white text",
+      "narration": "None",
+      "words": 0,
+      "sound": "Ding SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 13.3,
+      "t1": 14.4,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Old man character",
+      "where": "Living room",
+      "action": "Old man blocks with cane",
+      "text": "Top center, white text",
+      "narration": "None",
+      "words": 0,
+      "sound": "Music beat",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 14.4,
+      "t1": 15.6,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Old man and girl",
+      "where": "Living room",
+      "action": "Old man kicks girl away",
+      "text": "Top center, white text",
+      "narration": "None",
+      "words": 0,
+      "sound": "Kick SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 15.6,
+      "t1": 17.1,
+      "shot": "wide",
+      "camera": "push in",
+      "who": "Man in kitchen",
+      "where": "Kitchen",
+      "action": "Man releases green gas",
+      "text": "Top center, white text",
+      "narration": "None",
+      "words": 0,
+      "sound": "Fart SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 17.1,
+      "t1": 18.4,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Old man character",
+      "where": "Living room",
+      "action": "Old man is hit by gas cloud",
+      "text": "Top center, white text",
+      "narration": "None",
+      "words": 0,
+      "sound": "Music beat",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 18.4,
+      "t1": 19.9,
+      "shot": "close",
+      "camera": "shake",
+      "who": "Fish hat character",
+      "where": "Living room",
+      "action": "Character grabs and opens gift",
+      "text": "Top center, white text",
+      "narration": "None",
+      "words": 0,
+      "sound": "Rustle SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 19.9,
+      "t1": 21.6,
+      "shot": "close",
+      "camera": "zoom punch",
+      "who": "Fish hat character",
+      "where": "Living room",
+      "action": "Character shows shock at empty box",
+      "text": "Top center, white text",
+      "narration": "Shock and disappointment",
+      "words": 2,
+      "sound": "Bruh SFX",
+      "transition_out": "hard cut"
+    },
+    {
+      "t0": 21.6,
+      "t1": 23.4,
+      "shot": "medium",
+      "camera": "static",
+      "who": "Grinch character",
+      "where": "Window",
+      "action": "Grinch laughs in Santa suit",
+      "text": "Top center, white text",
+      "narration": "Evil laughter",
+      "words": 0,
+      "sound": "Grinch laugh SFX",
+      "transition_out": "none"
+    }
+  ],
+  "pacing": {
+    "words_per_second": 0.0,
+    "cuts": 18,
+    "avg_shot_s": 1.2,
+    "longest_shot_s": 1.8,
+    "camera_never_still": true,
+    "captions": "Single static caption at top center throughout.",
+    "voice": "No narrator; character-specific vocal SFX.",
+    "music": "High-tempo remix of 'All I Want for Christmas is You'."
+  },
+  "characters": [
+    {
+      "role": "victim",
+      "look": "Girl in blue jacket and red hair",
+      "acting": "Aggressive then disappointed"
+    },
+    {
+      "role": "competitor",
+      "look": "Man in fish hat and white shirt",
+      "acting": "Athletic and frantic"
+    },
+    {
+      "role": "mocker",
+      "look": "Grinch in Santa costume",
+      "acting": "Mischievous and mocking"
+    }
+  ],
+  "locations": [
+    "Living room with bookshelves",
+    "Kitchen",
+    "Window exterior"
+  ],
+  "props_and_gags": [
+    "Green present with red bow",
+    "Banana peel",
+    "Rose",
+    "Walking cane",
+    "Box disguise",
+    "Fart gas"
+  ],
+  "recreate_needs": {
+    "sets": [
+      "Roblox-style living room and kitchen"
+    ],
+    "secondary_characters": [
+      "Santa",
+      "Old man",
+      "Man with rose",
+      "Man in box"
+    ],
+    "props": [
+      "Animated gift box",
+      "Banana peel asset",
+      "Green gas particle effects"
+    ],
+    "effects": [
+      "Screen shake",
+      "Fast zoom",
+      "Color-coded gas"
+    ]
+  },
+  "recipe": [
+    "Start with a high-stakes central object.",
+    "Use a 'call to action' caption for the duration.",
+    "Introduce 3+ characters competing for the object.",
+    "Synchronize cuts to musical beats.",
+    "Incorporate 2-3 slapstick physics-based gags.",
+    "Include a character reaction shot for every failure.",
+    "Use high-energy holiday music.",
+    "End with a subversion or known character reveal."
+  ]
+}
