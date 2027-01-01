@@ -3275,7 +3275,7 @@
           "tiktok": "sent",
           "youtube": "scheduled"
         },
-        "confirm_tries": 2,
+        "confirm_tries": 3,
         "links": {
           "instagram": "https://www.instagram.com/reel/DhorzdNPuqv/",
           "tiktok": "https://tiktok.com/@mayday.atlas/video/7725653887402757409"
