@@ -1,0 +1,125 @@
+{
+ "camera": {
+  "frames": 1412,
+  "still_pct": 1.7,
+  "longest_still_s": 0.67,
+  "longest_still_at": 1392,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.65
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   552,
+   "R.I.P.",
+   40,
+   0.4
+  ]
+ ],
+ "veils": [],
+ "arms": [
+  [
+   54,
+   22,
+   "girlfriend",
+   "derecho",
+   "cabeza",
+   13.8
+  ],
+  [
+   57,
+   3,
+   "girlfriend",
+   "izquierdo",
+   "cabeza",
+   3.9
+  ],
+  [
+   168,
+   2,
+   "tanya",
+   "derecho",
+   "cabeza",
+   3.9
+  ]
+ ],
+ "held": [],
+ "sunk": [
+  [
+   300,
+   3,
+   "hero",
+   "coffin_bench coffin_bench",
+   25.6
+  ],
+  [
+   300,
+   3,
+   "tanya",
+   "coffin_bench coffin_bench",
+   20.1
+  ]
+ ],
+ "waists": [
+  [
+   900,
+   5,
+   "girlfriend"
+  ]
+ ],
+ "masked": [],
+ "loose": {
+  "air": [
+   [
+    216,
+    "hero",
+    "sit",
+    0.071
+   ],
+   [
+    432,
+    "girlfriend",
+    "use",
+    0.105
+   ],
+   [
+    516,
+    "hero",
+    "sit",
+    0.053
+   ],
+   [
+    1176,
+    "hero",
+    "sit",
+    0.356
+   ]
+  ],
+  "hold": [],
+  "flick": [
+   [
+    1178,
+    "Buffer",
+    "Buffer",
+    1
+   ]
+  ]
+ },
+ "warnings": [
+  "ensayo: a girlfriend se le mete el brazo derecho en la cabeza (14 cm) en 1.8 s «at your»",
+  "ensayo: a girlfriend se le mete el brazo izquierdo en la cabeza (4 cm) en 1.9 s «at your»",
+  "ensayo: a tanya se le mete el brazo derecho en la cabeza (4 cm) en 5.6 s «And popcorn»",
+  "ensayo: a hero el asiento le corta por la cintura (26 cm) en 10.0 s «So you»",
+  "ensayo: a tanya el asiento le corta por la cintura (20 cm) en 10.0 s «So you»",
+  "ensayo: a girlfriend se le ve la cintura cortada, sin piernas, en 30.0 s «So she»: quítale el \"legs\": false y siéntalo",
+  "ensayo: hero flota a 7 cm del suelo en 7.2 s «Then your»",
+  "ensayo: girlfriend flota a 10 cm del suelo en 14.4 s «So you»",
+  "ensayo: hero flota a 5 cm del suelo en 17.2 s «So she»",
+  "ensayo: el letrero «R.I.P.» se corta por el borde (40 %) en 18.4 s «So you»"
+ ]
+}
