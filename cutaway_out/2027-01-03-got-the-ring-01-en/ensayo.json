@@ -1,0 +1,47 @@
+{
+ "camera": {
+  "frames": 2157,
+  "still_pct": 30.8,
+  "longest_still_s": 4.0,
+  "longest_still_at": 92,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.67
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   1170,
+   "SMART DOORBELL",
+   18,
+   3.2
+  ]
+ ],
+ "veils": [],
+ "arms": [
+  [
+   924,
+   2,
+   "tanya",
+   "derecho",
+   "mesa",
+   3.3
+  ]
+ ],
+ "held": [],
+ "sunk": [],
+ "waists": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": []
+ },
+ "warnings": [
+  "ensayo: a tanya se le mete el brazo derecho en la mesa (3 cm) en 30.8 s «Honey»",
+  "ensayo: el letrero «SMART DOORBELL» se corta por el borde (18 %) en 39.0 s «Then he»"
+ ]
+}
