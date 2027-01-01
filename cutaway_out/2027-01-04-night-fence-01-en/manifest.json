@@ -1,0 +1,149 @@
+{
+  "episode_id": "2027-01-04-night-fence-01-en",
+  "title": "What If Your Neighbor Moved His Fence Every Night?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 71.5,
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 5.97
+    },
+    {
+      "id": "s02",
+      "start_s": 5.97,
+      "seconds": 3.5
+    },
+    {
+      "id": "s03",
+      "start_s": 9.47,
+      "seconds": 2.6
+    },
+    {
+      "id": "s04",
+      "start_s": 12.07,
+      "seconds": 7.2
+    },
+    {
+      "id": "s05",
+      "start_s": 19.27,
+      "seconds": 4.33
+    },
+    {
+      "id": "s06",
+      "start_s": 23.6,
+      "seconds": 2.23
+    },
+    {
+      "id": "s07",
+      "start_s": 25.83,
+      "seconds": 6.63
+    },
+    {
+      "id": "s08",
+      "start_s": 32.47,
+      "seconds": 4.97
+    },
+    {
+      "id": "s09",
+      "start_s": 37.43,
+      "seconds": 3.87
+    },
+    {
+      "id": "s10",
+      "start_s": 41.3,
+      "seconds": 6.1
+    },
+    {
+      "id": "s11",
+      "start_s": 47.4,
+      "seconds": 4.8
+    },
+    {
+      "id": "s12",
+      "start_s": 52.2,
+      "seconds": 1.4
+    },
+    {
+      "id": "s13",
+      "start_s": 53.6,
+      "seconds": 3.37
+    },
+    {
+      "id": "s14",
+      "start_s": 56.97,
+      "seconds": 2.57
+    },
+    {
+      "id": "s15",
+      "start_s": 59.53,
+      "seconds": 2.8
+    },
+    {
+      "id": "s16",
+      "start_s": 62.33,
+      "seconds": 9.17
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 20 (objetivo <= 12)",
+      "color: negro % 62 (bien: 0–34) de 40.0 a 41.5 s",
+      "color: quemado % 67 (bien: 0–24) de 35.5 a 37.5 s",
+      "color: quemado % 70 (bien: 0–24) de 64.5 a 66.0 s",
+      "color: color 11 (bien: 12–99) de 36.5 a 37.5 s",
+      "color: color 10 (bien: 12–99) de 65.0 a 66.0 s",
+      "color: sombras grises de 48.0 a 49.0 s",
+      "ensayo: a gary se le ve la cintura cortada, sin piernas, en 50.0 s «And he gets»: quítale el \"legs\": false y siéntalo",
+      "ensayo: a gary se le ve la cintura cortada, sin piernas, en 51.0 s «Just to»: quítale el \"legs\": false y siéntalo",
+      "ensayo: a gary se le ve la cintura cortada, sin piernas, en 54.0 s «He's two»: quítale el \"legs\": false y siéntalo",
+      "ensayo: hero#10, con la cara cortada 0.7 s desde 31.0 s «And you back»"
+    ],
+    "motion": {
+      "any_moving_pct": 96.2,
+      "local_moving_pct": 95.3,
+      "dead_pct": 3.8,
+      "longest_dead_s": 0.5,
+      "moving_area_pct": 20.2,
+      "composition_change_s": 1.79,
+      "hard_cuts": 20
+    },
+    "color": {
+      "claridad": 61.7,
+      "contraste": 18.9,
+      "negro %": 1.0,
+      "quemado %": 0.1,
+      "color": 37.1,
+      "sombra": 16.8
+    },
+    "duration_s": 71.5,
+    "lufs": -14.1,
+    "size_mb": 73.9,
+    "flashes": [
+      3.83
+    ],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 82,
+    "draw_s": 71.5,
+    "keep_s": 0.0
+  },
+  "commit": "0925a57320ef9e123f1109793a6781c25bebc34e",
+  "audio_sync": {
+    "cuts": 15,
+    "on_beat_pct": 66.7,
+    "median_offset_ms": 55
+  }
+}

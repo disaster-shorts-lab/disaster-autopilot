@@ -1,0 +1,74 @@
+{
+ "camera": {
+  "frames": 2145,
+  "still_pct": 3.4,
+  "longest_still_s": 0.9,
+  "longest_still_at": 75,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.68
+ },
+ "bodies": [],
+ "faces": [
+  [
+   930,
+   20,
+   "hero#10",
+   "cortada"
+  ],
+  [
+   950,
+   24,
+   "hero#10",
+   "fuera"
+  ],
+  [
+   1598,
+   10,
+   "gary#13",
+   "cortada por arriba"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [],
+ "held": [],
+ "sunk": [],
+ "waists": [
+  [
+   1500,
+   2,
+   "gary"
+  ],
+  [
+   1530,
+   3,
+   "gary"
+  ],
+  [
+   1620,
+   2,
+   "gary"
+  ],
+  [
+   1650,
+   4,
+   "gary"
+  ]
+ ],
+ "masked": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": []
+ },
+ "warnings": [
+  "ensayo: a gary se le ve la cintura cortada, sin piernas, en 50.0 s «And he gets»: quítale el \"legs\": false y siéntalo",
+  "ensayo: a gary se le ve la cintura cortada, sin piernas, en 51.0 s «Just to»: quítale el \"legs\": false y siéntalo",
+  "ensayo: a gary se le ve la cintura cortada, sin piernas, en 54.0 s «He's two»: quítale el \"legs\": false y siéntalo",
+  "ensayo: hero#10, con la cara cortada 0.7 s desde 31.0 s «And you back»"
+ ]
+}
