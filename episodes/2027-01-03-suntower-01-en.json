@@ -1,0 +1,1046 @@
+{
+ "episode_id": "2027-01-03-suntower-01-en",
+ "title": "What If Your Neighbor Blocked Your Sun?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "duelo",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "réplica de «The neighbor tower war» (18,1 M): misma escalada piso a piso, la moneda bajo la pata y el mismo final",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "what_if",
+  "cast": "secondary",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "You'd pay anything to block your neighbor's sun.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wiaa",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "NEIGHBOR WAR:",
+      "hi": "THE SUN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You'd pay",
+      "bg": "toon_wiaa",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "block"
+      ],
+      "card": 1,
+      "title": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "your neighbor's",
+      "bg": "toon_wiab",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sun"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "pay"
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "You and Gary have breakfast on the roof. But Gary's roof is a little higher.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wiac",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You and",
+      "bg": "toon_wiac",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "roof"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "But Gary's",
+      "bg": "toon_wiad",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "higher"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s03",
+   "narration": "And every morning he looks down. How's the weather down there?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wiae",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And every",
+      "bg": "toon_wiae",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "down"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "How's the",
+      "bg": "toon_wiaf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "weather"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "secondary",
+     "text": "How's the weather down there?"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "So you call three guys. They say, how high? You say, until he can't see his eggs.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wiag",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_wiag",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "guys"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "They say",
+      "bg": "toon_wiah",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "high"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say",
+      "bg": "toon_wiai",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "eggs"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05",
+   "narration": "And the shadow goes right across his plate. Good morning, Gary.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wiaj",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And the",
+      "bg": "toon_wiaj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "shadow"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Good morning",
+      "bg": "toon_wiak",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "gary"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s06",
+   "narration": "So Gary calls three guys too. And he takes his table up.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wial",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So Gary",
+      "bg": "toon_wial",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "too"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And he",
+      "bg": "toon_wiam",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "table"
+      ],
+      "hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s07",
+   "narration": "You go up. He goes up. You go up.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wian",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You go",
+      "bg": "toon_wian",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "up",
+       "He",
+       "You"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "narration": "Now you have breakfast two hundred feet up. You can't breathe. But he's in the shade.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wiao",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Now you",
+      "bg": "toon_wiao",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "feet"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You can't",
+      "bg": "toon_wiap",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "breathe"
+      ],
+      "hit": true,
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "But he's",
+      "bg": "toon_wiaq",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "shade"
+      ],
+      "hit": true
+     }
+    ]
+   },
+   "figurative": [
+    "breathe"
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "And then your egg rolls off the table.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wiar",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And then",
+      "bg": "toon_wiar",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "egg"
+      ],
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "So you put a coin under the leg. Next day, two coins. Then it's nine.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wias",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_wias",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "coin",
+       "two",
+       "nine"
+      ],
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "You call the guy. You say, the table's crooked. He says, it's not the table.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wiat",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You call",
+      "bg": "toon_wiat",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "guy"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You say",
+      "bg": "toon_wiau",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "table's"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He says",
+      "bg": "toon_wiav",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "not"
+      ],
+      "hit": true,
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "It's the tower.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wiaw",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's the",
+      "bg": "toon_wiaw",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "tower"
+      ],
+      "music": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "So they take off forty feet. And Gary's laughing. How's the weather down there?",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wiax",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So they",
+      "bg": "toon_wiax",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "forty"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And Gary's",
+      "bg": "toon_wiay",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "laughing"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "How's the",
+      "bg": "toon_wiaz",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "weather"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "secondary",
+     "text": "How's the weather down there?"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "He sits down. He cracks his egg.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wiba",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He sits",
+      "bg": "toon_wiba",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "egg"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s15",
+   "narration": "And Gary's egg rolls off the table.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wibb",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And Gary's",
+      "bg": "toon_wibb",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "rolls"
+      ],
+      "music": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "s16",
+   "narration": "So you throw him a coin.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_wibc",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "So you",
+      "bg": "toon_wibc",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "throw"
+      ],
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "coin",
+      "bg": "toon_wibd",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "coin"
+      ],
+      "hit": true,
+      "music": "stop"
+     }
+    ]
+   }
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿quién ganó, Earl o Gary?; la moneda; «How's the weather down there?»",
+ "end_hold": 1.6,
+ "prueba": true,
+ "lane": "test"
+}

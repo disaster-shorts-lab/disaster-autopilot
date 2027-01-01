@@ -17,7 +17,7 @@ def test_sounds_follow_what_is_seen():
     assert P.cues("trash_tank", {"fire": 0.3, "dent": [0.1]}, 1.5)[:2] == [("clang", 0.1, 0.5), ("crash", 0.3, 0.62)]
     assert [c[0] for c in P.cues("trash_tank", {"tracks": [[0.1, 0], [0.4, 1]], "drive": 2}, 1.5)] == ["clatter", "diesel"]   # las orugas suenan cuando se enrollan, no antes
     assert P.cues("trash_tank", {"tracks": 1, "armor": 1}, 1.5) == []
-    hits = [c[1] for c in P.cues("bowling_rain", {"at": [0.0, 0.4]}, 1.5)]; assert hits == [0.42, 0.82]
+    hits = [round(c[1], 2) for c in P.cues("bowling_rain", {"at": [0.0, 0.4]}, 1.5)]; assert hits == [0.42, 0.82]
     assert all(c[0] in P.HIT or c[0] in P.LOOP for k, o in (("hill_road", {"roll": [0, 1.9]}), ("can_bottom", {"cut": [0.05, 1.5], "legs": 1.2}), ("paint_dump", {"at": 0.2}), ("mega_umbrella", {"open": [[0, 0], [0.4, 1]]}), ("cab_meter", {})) for c in P.cues(k, o, 2.0))
 
 
