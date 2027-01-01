@@ -124,9 +124,20 @@ def main():
     for ep, cuando in extra.get("previstos", {}).items():   # hueco reservado, aún sin programar
         if any(v["id"] == ep for v in videos):
             continue
-        h, corto = hora(cuando), re.sub(r"^\d{4}-\d\d-\d\d-|-\d\d-en$", "", ep)
-        horas = {"instagram": h - dt.timedelta(hours=3), "tiktok": h, "youtube": h}
-        videos.append({"id": ep, "canal": "earl", "titulo": extra["titulos"].get(corto, corto), "prueba": False,
+        h, corto = hora(cuando), re.sub(r"^\d{4}-\d\d-\d\d-|-\d\d-en$", "", ep)   # la hora es la de su hueco
+        canal, guion = "earl", {}
+        for c in ("rocco", "earl"):   # de qué canal es y en qué redes sale lo dice su guion (2-1-2027: los de Rocco salían en la columna de Earl y las pruebas, también en YouTube)
+            try:
+                canal, guion = c, json.loads(contenido(CANALES[c][0], f"{CANALES[c][2]}/{ep}.json", "main"))
+                break
+            except (RuntimeError, ValueError):
+                canal = "earl"
+        pronto = h - dt.timedelta(hours=3)
+        horas = {"instagram": pronto, "tiktok": pronto if canal == "rocco" else h, "youtube": h}
+        if guion.get("prueba") and not guion.get("a_youtube"):
+            horas.pop("youtube")
+        horas = {r: x for r, x in horas.items() if r in (guion.get("nets") or horas)}
+        videos.append({"id": ep, "canal": canal, "titulo": extra["titulos"].get(corto, corto), "prueba": bool(guion.get("prueba")),
                        "foto": os.path.exists(os.path.join(a.carpeta, "fotos", ep + ".jpg")),
                        "sale": [{"red": r, "hora": x.isoformat(timespec="minutes"), "estado": "previsto", "enlace": None} for r, x in horas.items()]})
     videos.sort(key=lambda v: min(s["hora"] for s in v["sale"]))
