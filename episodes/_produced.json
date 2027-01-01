@@ -3611,7 +3611,7 @@
         "status_check": {
           "instagram": "scheduled"
         },
-        "confirm_tries": 1
+        "confirm_tries": 2
       },
       "note": "Producción automática (GitHub) 18:00. QA superado (53.23 s, -14.2 LUFS); redes: instagram ok (buffer)",
       "lane": "test",
