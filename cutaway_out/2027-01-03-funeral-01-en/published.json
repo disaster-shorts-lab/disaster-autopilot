@@ -1,0 +1,20 @@
+{
+  "episode_id": "2027-01-03-funeral-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b380ae44ded4d9c91232a52",
+      "cover_s": 2.23
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b380ae45491fab350565ffe",
+      "cover_s": 2.23
+    }
+  },
+  "due_at": "2027-01-03T14:57:53.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798834914/mayday/episodes/2027-01-03-funeral-01-en/39f5d30a7c36c4f689ad.mp4"
+}
