@@ -138,7 +138,8 @@
   "move-house": "Te llevas la casa entera para huir de tu ex",
   "night-fence": "Gary mueve la valla cada noche",
   "pie-guy": "Pides una tarta en la cara para tu vecino",
-  "ex-porch": "Tu ex loca quiere volver a vivir contigo"
+  "ex-porch": "Tu ex loca quiere volver a vivir contigo",
+  "six-videos": "Tu amigo te manda los seis vídeos de anoche"
  },
  "previstos": {
   "2027-01-04-dad-real-quick-01-en": "2027-01-04T19:00:00+01:00",
@@ -166,6 +167,7 @@
   "2027-01-04-move-house-01-en": "2027-01-04T23:00:00+01:00",
   "2027-01-04-night-fence-01-en": "2027-01-04T11:00:00+01:00",
   "2027-01-04-pie-guy-01-en": "2027-01-04T13:00:00+01:00",
-  "2027-01-04-ex-porch-01-en": "2027-01-04T18:00:00+01:00"
+  "2027-01-04-ex-porch-01-en": "2027-01-04T18:00:00+01:00",
+  "2027-01-03-six-videos-01-en": "2027-01-03T16:00:00+01:00"
  }
 }
