@@ -1,0 +1,167 @@
+{
+ "camera": {
+  "frames": 2912,
+  "still_pct": 21.6,
+  "longest_still_s": 2.73,
+  "longest_still_at": 2830,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 1.75
+ },
+ "bodies": [
+  {
+   "f": 498,
+   "who": "hero#17",
+   "pose": "",
+   "part": "cuerpo",
+   "piece": "sofa",
+   "cm": 9.1,
+   "n": 17,
+   "at": [
+    -0.2242,
+    0.2395,
+    -0.4263
+   ],
+   "shape": "Box",
+   "beat": 5,
+   "worst": 498
+  }
+ ],
+ "faces": [
+  [
+   1701,
+   11,
+   "judge#16",
+   "cortada"
+  ],
+  [
+   1850,
+   15,
+   "otis#16",
+   "cortada"
+  ],
+  [
+   2577,
+   67,
+   "cop#21",
+   "cortada"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [
+  [
+   270,
+   "GAME SHOW",
+   44,
+   2.6
+  ],
+  [
+   486,
+   "TOYS",
+   8,
+   0.4
+  ]
+ ],
+ "veils": [],
+ "arms": [
+  [
+   2409,
+   1,
+   "boss",
+   "derecho",
+   "otro",
+   6.0
+  ],
+  [
+   1080,
+   6,
+   "hero",
+   "izquierdo",
+   "otro",
+   5.4
+  ],
+  [
+   846,
+   2,
+   "hero",
+   "derecho",
+   "otro",
+   3.8
+  ],
+  [
+   2214,
+   1,
+   "judge",
+   "izquierdo",
+   "mesa",
+   3.0
+  ],
+  [
+   1083,
+   1,
+   "hero",
+   "izquierdo",
+   "cabeza",
+   2.8
+  ]
+ ],
+ "held": [],
+ "sunk": [
+  [
+   2655,
+   16,
+   "hero",
+   "el asiento",
+   45.5
+  ],
+  [
+   510,
+   4,
+   "hero",
+   "sofa sofa",
+   22.9
+  ]
+ ],
+ "waists": [
+  [
+   615,
+   3,
+   "hero"
+  ]
+ ],
+ "loose": {
+  "air": [
+   [
+    2652,
+    "dad",
+    "cross_arms",
+    0.843
+   ],
+   [
+    2724,
+    "dad",
+    "point",
+    0.836
+   ]
+  ],
+  "hold": [],
+  "flick": []
+ },
+ "warnings": [
+  "ensayo: cuerpo de hero#17 dentro de sofa (9 cm) en 16.6 s «It has»",
+  "ensayo: a hero se le mete el brazo izquierdo en el cuerpo del de al lado (5 cm) en 36.0 s «You want»",
+  "ensayo: a hero se le mete el brazo derecho en el cuerpo del de al lado (4 cm) en 28.2 s «You're»",
+  "ensayo: a hero el asiento le corta por la cintura (46 cm) en 88.5 s «Then»",
+  "ensayo: a hero el asiento le corta por la cintura (23 cm) en 17.0 s «It has»",
+  "ensayo: a hero se le ve la cintura cortada, sin piernas, en 20.5 s «Yes»: quítale el \"legs\": false y siéntalo",
+  "ensayo: dad flota a 84 cm del suelo en 88.4 s «Then»",
+  "ensayo: dad flota a 84 cm del suelo en 90.8 s «What»",
+  "ensayo: judge#16, con la cara cortada 0.4 s desde 56.7 s «Now»",
+  "ensayo: otis#16, con la cara cortada 0.5 s desde 61.7 s «Number»",
+  "ensayo: cop#21, con la cara cortada 2.2 s desde 85.9 s «There's»",
+  "ensayo: el letrero «GAME SHOW» se corta por el borde (44 %) en 9.0 s «Red»",
+  "ensayo: el letrero «TOYS» se corta por el borde (8 %) en 16.2 s «Whose»"
+ ]
+}

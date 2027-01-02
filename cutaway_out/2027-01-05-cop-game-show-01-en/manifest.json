@@ -1,0 +1,150 @@
+{
+  "episode_id": "2027-01-05-cop-game-show-01-en",
+  "title": "What If You Were So Cooked You Thought A Cop Was A Game Show Host?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.99,
+  "duration_s": 97.07,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 5.0
+    },
+    {
+      "id": "s2",
+      "start_s": 5.0,
+      "seconds": 6.57
+    },
+    {
+      "id": "s3",
+      "start_s": 11.57,
+      "seconds": 3.83
+    },
+    {
+      "id": "s4",
+      "start_s": 15.4,
+      "seconds": 7.8
+    },
+    {
+      "id": "s5",
+      "start_s": 23.2,
+      "seconds": 6.1
+    },
+    {
+      "id": "s6",
+      "start_s": 29.3,
+      "seconds": 3.87
+    },
+    {
+      "id": "s7",
+      "start_s": 33.17,
+      "seconds": 4.47
+    },
+    {
+      "id": "s8",
+      "start_s": 37.63,
+      "seconds": 6.47
+    },
+    {
+      "id": "s9",
+      "start_s": 44.1,
+      "seconds": 8.3
+    },
+    {
+      "id": "s10",
+      "start_s": 52.4,
+      "seconds": 9.93
+    },
+    {
+      "id": "s11",
+      "start_s": 62.33,
+      "seconds": 7.73
+    },
+    {
+      "id": "s12",
+      "start_s": 70.07,
+      "seconds": 4.23
+    },
+    {
+      "id": "s13",
+      "start_s": 74.3,
+      "seconds": 7.13
+    },
+    {
+      "id": "s14",
+      "start_s": 81.43,
+      "seconds": 6.7
+    },
+    {
+      "id": "s15",
+      "start_s": 88.13,
+      "seconds": 3.73
+    },
+    {
+      "id": "s16",
+      "start_s": 91.87,
+      "seconds": 5.2
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 17.07,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 27 (objetivo <= 12)",
+      "ensayo: cuerpo de hero#17 dentro de sofa (9 cm) en 16.6 s «It has»",
+      "ensayo: a hero se le mete el brazo izquierdo en el cuerpo del de al lado (5 cm) en 36.0 s «You want»",
+      "ensayo: a hero se le mete el brazo derecho en el cuerpo del de al lado (4 cm) en 28.2 s «You're»",
+      "ensayo: a hero el asiento le corta por la cintura (46 cm) en 88.5 s «Then»",
+      "ensayo: a hero el asiento le corta por la cintura (23 cm) en 17.0 s «It has»",
+      "ensayo: a hero se le ve la cintura cortada, sin piernas, en 20.5 s «Yes»: quítale el \"legs\": false y siéntalo",
+      "ensayo: dad flota a 84 cm del suelo en 88.4 s «Then»",
+      "ensayo: dad flota a 84 cm del suelo en 90.8 s «What»",
+      "ensayo: judge#16, con la cara cortada 0.4 s desde 56.7 s «Now»",
+      "ensayo: otis#16, con la cara cortada 0.5 s desde 61.7 s «Number»",
+      "ensayo: cop#21, con la cara cortada 2.2 s desde 85.9 s «There's»",
+      "ensayo: el letrero «GAME SHOW» se corta por el borde (44 %) en 9.0 s «Red»",
+      "ensayo: el letrero «TOYS» se corta por el borde (8 %) en 16.2 s «Whose»"
+    ],
+    "motion": {
+      "any_moving_pct": 97.4,
+      "local_moving_pct": 97.3,
+      "dead_pct": 2.6,
+      "longest_dead_s": 0.67,
+      "moving_area_pct": 21.9,
+      "composition_change_s": 2.49,
+      "hard_cuts": 27
+    },
+    "color": {
+      "claridad": 50.5,
+      "contraste": 22.4,
+      "negro %": 1.1,
+      "quemado %": 1.2,
+      "color": 34.8,
+      "sombra": 17.5
+    },
+    "duration_s": 97.07,
+    "lufs": -14.0,
+    "size_mb": 79.9,
+    "flashes": [],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 99,
+    "draw_s": 97.1,
+    "keep_s": 0.0
+  },
+  "commit": "144d9bc0483adda194607d217a8e374592b8cce8",
+  "audio_sync": {
+    "cuts": 15,
+    "on_beat_pct": 80.0,
+    "median_offset_ms": 46
+  }
+}
