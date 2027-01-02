@@ -1,60 +1,7 @@
 {
  "rounds": {
-  "2026-12-18T18:00:00+01:00": 2,
-  "2026-12-19T14:00:00+01:00": 1,
-  "2026-12-19T16:00:00+01:00": 1,
-  "2026-12-20T14:00:00+01:00": 2,
-  "2026-12-20T16:00:00+01:00": 1,
-  "2026-12-20T18:00:00+01:00": 2,
-  "2026-12-21T14:00:00+01:00": 4,
-  "2026-12-21T16:00:00+01:00": 2,
-  "2026-12-21T18:00:00+01:00": 4,
-  "2026-12-25T18:00:00+01:00": 4
+  "2027-01-02T14:00:00+01:00": 4
  },
- "fails": {
-  "2026-12-18T16:00:00+01:00": [
-   {
-    "episode": "2026-12-18-car-earl-gas-01-en",
-    "why": "QA NO superado: movimiento: cambio de composición cada s = 5.24 (objetivo <= 4.95)"
-   }
-  ],
-  "2026-12-19T18:00:00+01:00": [
-   {
-    "episode": "2026-12-19-space-wifi-01-en",
-    "why": "revisión visual: Scene s6: the script says 'ate the front door full speed', but the character simply ran into/smashed into the door without eating it. · (revisado por gemini/gemini-3.5-flash-lite)"
-   },
-   {
-    "episode": "2026-12-19-space-wifi-r2-01-en",
-    "why": "revisión visual: s1: the action 'mounted a colander on my roof' is not shown; the character is standing on a sidewalk with other people in the background · s4: the action 'wrapped my house in aluminum foil' is not shown; the house in the background is normal · s5: the action 'projecting my secret diary across the night sky' is not shown; the billboards in the sky show '2027' · (revisado por gemini/gemini-3-flash-preview)"
-   }
-  ],
-  "2026-12-21T18:00:00+01:00": [
-   {
-    "episode": "2026-12-21-honest-elevator-01-en",
-    "why": "QA NO superado: sin manifest"
-   }
-  ],
-  "2026-12-21T16:00:00+01:00": [
-   {
-    "episode": "2026-12-21-chicken-return-01-en",
-    "why": "revisión visual: In frame 7, the script says the character 'hid on a roof', but the visual shows him in an alleyway or parking lot at ground level (indicated by the trash can and street lamp). · In frame 10, the headline says 'NOW I'M A CHICKEN' and the caption says 'I BECAME', but the character still appears in his human form; the chicken transformation only appears in subsequent frames. · (revisado por gemini/gemini-3-flash-preview)"
-   }
-  ],
-  "2026-12-22T16:00:00+01:00": [
-   {
-    "episode": "2026-12-22-pickleball-grandma-01-en",
-    "why": "el render falló"
-   }
-  ],
-  "2026-12-23T16:00:00+01:00": [
-   {
-    "episode": "2026-12-23-costco-locked-01-en",
-    "why": "el render falló"
-   }
-  ]
- },
- "pubfails": {
-  "2026-12-21T14:00:00+01:00": 1,
-  "2026-12-21T16:00:00+01:00": 4
- }
+ "fails": {},
+ "pubfails": {}
 }
