@@ -279,7 +279,7 @@
   },
   {
    "id": "s03",
-   "narration": "They give you a vest, a flashlight, and a whistle. It won't light. Lower that! I can't see your face!",
+   "narration": "They give you a vest, a flashlight, a whistle. It won't light. Lower that! I can't see your face!",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
@@ -858,7 +858,7 @@
   },
   {
    "id": "s07",
-   "narration": "The dog sniffs your sock. And he points at you.",
+   "narration": "The dog sniffs your sock. And points at you.",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
@@ -914,7 +914,7 @@
         "mood": "neutral"
        }
       ],
-      "on": "And he points",
+      "on": "And points",
       "bg": "toon_vdbd",
       "insert": "plano",
       "nudge": false,
@@ -1013,7 +1013,7 @@
       "bg": "toon_vdbg",
       "insert": "plano",
       "nudge": false,
-      "mute": 1.05,
+      "mute": 0.95,
       "time_of_day": "night"
      },
      {
@@ -1031,7 +1031,7 @@
       "bg": "toon_vdbh",
       "insert": "plano",
       "nudge": false,
-      "mute": 0.75,
+      "mute": 0.65,
       "time_of_day": "night"
      },
      {
@@ -1056,7 +1056,7 @@
       "bg": "toon_vdbi",
       "insert": "plano",
       "nudge": false,
-      "mute": 0.65,
+      "mute": 0.6,
       "time_of_day": "night"
      },
      {
@@ -1081,7 +1081,7 @@
       "bg": "toon_vdbj",
       "insert": "plano",
       "nudge": false,
-      "mute": 0.7,
+      "mute": 0.65,
       "time_of_day": "night"
      },
      {
@@ -1106,7 +1106,7 @@
       "bg": "toon_vdbk",
       "insert": "plano",
       "nudge": false,
-      "mute": 1.0,
+      "mute": 0.9,
       "time_of_day": "night"
      }
     ]
@@ -1120,7 +1120,7 @@
   },
   {
    "id": "s09",
-   "narration": "Your mom is devastated. Ma'am, we're gonna find him. Thank you, son.",
+   "narration": "Your mom's devastated. Ma'am, we'll find him. Thank you, son.",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
@@ -1148,7 +1148,7 @@
         "mood": "neutral"
        }
       ],
-      "on": "Your mom",
+      "on": "Your mom's",
       "bg": "toon_vdbl",
       "insert": "plano",
       "nudge": false,
@@ -1182,7 +1182,7 @@
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "gonna"
+       "find"
       ],
       "hit": true,
       "music": false,
@@ -1263,7 +1263,7 @@
       "bg": "toon_vdbp",
       "insert": "plano",
       "nudge": false,
-      "mute": 1.0,
+      "mute": 0.9,
       "music": "stop",
       "time_of_day": "night"
      }
@@ -1279,7 +1279,7 @@
   },
   {
    "id": "s10",
-   "narration": "Day three. You hang up posters. Man, this guy's more cooked than me. You know him? I'm working on it.",
+   "narration": "Day three. Posters. Man, this guy's more cooked than me. You know him? Working on it.",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
@@ -1336,12 +1336,12 @@
         "mood": "neutral"
        }
       ],
-      "on": "You hang",
+      "on": "Posters",
       "bg": "toon_vdbr",
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "posters"
+       "Posters"
       ],
       "hit": true,
       "tag": "DAY 3",
@@ -1435,7 +1435,7 @@
         "mood": "neutral"
        }
       ],
-      "on": "working",
+      "on": "Working",
       "bg": "toon_vdbv",
       "insert": "plano",
       "nudge": false,
@@ -1459,7 +1459,7 @@
   },
   {
    "id": "s11",
-   "narration": "Day five. NASA. We see him! He's right where the light is. He moved! Man, he's fast!",
+   "narration": "Day five. NASA. We see him! Right where the light is. He moved! Man, he's fast!",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
@@ -1556,12 +1556,12 @@
         "mood": "neutral"
        }
       ],
-      "on": "He's right",
+      "on": "Right where",
       "bg": "toon_vdbz",
       "insert": "plano",
       "nudge": false,
       "marks": [
-       "right"
+       "where"
       ],
       "hit": true,
       "music": "stop"
@@ -1681,7 +1681,7 @@
    "says": [
     {
      "who": "cashier",
-     "text": "We see him! He's right where the light is. He moved!"
+     "text": "We see him! Right where the light is. He moved!"
     }
    ]
   },
@@ -1782,7 +1782,7 @@
   },
   {
    "id": "s13",
-   "narration": "Day nine. You give up. And you throw him a beautiful funeral.",
+   "narration": "Day nine. You give up. And throw him a beautiful funeral.",
    "framing": true,
    "pace": "fast",
    "hard_cut": true,
@@ -1868,7 +1868,7 @@
         "mood": "neutral"
        }
       ],
-      "on": "And you throw",
+      "on": "And throw",
       "bg": "toon_vdcj",
       "insert": "plano",
       "nudge": false,
@@ -2208,7 +2208,7 @@
       "bg": "toon_vdcu",
       "insert": "plano",
       "nudge": false,
-      "mute": 1.0,
+      "mute": 0.95,
       "time_of_day": "sunset"
      }
     ],
