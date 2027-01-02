@@ -4356,6 +4356,32 @@
         "publish_run": 53271664092
       },
       "note": "Producción automática (GitHub) 00:00. QA superado (85.37 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+    },
+    {
+      "id": "2027-01-05-cop-game-show-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 53271677422,
+      "render": {
+        "qa": "passed",
+        "duration_s": 97.07,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 80.0
+      },
+      "scheduled_at": "2027-01-05T19:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2027-01-05T17:58:30.000Z",
+        "publish_run": 53271677422
+      },
+      "note": "Producción automática (GitHub) 19:00. QA superado (97.07 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     }
   ],
   "series_pending": []
