@@ -1,0 +1,26 @@
+{
+  "episode_id": "2027-01-05-cop-game-show-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b38c7035491fab350a34502",
+      "cover_s": 17.07
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b38c7035491fab350a3454b",
+      "cover_s": 17.07
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b38c7045871fb99d5e906d3",
+      "cover_s": 17.07
+    }
+  },
+  "due_at": "2027-01-05T17:58:30.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798883072/mayday/episodes/2027-01-05-cop-game-show-01-en/6961801046910964de7c.mp4"
+}
