@@ -4252,6 +4252,136 @@
       "note": "Producción automática (GitHub) 18:00. QA superado (58.2 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2027-01-04-search-party-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 53269802238,
+      "render": {
+        "qa": "passed",
+        "duration_s": 79.23,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 66.7
+      },
+      "scheduled_at": "2027-01-04T16:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2027-01-04T14:57:31.000Z",
+        "publish_run": 53269802238
+      },
+      "note": "Producción automática (GitHub) 16:00. QA superado (79.23 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+    },
+    {
+      "id": "2027-01-04-dad-real-quick-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 53271637251,
+      "render": {
+        "qa": "passed",
+        "duration_s": 71.0,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 88.9
+      },
+      "scheduled_at": "2027-01-04T19:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2027-01-04T17:58:01.000Z",
+        "publish_run": 53271637251
+      },
+      "note": "Producción automática (GitHub) 19:00. QA superado (71.0 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2027-01-04-taxi-horizon-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 53271650485,
+      "render": {
+        "qa": "passed",
+        "duration_s": 83.7,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 92.3
+      },
+      "scheduled_at": "2027-01-04T21:30+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2027-01-04T20:27:47.000Z",
+        "publish_run": 53271650485
+      },
+      "note": "Producción automática (GitHub) 21:30. QA superado (83.7 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+    },
+    {
+      "id": "2027-01-04-mall-paranoia-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 53271664092,
+      "render": {
+        "qa": "passed",
+        "duration_s": 85.37,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 57.1
+      },
+      "scheduled_at": "2027-01-05T00:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2027-01-04T22:58:12.000Z",
+        "publish_run": 53271664092
+      },
+      "note": "Producción automática (GitHub) 00:00. QA superado (85.37 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+    },
+    {
+      "id": "2027-01-05-cop-game-show-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 53271677422,
+      "render": {
+        "qa": "passed",
+        "duration_s": 97.07,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 80.0
+      },
+      "scheduled_at": "2027-01-05T19:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2027-01-05T17:58:30.000Z",
+        "publish_run": 53271677422
+      },
+      "note": "Producción automática (GitHub) 19:00. QA superado (97.07 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     }
   ],
   "series_pending": []

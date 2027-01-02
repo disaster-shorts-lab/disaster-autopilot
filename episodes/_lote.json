@@ -1,12 +1,13 @@
 {
  "date": "2027-01-02",
- "launched": null,
+ "launched": "2027-01-02T08:04:02+00:00",
  "items": [
   {
    "episode": "episodes/2027-01-04-search-party-01-en.json",
    "slot": "16:00",
-   "sha": "6d91bc0b99630321865b52942cfac9658a407b5c",
-   "key": "pruebas"
+   "sha": "648e63f1f67f5541bfac49721a3be984a920065b",
+   "key": "pruebas",
+   "veces": 1
   }
  ]
 }
