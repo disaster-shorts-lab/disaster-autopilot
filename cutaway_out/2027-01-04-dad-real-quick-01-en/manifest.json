@@ -1,0 +1,115 @@
+{
+  "episode_id": "2027-01-04-dad-real-quick-01-en",
+  "title": "What If Your Dad Borrowed Your Phone Real Quick?",
+  "part": 1,
+  "brand": "MAYDAY ATLAS",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.99,
+  "duration_s": 71.0,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 6.9
+    },
+    {
+      "id": "s2",
+      "start_s": 6.9,
+      "seconds": 4.43
+    },
+    {
+      "id": "s3",
+      "start_s": 11.33,
+      "seconds": 7.9
+    },
+    {
+      "id": "s4",
+      "start_s": 19.23,
+      "seconds": 7.07
+    },
+    {
+      "id": "s5",
+      "start_s": 26.3,
+      "seconds": 5.9
+    },
+    {
+      "id": "s6",
+      "start_s": 32.2,
+      "seconds": 8.87
+    },
+    {
+      "id": "s7",
+      "start_s": 41.07,
+      "seconds": 4.93
+    },
+    {
+      "id": "s8",
+      "start_s": 46.0,
+      "seconds": 8.47
+    },
+    {
+      "id": "s9",
+      "start_s": 54.47,
+      "seconds": 8.33
+    },
+    {
+      "id": "s10",
+      "start_s": 62.8,
+      "seconds": 8.2
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 26.8,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: cortes secos = 16 (objetivo <= 12)",
+      "color: claridad 85 (bien: 20–84) de 52.0 a 53.5 s",
+      "color: claridad 85 (bien: 20–84) de 56.0 a 58.0 s",
+      "color: quemado % 40 (bien: 0–24) de 11.5 a 15.5 s",
+      "color: quemado % 54 (bien: 0–24) de 46.0 a 53.5 s",
+      "color: quemado % 49 (bien: 0–24) de 54.5 a 58.0 s",
+      "color: quemado % 49 (bien: 0–24) de 67.0 a 71.0 s",
+      "ensayo: dad#11, con la cara cortada 1.4 s desde 39.7 s «You've»",
+      "ensayo: hero#11, con la cara cortada 0.4 s desde 59.0 s «He reads»"
+    ],
+    "motion": {
+      "any_moving_pct": 93.0,
+      "local_moving_pct": 92.9,
+      "dead_pct": 7.0,
+      "longest_dead_s": 0.5,
+      "moving_area_pct": 17.5,
+      "composition_change_s": 3.74,
+      "hard_cuts": 16
+    },
+    "color": {
+      "claridad": 59.9,
+      "contraste": 19.2,
+      "negro %": 0.4,
+      "quemado %": 2.4,
+      "color": 35.5,
+      "sombra": 19.5
+    },
+    "duration_s": 71.0,
+    "lufs": -14.2,
+    "size_mb": 48.1,
+    "flashes": [],
+    "redrawn": []
+  },
+  "takes": {
+    "pieces": 67,
+    "draw_s": 71.0,
+    "keep_s": 0.0
+  },
+  "commit": "144d9bc0483adda194607d217a8e374592b8cce8",
+  "audio_sync": {
+    "cuts": 9,
+    "on_beat_pct": 88.9,
+    "median_offset_ms": 63
+  }
+}

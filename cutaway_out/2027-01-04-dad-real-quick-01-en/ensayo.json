@@ -1,0 +1,50 @@
+{
+ "camera": {
+  "frames": 2130,
+  "still_pct": 33.6,
+  "longest_still_s": 2.4,
+  "longest_still_at": 135,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.81
+ },
+ "bodies": [],
+ "faces": [
+  [
+   1190,
+   42,
+   "dad#11",
+   "cortada"
+  ],
+  [
+   1769,
+   11,
+   "hero#11",
+   "cortada"
+  ],
+  [
+   1780,
+   10,
+   "hero#11",
+   "fuera"
+  ]
+ ],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [],
+ "held": [],
+ "sunk": [],
+ "waists": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": []
+ },
+ "warnings": [
+  "ensayo: dad#11, con la cara cortada 1.4 s desde 39.7 s «You've»",
+  "ensayo: hero#11, con la cara cortada 0.4 s desde 59.0 s «He reads»"
+ ]
+}
