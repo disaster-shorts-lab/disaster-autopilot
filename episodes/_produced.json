@@ -4330,6 +4330,32 @@
         "publish_run": 53271650485
       },
       "note": "Producción automática (GitHub) 21:30. QA superado (83.7 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
+    },
+    {
+      "id": "2027-01-04-mall-paranoia-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 53271664092,
+      "render": {
+        "qa": "passed",
+        "duration_s": 85.37,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 57.1
+      },
+      "scheduled_at": "2027-01-05T00:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2027-01-04T22:58:12.000Z",
+        "publish_run": 53271664092
+      },
+      "note": "Producción automática (GitHub) 00:00. QA superado (85.37 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     }
   ],
   "series_pending": []
