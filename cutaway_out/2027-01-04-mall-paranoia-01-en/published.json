@@ -1,0 +1,27 @@
+{
+  "episode_id": "2027-01-04-mall-paranoia-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b38c5c46f411e80c7f8632b",
+      "cover_s": 0.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b38c5c45491fab350a2d640",
+      "cover_s": 0.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "hJR1SXyLFYw",
+      "url": "https://youtube.com/shorts/hJR1SXyLFYw",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2027-01-04T22:58:12.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798882753/mayday/episodes/2027-01-04-mall-paranoia-01-en/3293d53e4dfce998a042.mp4"
+}
