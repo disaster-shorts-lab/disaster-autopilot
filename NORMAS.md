@@ -1370,3 +1370,20 @@ Salido de mirar cuatro vídeos plano a plano: en uno de cada cuatro había un r�
 - **Piezas** (`Pieces45.ts`): `messy_room` (la cama deshecha; se sienta uno en el borde), `club_bar`, `club_door` (`sign: false`, sin letrero), `taco_stand`, `card_reader` (el datáfono: `tap`, `no`, `flip`, `tap2`, `no2`), `round_about` (desde arriba o de cerca), `cab_back` (el taxi por detrás; con `legs` cae él de cabeza en el maletero), `pee_arc`. Objeto `license`, chaqueta `outfit: {"kind": "zip"}` y gesto `zip` (pelearse con la cremallera).
 - **Mirar el móvil** es `hold_up` con el móvil y `glance: "right"`; `phone` es hablar por teléfono.
 - **Quien empieza el plano subido a algo ya está ahí en el primer fotograma** (`KitSets.play`): la altura del primer paso de `seq` vale desde que entra el plano. Antes subía medio segundo desde el suelo, atravesando el porche.
+
+## 67. Planos mudos, el bosque y la búsqueda (2-1-2027, el vídeo que mandó Luis: el que va tan fumado que se apunta a buscarse a sí mismo)
+
+- **Un plano mudo** (`"mute": 1.0` en el beat, de 0,4 a 1,8 s): un gag que se ve sin que nadie hable. No lleva `on` ni marcas (sus tiempos, en segundos desde que entra), va entre dos frases, nunca el primero de una escena ni el último del
+  vídeo, y solo con la cámara puesta a mano. Seguidos, 5 s como mucho; en todo el vídeo, 12. La voz espera sola. Los que se hacen virales tienen entre dos y cuatro segundos seguidos de gags sin voz a mitad del vídeo.
+- **Palabras de cómic** (`onoma_pop`: `t`, `s` alto en metros, `rot`, `at`, `until`, `c` y `c2` los colores): PSSS!, SNIFF SNIFF, CLICK!, BEEP!, CRAAACK! Suenan a lo que dicen. En un plano de distancia `d`, lo que está a z 0,5 se sale por
+  arriba a partir de y = 1,30 + 0,35 × d.
+- **La linterna apunta a algo** (`torch_at`: de `a` a `b`, con su haz; la mano, fijada en `a` con `paw`): el objeto de mano `flashlight` mira siempre hacia fuera. De frente, `torch_front` con `lamp_flare` (el destello que no deja ver la cara).
+- **Dónde está el pecho de Earl**: a y 0,82; la barbilla, a y 1,0; los ojos, a y 1,3; lo alto de la gorra, a y 1,65. Una mano fijada a y 1,05 le tapa la boca.
+- **Primerísimos planos**: los ojos, `V(0, 1.27, 0, 0.95)`; la barba, `V(0, 1.04, 0, 1.1)`; una medalla o la camisa, `V(0, .72, 0, 1.2)`.
+- **Guardabosques**: gorro `ranger` (trae su uniforme verde con la banda RANGER y la placa; `ranger_off`, el uniforme sin sombrero, con el objeto `ranger_hat` en la mano). Gentío: `crowd_sea` con `uniform: "ranger"`, `lit` (cada uno con su
+  luz), `acts` ([gesto, cara]…) y `same` (todos la misma persona: `"cop"`, la cara del jefe).
+- **Ropa**: `outfit: {"kind": "hivis"}` (chaleco de voluntario con el silbato; `num`: `nowhistle`, `open` para enseñar la camisa, `medal` con lo que dice la medalla en `text`); el perro, `outfit: {"kind": "rescue", "text": ["SEARCH"]}`. Gorro `whistle`: el silbato en la boca.
+- **Gesto `listen`**: la mano detrás de la oreja, atento.
+- **Piezas** (`Pieces46.ts`): `night_woods` (`day`, `dusk`), `big_trunk` (`shelf: false` si lleva un cartel), `rock_lift`, `signup_sheet`, `missing_poster`, `ranger_ring` y `chase_ring` (desde arriba), `bear_open`, `mission_room`, `sat_view`, `saw_trunk`, `trees_fall`,
+  `stump_field` (`dusk`), `sock_casket`, `our_earl`, `debt_wreath`, `hats_up`, `loose_hat`, `ray_burst` (los rayos del momento del héroe), `big_horn` (el megáfono en la cara), `light_beam`, `soft_glow`.
+- **La voz nueva no se graba nunca desde una rama**: `voz.yml` termina guardando en `main` y se llevaría detrás el motor sin probar. Las voces las graba el lote, o `auto-produce` con su clave.

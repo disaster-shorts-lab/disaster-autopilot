@@ -2670,6 +2670,7 @@ export const PROPS: Record<string, PropFn> = {
   mission_room(A, k, x, z, ry, o) { PM46.missionRoom(k, own(k, x, z, ry, o), o); void A; },
   sat_view(A, k, x, z, ry, o) { PM46.satView(k, own(k, x, z, ry, o), o); void A; },
   lighter_up(A, k, x, z, ry, o) { const g = own(k, x, z, ry, o); g.scale.setScalar(o.s ?? 1.5); PM46.lighter(k, g); void A; },
+  sad_puff(A, k, x, z, ry, o) { PM46.sadPuff(k, own(k, x, z, ry, o), o); void A; },
   torch_at(A, k, x, z, ry, o) { PM46.torchAt(k, own(k, x, z, ry, o), o); void A; },
   torch_front(A, k, x, z, ry, o) { PM46.torchFront(k, own(k, x, z, ry, o), o); void A; },
   chase_ring(A, k, x, z, ry, o) { PM46.chaseRing(k, own(k, x, z, ry, o), o); void A; },
