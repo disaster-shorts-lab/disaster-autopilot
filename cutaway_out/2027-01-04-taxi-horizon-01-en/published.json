@@ -1,0 +1,27 @@
+{
+  "episode_id": "2027-01-04-taxi-horizon-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b38c53357624d7ef73e10a1",
+      "cover_s": 0.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b38c53385d68a419cb2c20c",
+      "cover_s": 0.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "direct",
+      "post_id": "tgVz29t9MGM",
+      "url": "https://youtube.com/shorts/tgVz29t9MGM",
+      "privacy": "private"
+    }
+  },
+  "due_at": "2027-01-04T20:27:47.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798882608/mayday/episodes/2027-01-04-taxi-horizon-01-en/dbdd2fb5e5ba9c4d91be.mp4"
+}
