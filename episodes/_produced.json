@@ -4304,6 +4304,32 @@
         "publish_run": 53271637251
       },
       "note": "Producción automática (GitHub) 19:00. QA superado (71.0 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2027-01-04-taxi-horizon-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 53271650485,
+      "render": {
+        "qa": "passed",
+        "duration_s": 83.7,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 92.3
+      },
+      "scheduled_at": "2027-01-04T21:30+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "direct",
+        "due_at": "2027-01-04T20:27:47.000Z",
+        "publish_run": 53271650485
+      },
+      "note": "Producción automática (GitHub) 21:30. QA superado (83.7 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (direct)"
     }
   ],
   "series_pending": []
