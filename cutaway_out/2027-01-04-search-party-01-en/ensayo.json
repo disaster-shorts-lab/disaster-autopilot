@@ -1,0 +1,48 @@
+{
+ "camera": {
+  "frames": 217,
+  "still_pct": 1.9,
+  "longest_still_s": 0.1,
+  "longest_still_at": 73,
+  "jumps": [],
+  "rolls": [],
+  "lens": [],
+  "median_px": 0.66
+ },
+ "bodies": [],
+ "faces": [],
+ "pops": [],
+ "unseen": [],
+ "texts": [],
+ "veils": [],
+ "arms": [
+  [
+   126,
+   3,
+   "folk:32",
+   "izquierdo",
+   "otro",
+   4.0
+  ],
+  [
+   162,
+   1,
+   "folk:43",
+   "derecho",
+   "cabeza",
+   3.0
+  ]
+ ],
+ "held": [],
+ "sunk": [],
+ "waists": [],
+ "masked": [],
+ "loose": {
+  "air": [],
+  "hold": [],
+  "flick": []
+ },
+ "warnings": [
+  "ensayo: a folk:32 se le mete el brazo izquierdo en el cuerpo del de al lado (4 cm) en 4.2 s «so cooked»"
+ ]
+}

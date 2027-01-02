@@ -98,21 +98,22 @@
     "passed": true,
     "problems": [],
     "warnings": [
-      "movimiento: cortes secos = 43 (objetivo <= 12)",
-      "color: color 11 (bien: 12–99) de 19.0 a 20.0 s"
+      "movimiento: cortes secos = 42 (objetivo <= 12)",
+      "color: color 11 (bien: 12–99) de 19.0 a 20.0 s",
+      "ensayo: a folk:32 se le mete el brazo izquierdo en el cuerpo del de al lado (4 cm) en 4.2 s «so cooked»"
     ],
     "motion": {
-      "any_moving_pct": 95.0,
+      "any_moving_pct": 94.9,
       "local_moving_pct": 93.9,
-      "dead_pct": 5.0,
+      "dead_pct": 5.1,
       "longest_dead_s": 0.37,
       "moving_area_pct": 22.8,
       "composition_change_s": 0.99,
-      "hard_cuts": 43
+      "hard_cuts": 42
     },
     "color": {
       "claridad": 45.0,
-      "contraste": 21.5,
+      "contraste": 21.6,
       "negro %": 5.7,
       "quemado %": 0.1,
       "color": 28.9,
@@ -122,22 +123,14 @@
     "lufs": -14.0,
     "size_mb": 87.1,
     "flashes": [],
-    "redrawn": [
-      17.57,
-      17.6,
-      26.27,
-      38.57,
-      38.6,
-      39.07,
-      57.17
-    ]
+    "redrawn": []
   },
   "takes": {
     "pieces": 96,
-    "draw_s": 79.2,
-    "keep_s": 0.0
+    "draw_s": 7.2,
+    "keep_s": 72.0
   },
-  "commit": "648e63f1f67f5541bfac49721a3be984a920065b",
+  "commit": "8d56272c044902e8dcde62b80d660cf99305d9c1",
   "audio_sync": {
     "cuts": 15,
     "on_beat_pct": 66.7,
