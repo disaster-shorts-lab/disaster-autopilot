@@ -1,0 +1,26 @@
+{
+  "episode_id": "2027-01-04-dad-real-quick-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b38c0555871fb99d5e6648f",
+      "cover_s": 26.8
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b38c0554ded4d9c916dcfab",
+      "cover_s": 26.8
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b38c0586f411e80c7f635bc",
+      "cover_s": 26.8
+    }
+  },
+  "due_at": "2027-01-04T17:58:01.000Z",
+  "video_url": "https://res.cloudinary.com/psiufwtz/video/upload/v1798881362/mayday/episodes/2027-01-04-dad-real-quick-01-en/e88b7be39f61746b2d8a.mp4"
+}
