@@ -1,0 +1,2386 @@
+{
+ "episode_id": "2027-01-04-search-party-01-en",
+ "title": "When You're So Cooked On Zaza You Join Your Own Search Party",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "comedy",
+ "tune": "humo",
+ "format": "humor",
+ "upgrades": [],
+ "captions_style": "karaoke",
+ "auto_gags": false,
+ "auto_hour": false,
+ "experiment": "réplica del vídeo que mandó Luis el 2-1 (@moraoepico: va tan fumado que se apunta a la búsqueda de sí mismo)",
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "twist",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "comedy",
+  "topic": "us_satire",
+  "title": "everyone",
+  "cast": "crowd",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "A guy's lost in the woods. And you're so cooked on zaza, you signed up to find him. It's you.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vdaa",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU JOINED YOUR OWN",
+      "hi": "SEARCH PARTY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "A guy's",
+      "bg": "toon_vdaa",
+      "insert": "plano",
+      "nudge": false,
+      "card": 1,
+      "time_of_day": "night",
+      "title": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "so cooked",
+      "bg": "toon_vdab",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "zaza"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "signed",
+      "bg": "toon_vdac",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "find"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It's you",
+      "bg": "toon_vdad",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "you"
+      ],
+      "hit": true,
+      "pause": 0.25,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "seen": {
+    "guy": "missing_poster"
+   }
+  },
+  {
+   "id": "s02",
+   "narration": "You just went to pee. And you come back to forty rangers. We're missing one! Count me in.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vdae",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You just",
+      "bg": "toon_vdae",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "pee"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you come",
+      "bg": "toon_vdaf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "back"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "forty",
+      "bg": "toon_vdag",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "rangers"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "We're missing",
+      "bg": "toon_vdah",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "one"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Count",
+      "bg": "toon_vdai",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "in"
+      ],
+      "hit": true,
+      "music": "stop",
+      "pause": 0.2
+     }
+    ],
+    "tune": "puntillas"
+   },
+   "says": [
+    {
+     "who": "cop",
+     "text": "We're missing one!"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "They give you a vest, a flashlight, and a whistle. It won't light. Lower that! I can't see your face!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vdaj",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "They give",
+      "bg": "toon_vdaj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "vest"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "flashlight",
+      "bg": "toon_vdak",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "flashlight"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "whistle",
+      "bg": "toon_vdal",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "whistle"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It won't",
+      "bg": "toon_vdam",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "light"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Lower",
+      "bg": "toon_vdan",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "that"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "I can't",
+      "bg": "toon_vdao",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "face"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cop",
+     "text": "Lower that! I can't see your face!"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Big beard. Plaid shirt. Red eyes. Like me! You guys all look the same.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vdap",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Big beard",
+      "bg": "toon_vdap",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "beard"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Plaid",
+      "bg": "toon_vdaq",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "shirt"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Red",
+      "bg": "toon_vdar",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "eyes"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dog",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Like me",
+      "bg": "toon_vdas",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "me"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You guys",
+      "bg": "toon_vdat",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "same"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cop",
+     "text": "Big beard. Plaid shirt. Red eyes."
+    },
+    {
+     "who": "cop",
+     "text": "You guys all look the same."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "What's his name? Earl. No way. Same!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vdau",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "What's",
+      "bg": "toon_vdau",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "name"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Earl",
+      "bg": "toon_vdav",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Earl"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "No way",
+      "bg": "toon_vdaw",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Same"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cop",
+     "text": "Earl."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Earl! Eaaarl! What? Shh! We can't hear him!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vdax",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Earl",
+      "bg": "toon_vdax",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Earl"
+      ],
+      "music": false,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Eaaarl",
+      "bg": "toon_vday",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Eaaarl"
+      ],
+      "hit": true,
+      "music": false,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "What",
+      "bg": "toon_vdaz",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "What"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Shh",
+      "bg": "toon_vdba",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Shh"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dog",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "We can't",
+      "bg": "toon_vdbb",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "hear"
+      ],
+      "hit": true,
+      "music": "stop",
+      "pause": 0.3,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cop",
+     "text": "Earl! Eaaarl!"
+    },
+    {
+     "who": "cop",
+     "text": "Shh! We can't hear him!"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "The dog sniffs your sock. And he points at you.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vdbc",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dog",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "The dog",
+      "bg": "toon_vdbc",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "sock"
+      ],
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dog",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And he points",
+      "bg": "toon_vdbd",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "you"
+      ],
+      "hit": true,
+      "music": false,
+      "time_of_day": "night"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "narration": "Duke! Let the man work!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vdbe",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dog",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Duke",
+      "bg": "toon_vdbe",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Duke"
+      ],
+      "music": "stop",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dog",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Let the man",
+      "bg": "toon_vdbf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "work"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "bg": "toon_vdbg",
+      "insert": "plano",
+      "nudge": false,
+      "mute": 1.05,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "bg": "toon_vdbh",
+      "insert": "plano",
+      "nudge": false,
+      "mute": 0.75,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "bg": "toon_vdbi",
+      "insert": "plano",
+      "nudge": false,
+      "mute": 0.65,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dog",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "bg": "toon_vdbj",
+      "insert": "plano",
+      "nudge": false,
+      "mute": 0.7,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dog",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "bg": "toon_vdbk",
+      "insert": "plano",
+      "nudge": false,
+      "mute": 1.0,
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cop",
+     "text": "Duke! Let the man work!"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "Your mom is devastated. Ma'am, we're gonna find him. Thank you, son.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vdbl",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Your mom",
+      "bg": "toon_vdbl",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "devastated"
+      ],
+      "music": false,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Ma'am",
+      "bg": "toon_vdbm",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "gonna"
+      ],
+      "hit": true,
+      "music": false,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "find him",
+      "bg": "toon_vdbn",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "find"
+      ],
+      "hit": true,
+      "music": false,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Thank you",
+      "bg": "toon_vdbo",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "son"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "bg": "toon_vdbp",
+      "insert": "plano",
+      "nudge": false,
+      "mute": 1.0,
+      "music": "stop",
+      "time_of_day": "night"
+     }
+    ],
+    "tune": "bolero"
+   },
+   "says": [
+    {
+     "who": "mom",
+     "text": "Thank you, son."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Day three. You hang up posters. Man, this guy's more cooked than me. You know him? I'm working on it.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vdbq",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Day three",
+      "bg": "toon_vdbq",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "three"
+      ],
+      "tag": "DAY 3",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You hang",
+      "bg": "toon_vdbr",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "posters"
+      ],
+      "hit": true,
+      "tag": "DAY 3",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Man",
+      "bg": "toon_vdbs",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "guy's"
+      ],
+      "hit": true,
+      "tag": "DAY 3",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "more",
+      "bg": "toon_vdbt",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "me"
+      ],
+      "hit": true,
+      "tag": "DAY 3",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You know",
+      "bg": "toon_vdbu",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "him"
+      ],
+      "hit": true,
+      "tag": "DAY 3",
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "working",
+      "bg": "toon_vdbv",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "it"
+      ],
+      "hit": true,
+      "music": "stop",
+      "pause": 0.25,
+      "tag": "DAY 3",
+      "time_of_day": "night"
+     }
+    ]
+   },
+   "says": [
+    {
+     "who": "cop",
+     "text": "You know him?"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "Day five. NASA. We see him! He's right where the light is. He moved! Man, he's fast!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vdbw",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Day five",
+      "bg": "toon_vdbw",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "five"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "NASA",
+      "bg": "toon_vdbx",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "NASA"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "We see",
+      "bg": "toon_vdby",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "see"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He's right",
+      "bg": "toon_vdbz",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "right"
+      ],
+      "hit": true,
+      "music": "stop"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "the light",
+      "bg": "toon_vdca",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "is"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He moved",
+      "bg": "toon_vdcb",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "moved"
+      ],
+      "hit": true,
+      "music": false
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dog",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Man",
+      "bg": "toon_vdcc",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "he's"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "fast",
+      "bg": "toon_vdcd",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "fast"
+      ],
+      "hit": true,
+      "time_of_day": "night"
+     }
+    ],
+    "tune": "espacio"
+   },
+   "says": [
+    {
+     "who": "cashier",
+     "text": "We see him! He's right where the light is. He moved!"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "Day seven. You cut down the whole forest. Just in case.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vdce",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Day seven",
+      "bg": "toon_vdce",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "seven"
+      ]
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You cut",
+      "bg": "toon_vdcf",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "down"
+      ],
+      "hit": true,
+      "tag": "DAY 7"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "dog",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Just",
+      "bg": "toon_vdcg",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "case"
+      ],
+      "hit": true,
+      "music": "stop",
+      "pause": 0.25,
+      "tag": "DAY 7"
+     }
+    ],
+    "tune": "carrera"
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "Day nine. You give up. And you throw him a beautiful funeral.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vdch",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Day nine",
+      "bg": "toon_vdch",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "nine"
+      ],
+      "tag": "DAY 9"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "You give",
+      "bg": "toon_vdci",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "up"
+      ],
+      "hit": true,
+      "music": false,
+      "tag": "DAY 9"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "And you throw",
+      "bg": "toon_vdcj",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "him"
+      ],
+      "hit": true,
+      "tag": "DAY 9",
+      "shows": "funeral",
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "beautiful",
+      "bg": "toon_vdck",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "funeral"
+      ],
+      "hit": true,
+      "tag": "DAY 9",
+      "music": false,
+      "time_of_day": "sunset"
+     }
+    ],
+    "tune": "entierro"
+   },
+   "figurative": [
+    "throw"
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "He looks like me. Mine was more handsome. He owed me forty bucks. It was twenty!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vdcl",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He looks",
+      "bg": "toon_vdcl",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "me"
+      ],
+      "music": false,
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Mine",
+      "bg": "toon_vdcm",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "more"
+      ],
+      "hit": true,
+      "music": false,
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "handsome",
+      "bg": "toon_vdcn",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "handsome"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "He owed",
+      "bg": "toon_vdco",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "owed"
+      ],
+      "hit": true,
+      "music": false,
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "forty",
+      "bg": "toon_vdcp",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "bucks"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mocker",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "It was",
+      "bg": "toon_vdcq",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "twenty"
+      ],
+      "hit": true,
+      "music": false,
+      "time_of_day": "sunset"
+     }
+    ],
+    "tune": "entierro"
+   },
+   "says": [
+    {
+     "who": "mom",
+     "text": "Mine was more handsome."
+    },
+    {
+     "who": "mocker",
+     "text": "He owed me forty bucks."
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "Then your flashlight dies. Earl? I found him!",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vdcr",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_vdcr",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "dies"
+      ],
+      "music": "stop",
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Earl",
+      "bg": "toon_vdcs",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "Earl"
+      ],
+      "hit": true,
+      "music": "stop",
+      "pause": 0.25,
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "I found",
+      "bg": "toon_vdct",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "found"
+      ],
+      "hit": true
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "bg": "toon_vdcu",
+      "insert": "plano",
+      "nudge": false,
+      "mute": 1.0,
+      "time_of_day": "sunset"
+     }
+    ],
+    "tune": "entierro"
+   },
+   "says": [
+    {
+     "who": "mom",
+     "text": "Earl?"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "They give you a medal. Where have you been? Looking for me. We're missing one.",
+   "framing": true,
+   "pace": "fast",
+   "hard_cut": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_vdcv",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "They give",
+      "bg": "toon_vdcv",
+      "insert": "plano",
+      "nudge": false,
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "medal",
+      "bg": "toon_vdcw",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "medal"
+      ],
+      "hit": true,
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Where",
+      "bg": "toon_vdcx",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "been"
+      ],
+      "hit": true,
+      "music": false,
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       }
+      ],
+      "on": "Looking",
+      "bg": "toon_vdcy",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "me"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "sunset"
+     },
+     {
+      "head": "",
+      "hi": "",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "x": 0.5,
+        "pose": "stand",
+        "mood": "neutral"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "x": 0.8,
+        "pose": "talk",
+        "mood": "neutral"
+       }
+      ],
+      "on": "We're missing",
+      "bg": "toon_vdcz",
+      "insert": "plano",
+      "nudge": false,
+      "marks": [
+       "one"
+      ],
+      "hit": true,
+      "music": "stop",
+      "time_of_day": "sunset"
+     }
+    ],
+    "tune": "heroe"
+   },
+   "says": [
+    {
+     "who": "mom",
+     "text": "Where have you been?"
+    },
+    {
+     "who": "cop",
+     "text": "We're missing one."
+    }
+   ]
+  }
+ ],
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "comment_hook": "¿en qué momento te habrías dado cuenta de que eras tú?"
+}

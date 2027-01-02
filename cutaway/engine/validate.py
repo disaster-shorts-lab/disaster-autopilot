@@ -1207,7 +1207,7 @@ POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance",
             "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "nod", "shake_head", "sore", "cover", "clap", "give", "grab", "write",
             "pull", "eat", "thumbs_up", "throw", "laugh", "clench", "ready",
             "shove", "high_five", "handshake", "whisper", "pat", "shake",
-            "inspect", "work", "hammer", "finger_pull", "zip", "sprinkle", "ears", "hands_up", "cradle", "use", "crawl", "kick", "raise_hand", "touch", "loaded", "shush", "cheek", "hold_up", "cough",
+            "inspect", "work", "hammer", "finger_pull", "zip", "sprinkle", "ears", "hands_up", "cradle", "use", "crawl", "kick", "raise_hand", "touch", "loaded", "shush", "cheek", "hold_up", "cough", "listen",
             "slip", "trip", "faceplant", "faint", "knocked", "splat", "tumble", "slide", "almost_fall")   # caídas (28-12-2026, engine/spills.py; `fall` = la que diga la frase)   # a dos (24-12-2026): Gestures.DUO; el otro personaje tiene que estar en el beat   # ready: salida de carrera, agachado con las manos en el suelo (24-12-2026)
 PANTS = ("soiling", "soiled")
 FLY = ("up", "hover", "launch", "land", "sputter", "crash")   # = Flight.FLY (22-12-2026): vuela con los sopladores de la armadura casera   # pantalón manchado (21-12-2026): crece en el beat / ya está

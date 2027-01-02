@@ -675,7 +675,7 @@ function roastHam(A: O, k: O, g: O, x: number, y: number, z: number, r: number):
 /** Gestos en los que nadie mide lo que de pie (26-12-2026): tumbado, colgado, saltando; ahí el tope de estatura de la gente no vale. */
 /** Cuánto se puede correr de lado a este actor para que quepa su cara (Framing.handFaces), en radios de su cabeza: el que está de pie y suelto, medio; medio cuerpo tras un mostrador o una ventanilla, un
  *  cuarto; sentado, tumbado, de rodillas, tirando de algo, tocando a alguien o de paso, nada (27-12-2026). `"fixed": true` en el guion lo deja clavado. */
-const AFOOT = new Set(["stand", "talk", "cheer", "point", "recoil", "wave", "panic", "think", "phone", "plead", "give", "shrug", "thumbs_up", "cross_arms", "clap", "hands_up", "hold_up", "look", "eat", "facepalm", "salute", "write", "raise_hand", "drink", "cover", "scream", "shush", "flex", "laugh", "shake_head", "inspect", "dance", "stretch", "cough", "ears", "bow", "cheek", "clench", "nod", "whisper", "shiver", "jump", "loaded", "cradle", "sing", "pray", "yawn", "read", "tiptoe", "walk", "run", "sneak", "crawl"]);
+const AFOOT = new Set(["stand", "talk", "cheer", "point", "recoil", "wave", "panic", "think", "phone", "listen", "plead", "give", "shrug", "thumbs_up", "cross_arms", "clap", "hands_up", "hold_up", "look", "eat", "facepalm", "salute", "write", "raise_hand", "drink", "cover", "scream", "shush", "flex", "laugh", "shake_head", "inspect", "dance", "stretch", "cough", "ears", "bow", "cheek", "clench", "nod", "whisper", "shiver", "jump", "loaded", "cradle", "sing", "pray", "yawn", "read", "tiptoe", "walk", "run", "sneak", "crawl"]);
 export const looseActor = (o: O): number => { const L = [o, ...((o.seq ?? []) as O[])], tied = o.fixed || o.go || o.gox || o.near !== undefined || o.load || o.turn !== undefined || (o.s ?? 1) > 1.24 || L.some((v) => v.pair !== undefined || v.gap !== undefined || v.rz !== undefined || v.rx !== undefined || v.spin || v.rock);
   return tied || L.some((v) => (v !== o || !o.seq) && !AFOOT.has(String(v.pose ?? "stand"))) ? 0 : o.y || o.legs === false ? 0.28 : 0.55; };
 const KIDS = new Set(["nia", "jay"]);   // niños: sin la estatura mínima de la gente (26-12-2026)
@@ -2669,6 +2669,11 @@ export const PROPS: Record<string, PropFn> = {
   pant_tug(A, k, x, z, ry, o) { PM46.pantTug(k, own(k, x, z, ry, o), nums(o)); void A; },
   mission_room(A, k, x, z, ry, o) { PM46.missionRoom(k, own(k, x, z, ry, o), o); void A; },
   sat_view(A, k, x, z, ry, o) { PM46.satView(k, own(k, x, z, ry, o), o); void A; },
+  lighter_up(A, k, x, z, ry, o) { const g = own(k, x, z, ry, o); g.scale.setScalar(o.s ?? 1.5); PM46.lighter(k, g); void A; },
+  torch_at(A, k, x, z, ry, o) { PM46.torchAt(k, own(k, x, z, ry, o), o); void A; },
+  torch_front(A, k, x, z, ry, o) { PM46.torchFront(k, own(k, x, z, ry, o), o); void A; },
+  chase_ring(A, k, x, z, ry, o) { PM46.chaseRing(k, own(k, x, z, ry, o), o); void A; },
+  loose_hat(A, k, x, z, ry, o) { PM46.looseHat(k, own(k, x, z, ry, o), o); void A; },
   saw_trunk(A, k, x, z, ry, o) { PM46.sawTrunk(k, own(k, x, z, ry, o), o); void A; },
   trees_fall(A, k, x, z, ry, o) { PM46.treesFall(k, own(k, x, z, ry, o), o); void A; },
   stump_field(A, k, x, z, ry, o) { PM46.stumpField(k, own(k, x, z, ry, o), o); void A; },
