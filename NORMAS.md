@@ -1386,4 +1386,9 @@ Salido de mirar cuatro vídeos plano a plano: en uno de cada cuatro había un r�
 - **Gesto `listen`**: la mano detrás de la oreja, atento.
 - **Piezas** (`Pieces46.ts`): `night_woods` (`day`, `dusk`), `big_trunk` (`shelf: false` si lleva un cartel), `rock_lift`, `signup_sheet`, `missing_poster`, `ranger_ring` y `chase_ring` (desde arriba), `bear_open`, `mission_room`, `sat_view`, `saw_trunk`, `trees_fall`,
   `stump_field` (`dusk`), `sock_casket` (el calcetín va tumbado con la punta hacia arriba, como quien está de cuerpo presente: de perfil no se sabía qué era), `our_earl`, `debt_wreath`, `hats_up`, `loose_hat`, `ray_burst` (los rayos del momento del héroe), `big_horn` (el megáfono en la cara), `light_beam`, `soft_glow`.
+- **Andar hasta un sitio**: `seq` con `to` tarda 1 s si no se le dice `T`; al llegar, junta los pies. Si la frase cuenta que anda durante todo el plano, el destino, lejos, y `T`, lo que dura el plano.
+- **Antes de dar por bueno un vídeo, la vista previa animada entera en tiras de seis fotogramas por segundo** (`animatica.py` y `ffmpeg … fps=6,tile=21x6`): enseña lo que no enseña la hoja de planos (a quién se le va un ojo del cuadro, quién se queda parado
+  a media zancada, qué letrero se tapa a mitad).
+- **El último plano no se queda en foto**: después de la última palabra quedan dos segundos. Algo tiene que pasar en ellos: la cámara se echa atrás y se le ve la cara (`via` con `m0+.7`, `m0+1.3`), el vecino aprieta el taladro (`jack_big` con `on`), la secadora asiente.
+- **Quien se sienta, con su asiento**: en un plano a mano, `G("sit")` lleva siempre la silla, el sofá o el cubo debajo.
 - **La voz nueva no se graba nunca desde una rama**: `voz.yml` termina guardando en `main` y se llevaría detrás el motor sin probar. Las voces las graba el lote, o `auto-produce` con su clave.
