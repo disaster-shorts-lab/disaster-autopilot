@@ -1391,4 +1391,12 @@ Salido de mirar cuatro vídeos plano a plano: en uno de cada cuatro había un r�
   a media zancada, qué letrero se tapa a mitad).
 - **El último plano no se queda en foto**: después de la última palabra quedan dos segundos. Algo tiene que pasar en ellos: la cámara se echa atrás y se le ve la cara (`via` con `m0+.7`, `m0+1.3`), el vecino aprieta el taladro (`jack_big` con `on`), la secadora asiente.
 - **Quien se sienta, con su asiento**: en un plano a mano, `G("sit")` lleva siempre la silla, el sofá o el cubo debajo.
+- **Quien va dentro de algo que llega, llega con ello**: si el coche entra con `x: [[0, -2.6], ["m0+.1", 0]]`, quien conduce lleva los mismos tramos (`q(0, …, to=…)` y el paso siguiente en `m0+.1`). Quieta en su sitio, la madre flotaba en la calle con el volante
+  en las manos medio segundo antes de que llegara su furgoneta.
+- **Detrás de una puerta (`door_in`) no cabe nadie**: lo que se ve al abrirla es un fondo pintado, así que quien abre está delante de la hoja. El plano empieza con la hoja ya a medio abrir (`open: [[0, -1.02], [.22, -1.36]]`); cerrada, lo atravesaba al girar. Abierta
+  del todo, `-1.52`: con menos, la hoja queda en medio de sus manos.
+- **En el patinete, las dos manos en los puños** (`paw` con dos puntos; en `kick_scooter`, x + 0,33, y 1,0, z ± 0,21). Cuando se mueve él, el gesto `grab`.
+- **Quien asoma a una ventana apoya la cintura en la repisa**, no por debajo de ella: se veía el corte de la sudadera pegado a la pared.
+- **Dos avisos más en el ensayo**: `MANOS QUE ASOMAN` (entre el codo y la mano hay una pared o una chapa, y la mano se ve al otro lado) y `CINTURA CORTADA` también a los cinco fotogramas de entrar el plano. Dentro de un vehículo, el cuerpo, a 0,6 m o más de la chapa.
+- **El vídeo terminado también se mira en tiras** (cuatro por segundo) antes de darlo por bueno: los tiempos de la voz buena no son los de la vista previa.
 - **La voz nueva no se graba nunca desde una rama**: `voz.yml` termina guardando en `main` y se llevaría detrás el motor sin probar. Las voces las graba el lote, o `auto-produce` con su clave.
