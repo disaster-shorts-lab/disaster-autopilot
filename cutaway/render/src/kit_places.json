@@ -326803,6 +326803,7 @@
         "mood": "happy"
        }
       ],
+      "calm": true,
       "state": "stoned",
       "outfit": {
        "kind": "hivis"
@@ -326960,6 +326961,7 @@
         "glance": "cam"
        }
       ],
+      "calm": true,
       "state": "stoned",
       "outfit": {
        "kind": "hivis"
@@ -326968,20 +326970,20 @@
     ],
     [
      "plano",
-     0,
+     -0.08,
      0,
      0,
      {
       "focus": true,
-      "y": 1.27,
+      "y": 1.28,
       "pitch": 0,
-      "d": 0.95,
+      "d": 1.12,
       "depth": 90,
       "via": [
        [
         "m0",
         {
-         "d": 0.82
+         "d": 0.98
         }
        ]
       ]
@@ -330350,11 +330352,20 @@
    ]
   },
   {
-   "indoor": true,
+   "indoor": false,
    "dress": false,
-   "wall": "#0d3a38",
+   "life": false,
+   "ground": "#0d3a38",
    "floor": "#0d3a38",
-   "windows": false,
+   "sky": [
+    "#0d3a38",
+    "#0d3a38"
+   ],
+   "horizon": "#0d3a38",
+   "fore": false,
+   "turf": false,
+   "stage": false,
+   "walls": false,
    "name": "vdbz",
    "desc": "the satellite screen: a red crosshair locks on the bright dot, BEEP BEEP, in mission control, computers beep",
    "props": [
@@ -330613,7 +330624,7 @@
         "m0-.05",
         [
          0.95,
-         0.75
+         0.35
         ]
        ]
       ],
